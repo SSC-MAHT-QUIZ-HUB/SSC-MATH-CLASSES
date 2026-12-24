@@ -10,22 +10,23 @@
     .tb-if { background:#1e293b; padding:14px 18px; border-top:1px solid #334155; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; }
     #tb-go { background:#16a34a; color:#fff; border:none; padding:10px 20px; border-radius:8px; font-weight:900; cursor:pointer; opacity:0.5; pointer-events:none; }
     #tb-go.ok { opacity:1; pointer-events:auto; }
-    #tb-calc { position:fixed; top:55px; right:15px; z-index:99995; width:220px; background:#1e293b; border:2px solid #facc15; border-radius:12px; padding:10px; display:none; }
+    #tb-calc { position:fixed; top:55px; right:350px; z-index:99995; width:220px; background:#1e293b; border:2px solid #facc15; border-radius:12px; padding:10px; display:none; }
     #tb-cd { width:100%; background:#0f172a; color:#4ade80; border:1px solid #334155; border-radius:6px; padding:6px; text-align:right; font-size:18px; font-weight:800; margin-bottom:6px; }
     .tb-cg { display:grid; grid-template-columns:repeat(4,1fr); gap:4px; }
     .tb-cg button { padding:8px 0; background:#334155; color:#fff; border:none; border-radius:5px; font-weight:800; cursor:pointer; }
     #tb-qbar { display:flex; justify-content:space-between; background:#1e293b; border:1px solid #334155; border-radius:8px; padding:6px 12px; margin-bottom:10px; font-size:12px; color:#e2e8f0; }
     @media (max-width:899px) {
       #tb-home span { display:none; }
+      #tb-calc { right:15px; }
       body { padding-bottom:68px!important; }
       .mob-bar { position:fixed!important; bottom:0!important; left:0!important; right:0!important; width:100%!important; z-index:9995!important; background:#0f172a!important; padding:6px!important; display:grid!important; grid-template-columns:repeat(4,1fr)!important; gap:4px!important; border-top:1px solid #334155!important; }
       .mob-bar button { width:100%!important; min-width:0!important; padding:9px 2px!important; font-size:11px!important; white-space:nowrap!important; overflow:hidden!important; }
     }
     @media (min-width:900px) {
-      body.q-live { padding-right:335px!important; }
-      main, .container, [class*="container"], [class*="wrapper"] { max-width:100%!important; width:100%!important; }
-      .desk-ov { position:fixed!important; top:0!important; right:0!important; left:auto!important; bottom:0!important; width:330px!important; background:transparent!important; pointer-events:none!important; display:block!important; z-index:9000!important; }
-      .desk-card { pointer-events:auto!important; position:fixed!important; top:0!important; right:0!important; left:auto!important; transform:none!important; margin:0!important; width:330px!important; max-width:330px!important; height:100vh!important; max-height:100vh!important; border-radius:0!important; border-left:2px solid #334155!important; overflow-y:auto!important; }
+      body.q-live { padding-right:340px!important; }
+      body.q-live main, body.q-live .container, body.q-live [class*="container"], body.q-live [class*="wrapper"] { max-width:100%!important; width:100%!important; }
+      .desk-ov { position:fixed!important; top:0!important; right:0!important; left:auto!important; bottom:0!important; width:335px!important; background:transparent!important; pointer-events:none!important; z-index:9000!important; }
+      .desk-card { pointer-events:auto!important; position:fixed!important; top:0!important; right:0!important; left:auto!important; transform:none!important; margin:0!important; width:335px!important; max-width:335px!important; height:100vh!important; max-height:100vh!important; border-radius:0!important; border-left:2px solid #334155!important; overflow-y:auto!important; }
       .desk-card > div:first-child button { display:none!important; }
       body.q-done .desk-ov { display:none!important; }
     }
@@ -112,11 +113,17 @@
     if (nt) {
       let c = nt.parentElement;
       while (c && c.parentElement && c.parentElement !== document.body) {
-        if (window.getComputedStyle(c.parentElement).position === 'fixed') { c.classList.add('desk-card'); c.parentElement.classList.add('desk-ov'); break; }
+        const pos = window.getComputedStyle(c.parentElement).position;
+        if (pos === 'fixed' || pos === 'absolute' || c.parentElement.tagName === 'DIALOG') {
+          c.classList.add('desk-card');
+          c.parentElement.classList.add('desk-ov');
+          break;
+        }
         c = c.parentElement;
       }
-    } else if (window.innerWidth >= 900 && !opened) {
-      const tg = Array.from(document.querySelectorAll('button,div,span')).find(e => e.children.length === 0 && /\d+\s*\/\s*\d+/.test(e.textContent.trim()));
+    }
+    if (window.innerWidth >= 900 && !opened) {
+      const tg = Array.from(document.querySelectorAll('button')).find(e => e.textContent.trim().length < 15 && /\d+\s*\/\s*\d+/.test(e.textContent));
       if (tg) { opened = true; tg.click(); }
     }
   }, 500);
