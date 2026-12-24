@@ -1,0 +1,2109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>SSC MATH • NTPC Analysis Top MCQs (Part 3)</title>
+  <style>
+    :root {
+      --bg-deep: #070d1a;
+      --bg-card: #0f172a;
+      --bg-elevated: #162036;
+      --border: #24324d;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --emerald: #10b981;
+      --emerald-light: #34d399;
+      --emerald-bg: rgba(16, 185, 129, 0.14);
+      --indigo: #6366f1;
+      --indigo-bg: rgba(99, 102, 241, 0.16);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.16);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100dvh;
+      width: 100%;
+      overflow: hidden;
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", "Noto Sans Bengali", Arial, sans-serif;
+    }
+
+    .app-shell {
+      height: 100dvh;
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(160deg, #091022 0%, #0f172a 55%, #07121e 100%);
+      padding-top: var(--safe-top);
+      padding-bottom: var(--safe-bottom);
+      padding-left: var(--safe-left);
+      padding-right: var(--safe-right);
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.55);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hidden { display: none !important; }
+
+    .scroll-area {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 16px;
+    }
+
+    .scroll-area::-webkit-scrollbar,
+    .tabs-bar::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    .scroll-area::-webkit-scrollbar-thumb,
+    .tabs-bar::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.35);
+      border-radius: 999px;
+    }
+
+    /* ================= COVER VIEW ================= */
+    .cover-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+      padding: 24px 18px;
+    }
+
+    .cover-center {
+      width: 100%;
+      max-width: 480px;
+      margin: auto;
+    }
+
+    .brand-block {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .brand-logo {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 12px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #34d399, #059669);
+      color: #052e16;
+      font-size: 24px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .brand-tagline {
+      margin: 6px 0 0;
+      color: #fbbf24;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .brand-admin {
+      margin: 6px 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .resume-card {
+      background: var(--emerald-bg);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .cover-card {
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .field-group { margin-bottom: 14px; }
+
+    .field-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #070d1a;
+      border: 1px solid #334155;
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .text-input:focus {
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+    }
+
+    .error-msg {
+      color: #fb7185;
+      font-size: 12px;
+      margin-top: 5px;
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .mode-btn {
+      text-align: left;
+      padding: 12px;
+      border-radius: 14px;
+      border: 2px solid #2b3b5a;
+      background: #070d1a;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .mode-btn.active {
+      border-color: var(--emerald);
+      background: var(--emerald-bg);
+    }
+
+    .mode-btn-title {
+      font-size: 14px;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .mode-btn-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.35;
+      display: block;
+    }
+
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      background: linear-gradient(135deg, #10b981, #0d9488);
+      color: #052e16;
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.28);
+      margin-top: 6px;
+      transition: transform 0.12s;
+    }
+
+    .btn-primary:active { transform: scale(0.98); }
+
+    .btn-sm {
+      border: none;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      background: var(--emerald);
+      color: #052e16;
+      white-space: nowrap;
+    }
+
+    .cover-meta {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .cover-footer {
+      text-align: center;
+      padding-top: 14px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .cover-footer a {
+      color: #fbbf24;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    /* ================= QUIZ VIEW ================= */
+    .quiz-header {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      background: rgba(15, 23, 42, 0.96);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .lang-group {
+      display: inline-flex;
+      background: #070d1a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: var(--emerald);
+      color: #052e16;
+    }
+
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 10px;
+      background: var(--indigo-bg);
+      border: 1px solid rgba(99, 102, 241, 0.45);
+      color: #c7d2fe;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-trigger {
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #f8fafc;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .review-back-btn {
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      background: var(--amber-bg);
+      color: #fcd34d;
+      border-radius: 10px;
+      padding: 6px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .progress-track {
+      flex-shrink: 0;
+      height: 4px;
+      width: 100%;
+      background: #0b1220;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 2%;
+      background: linear-gradient(90deg, #10b981, #2dd4bf);
+      transition: width 0.25s ease;
+    }
+
+    .tabs-bar {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      background: rgba(15, 23, 42, 0.85);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+    }
+
+    .subject-tab {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: #070d1a;
+      color: #cbd5e1;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .subject-tab.active {
+      background: var(--emerald);
+      border-color: var(--emerald-light);
+      color: #052e16;
+    }
+
+    .tab-badge {
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 800;
+      background: #1e293b;
+      color: #e2e8f0;
+    }
+
+    .subject-tab.active .tab-badge {
+      background: rgba(5, 46, 22, 0.2);
+      color: #052e16;
+    }
+
+    .q-card {
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .pill-q {
+      background: var(--indigo-bg);
+      color: #c7d2fe;
+      border: 1px solid rgba(99, 102, 241, 0.35);
+    }
+
+    .pill-sec {
+      background: #1e293b;
+      color: #cbd5e1;
+    }
+
+    .pill-mark {
+      background: var(--amber-bg);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+
+    .q-title {
+      margin: 0 0 16px;
+      font-size: 16px;
+      line-height: 1.55;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #070d1a;
+      color: #e2e8f0;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .opt-btn:hover { border-color: #475569; }
+
+    .opt-btn.selected {
+      border-color: #818cf8;
+      background: var(--indigo-bg);
+      color: #ffffff;
+    }
+
+    .opt-btn.correct {
+      border-color: var(--emerald);
+      background: var(--emerald-bg);
+      color: #ecfdf5;
+    }
+
+    .opt-btn.dimmed { opacity: 0.65; }
+
+    .opt-key {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #e2e8f0;
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .opt-btn.selected .opt-key {
+      background: var(--indigo);
+      border-color: #818cf8;
+      color: #fff;
+    }
+
+    .opt-btn.correct .opt-key {
+      background: var(--emerald);
+      border-color: var(--emerald-light);
+      color: #052e16;
+    }
+
+    .opt-text {
+      font-size: 14.5px;
+      line-height: 1.45;
+      padding-top: 2px;
+    }
+
+    .exp-box {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--emerald-bg);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+    }
+
+    .exp-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--emerald-light);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+
+    .exp-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: var(--emerald);
+      color: #052e16;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .exp-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .exp-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: #e2e8f0;
+    }
+
+    .exp-bullet {
+      color: var(--emerald-light);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .quiz-footer {
+      flex-shrink: 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      padding: 10px 12px;
+      background: rgba(15, 23, 42, 0.98);
+      border-top: 1px solid var(--border);
+    }
+
+    .foot-btn {
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #f8fafc;
+      border-radius: 11px;
+      padding: 11px 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .foot-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .foot-btn.mark {
+      background: var(--amber-bg);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fcd34d;
+    }
+
+    .foot-btn.next {
+      background: var(--emerald);
+      border-color: var(--emerald-light);
+      color: #052e16;
+      font-weight: 800;
+    }
+
+    /* ================= RESULT VIEW ================= */
+    .result-card {
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .score-ring {
+      width: 112px;
+      height: 112px;
+      margin: 16px auto;
+      border-radius: 999px;
+      background: #070d1a;
+      border: 5px solid var(--emerald);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.25);
+    }
+
+    .score-big {
+      font-size: 22px;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .score-sub {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--emerald-light);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      text-align: left;
+      margin-top: 14px;
+    }
+
+    .stat-box {
+      background: #070d1a;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+
+    .stat-label {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .stat-val {
+      font-size: 17px;
+      font-weight: 800;
+      margin-top: 2px;
+      color: #fff;
+    }
+
+    .actions-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-bottom: 20px;
+    }
+
+    .action-btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 13px 14px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-wa-group { background: #16a34a; color: #ffffff; }
+    .btn-wa-sir { background: #0d9488; color: #ffffff; }
+    .btn-review { background: #4f46e5; color: #ffffff; }
+
+    .action-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-help {
+      background: #0f172a;
+      border: 1px solid #334155;
+      color: #fbbf24;
+    }
+
+    .btn-retake {
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #f8fafc;
+    }
+
+    .toast-msg {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #10b981;
+      color: #052e16;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      z-index: 90;
+    }
+
+    /* ================= MODALS ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(7, 13, 26, 0.84);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .modal-backdrop.center {
+      align-items: center;
+      padding: 16px;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 480px;
+      max-height: 82dvh;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 22px 22px 0 0;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 360px;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 20px;
+      padding: 18px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-close {
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: #1e293b;
+      color: #e2e8f0;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 0;
+      font-size: 11px;
+      color: #cbd5e1;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      padding: 12px 0;
+      overflow-y: auto;
+    }
+
+    .nav-cell {
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #e2e8f0;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .nav-cell.answered {
+      background: var(--emerald);
+      border-color: var(--emerald-light);
+      color: #052e16;
+    }
+
+    .nav-cell.marked {
+      background: var(--amber);
+      border-color: #fbbf24;
+      color: #451a03;
+    }
+
+    .nav-cell.current {
+      outline: 2px solid #818cf8;
+      outline-offset: 2px;
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop { align-items: center; padding: 16px; }
+      .modal-sheet { border-radius: 22px; }
+      .stats-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div id="app" class="app-shell">
+
+    <!-- ===================== COVER PAGE (NO LANGUAGE SELECTOR) ===================== -->
+    <section id="cover-view" class="cover-wrap">
+      <div class="cover-center">
+        <div class="brand-block">
+          <div class="brand-logo">SM</div>
+          <h1 class="brand-title">SSC MATH CLASSES</h1>
+          <p class="brand-tagline">"Where Logic Meets Selection"</p>
+          <p class="brand-admin">Admin: <strong style="color:#e2e8f0;">Pramod Bhagat</strong></p>
+        </div>
+
+        <div id="resume-card" class="resume-card hidden">
+          <div>
+            <div style="font-size:11px;font-weight:800;color:#34d399;text-transform:uppercase;">Saved Session Found</div>
+            <div id="resume-meta" style="font-size:13px;color:#e2e8f0;margin-top:2px;"></div>
+          </div>
+          <button id="btn-resume" type="button" class="btn-sm">Resume</button>
+        </div>
+
+        <div class="cover-card">
+          <div class="field-group">
+            <label for="student-name" class="field-label">Student Name *</label>
+            <input id="student-name" type="text" class="text-input" placeholder="Enter your full name" autocomplete="name" />
+            <div id="name-error" class="error-msg hidden">Please enter your name to start the quiz.</div>
+          </div>
+
+          <div class="field-group">
+            <label for="quiz-name" class="field-label">Quiz Name</label>
+            <input id="quiz-name" type="text" class="text-input" value="SSC MATH • NTPC Analysis Top MCQs (Part 3)" />
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">Select Mode</span>
+            <div class="mode-grid">
+              <button type="button" id="mode-practice-btn" class="mode-btn active">
+                <span class="mode-btn-title">Practice Mode</span>
+                <span class="mode-btn-sub">Instant green highlight &amp; right-answer facts.</span>
+              </button>
+              <button type="button" id="mode-exam-btn" class="mode-btn">
+                <span class="mode-btn-title">Exam Mode (45 min)</span>
+                <span class="mode-btn-sub">45:00 countdown timer &amp; final score card.</span>
+              </button>
+            </div>
+          </div>
+
+          <button id="btn-start" type="button" class="btn-primary">Start Quiz</button>
+
+          <div class="cover-meta">
+            <span id="cover-q-count">46 MCQs</span> • HIS | GEO • HI / EN / BN Inside
+          </div>
+        </div>
+      </div>
+
+      <div class="cover-footer">
+        Need Help? <a href="tel:7984383952">7984383952</a>
+      </div>
+    </section>
+
+    <!-- ===================== QUIZ VIEW ===================== -->
+    <section id="quiz-view" class="hidden" style="display:flex;flex-direction:column;flex:1;min-height:0;">
+      <header class="quiz-header">
+        <div class="lang-group" role="group" aria-label="Language Switcher">
+          <button type="button" data-lang="hi" class="lang-btn active">HI</button>
+          <button type="button" data-lang="en" class="lang-btn">EN</button>
+          <button type="button" data-lang="bn" class="lang-btn">BN</button>
+        </div>
+
+        <div class="timer-pill">
+          <span>⏱</span>
+          <span id="timer-display">45:00</span>
+        </div>
+
+        <div class="header-right">
+          <button id="btn-review-back" type="button" class="review-back-btn hidden">Score Card</button>
+          <button id="btn-nav-open" type="button" class="nav-trigger">☰ <span id="nav-progress">1/46</span></button>
+        </div>
+      </header>
+
+      <div class="progress-track">
+        <div id="progress-bar" class="progress-fill"></div>
+      </div>
+
+      <div id="subject-bar" class="tabs-bar"></div>
+
+      <main class="scroll-area">
+        <div id="question-card" class="q-card">
+          <div class="q-meta">
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+              <span id="q-num-badge" class="pill pill-q">Q201</span>
+              <span id="q-sec-badge" class="pill pill-sec">HIS</span>
+            </div>
+            <span id="q-mark-chip" class="pill pill-mark hidden">★ Marked</span>
+          </div>
+
+          <h2 id="q-text" class="q-title"></h2>
+          <div id="options-container" class="options-list"></div>
+
+          <div id="explanation-box" class="exp-box hidden">
+            <div class="exp-header">
+              <span class="exp-check">✓</span>
+              <span id="exp-title">Explanation / Key Facts</span>
+            </div>
+            <ul id="exp-list" class="exp-list"></ul>
+          </div>
+        </div>
+      </main>
+
+      <footer class="quiz-footer">
+        <button id="btn-prev" type="button" class="foot-btn">Prev</button>
+        <button id="btn-clear" type="button" class="foot-btn">Clear</button>
+        <button id="btn-mark" type="button" class="foot-btn mark">Mark</button>
+        <button id="btn-next" type="button" class="foot-btn next">Next</button>
+      </footer>
+    </section>
+
+    <!-- ===================== SCORE CARD VIEW ===================== -->
+    <section id="result-view" class="scroll-area hidden">
+      <div class="result-card">
+        <div style="font-size:12px;font-weight:800;color:#34d399;letter-spacing:0.1em;text-transform:uppercase;">SSC MATH CLASSES</div>
+        <div style="font-size:12px;color:#fbbf24;margin-top:2px;">"Where Logic Meets Selection"</div>
+        <div style="font-size:11px;color:#94a3b8;margin-top:2px;">Admin: Pramod Bhagat</div>
+
+        <h2 id="res-quiz-name" style="font-size:17px;color:#fff;margin:14px 0 4px;"></h2>
+        <div style="font-size:13.5px;color:#cbd5e1;">Student: <strong id="res-student-name" style="color:#6ee7b7;"></strong></div>
+        <div id="res-mode-badge" class="pill pill-q" style="margin-top:8px;">Practice Mode</div>
+
+        <div class="score-ring">
+          <div id="res-score" class="score-big">0/46</div>
+          <div id="res-percent" class="score-sub">0%</div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-label">Accuracy</div>
+            <div id="res-accuracy" class="stat-val" style="color:#34d399;">0%</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Correct</div>
+            <div id="res-correct" class="stat-val" style="color:#34d399;">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Attempted</div>
+            <div id="res-attempted" class="stat-val">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Unattempted</div>
+            <div id="res-unattempted" class="stat-val" style="color:#cbd5e1;">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Marked</div>
+            <div id="res-marked" class="stat-val" style="color:#fbbf24;">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Time Taken</div>
+            <div id="res-time" class="stat-val" style="color:#a5b4fc;">00:00</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions-stack">
+        <a href="https://chat.whatsapp.com/HU2MsXYR2cJLchQi8q7B8x" target="_blank" rel="noopener noreferrer" class="action-btn btn-wa-group">
+          Share to WhatsApp Group
+        </a>
+        <button id="btn-share-sir" type="button" class="action-btn btn-wa-sir">
+          Copy Scorecard &amp; Message Pramod Sir (9737235162)
+        </button>
+        <button id="btn-review-all" type="button" class="action-btn btn-review">
+          Review Solutions
+        </button>
+        <div class="action-row-2">
+          <a href="tel:7984383952" class="action-btn btn-help">Help: 7984383952</a>
+          <button id="btn-retake" type="button" class="action-btn btn-retake">Retake Quiz</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== QUESTION NAVIGATOR MODAL ===================== -->
+    <div id="nav-modal" class="modal-backdrop hidden">
+      <div class="modal-sheet">
+        <div class="modal-head">
+          <strong style="font-size:15px;color:#fff;">Question Navigator</strong>
+          <button id="btn-nav-close" type="button" class="modal-close">✕</button>
+        </div>
+
+        <div class="legend">
+          <span><i class="legend-dot" style="background:#10b981;"></i>Answered</span>
+          <span><i class="legend-dot" style="background:#f59e0b;"></i>Marked</span>
+          <span><i class="legend-dot" style="background:#1e293b;border:1px solid #475569;"></i>Unattempted</span>
+          <span><i class="legend-dot" style="background:#1e293b;border:2px solid #818cf8;"></i>Current</span>
+        </div>
+
+        <div id="nav-subject-bar" class="tabs-bar" style="padding:8px 0;background:transparent;"></div>
+        <div id="nav-grid" class="nav-grid"></div>
+        <button id="btn-nav-submit" type="button" class="btn-primary" style="margin-top:8px;">Submit Quiz</button>
+      </div>
+    </div>
+
+    <!-- ===================== CONFIRM MODAL ===================== -->
+    <div id="confirm-modal" class="modal-backdrop center hidden">
+      <div class="modal-dialog">
+        <h3 style="margin:0 0 8px;color:#fff;font-size:18px;">Submit Quiz?</h3>
+        <p id="confirm-desc" style="margin:0 0 16px;color:#cbd5e1;font-size:13.5px;line-height:1.5;"></p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <button id="confirm-cancel" type="button" class="foot-btn">Cancel</button>
+          <button id="confirm-ok" type="button" class="foot-btn next">Submit</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast-msg hidden">Scorecard copied!</div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var STORAGE_KEY = "ssc_math_ntpc_part3_v1";
+      var EXAM_DURATION_SEC = 45 * 60;
+      var SUBJECT_TABS = ["ALL", "HIS", "GEO"];
+      var SUBJECT_LABELS = {
+        ALL: { en: "ALL", hi: "सभी", bn: "সব" },
+        HIS: { en: "HIS", hi: "इतिहास", bn: "ইতিহাস" },
+        GEO: { en: "GEO", hi: "भूगोल", bn: "ভূগোল" }
+      };
+
+      var UI_TEXT = {
+        en: {
+          prev: "Prev", clear: "Clear", mark: "Mark", unmark: "Unmark",
+          next: "Next", submit: "Submit", scoreCard: "Score Card",
+          expTitle: "Explanation / Key Facts", navSubmit: "Submit Quiz", markedChip: "★ Marked"
+        },
+        hi: {
+          prev: "पिछला", clear: "हटाएँ", mark: "चिह्नित", unmark: "चिह्न हटाएँ",
+          next: "अगला", submit: "जमा करें", scoreCard: "स्कोर कार्ड",
+          expTitle: "व्याख्या / महत्वपूर्ण तथ्य", navSubmit: "क्विज़ जमा करें", markedChip: "★ चिह्नित"
+        },
+        bn: {
+          prev: "পূর্ববর্তী", clear: "মুছুন", mark: "চিহ্নিত", unmark: "চিহ্ন সরান",
+          next: "পরবর্তী", submit: "জমা দিন", scoreCard: "স্কোর কার্ড",
+          expTitle: "ব্যাখ্যা / গুরুত্বপূর্ণ তথ্য", navSubmit: "কুইজ জমা দিন", markedChip: "★ চিহ্নিত"
+        }
+      };
+
+      var QUESTIONS = [
+        // ==================== MODERN INDIAN HISTORY: Q201–Q238 ====================
+        { id: 201, subject: "HIS",
+          q: { hi: "'शारदा अधिनियम, 1929' का संबंध किससे है?", en: "The 'Sarda Act, 1929' is related to:", bn: "'সারদা আইন, ১৯২৯' কিসের সাথে সম্পর্কিত?" },
+          options: { hi: ["सती प्रथा निषेध", "बाल विवाह निरोध (लड़की 14 व लड़का 18 वर्ष)", "विधवा पुनर्विवाह", "दास प्रथा उन्मूलन"], en: ["Abolition of Sati", "Child marriage restraint (girls 14, boys 18)", "Widow remarriage", "Abolition of slavery"], bn: ["সতীদাহ নিষিদ্ধ", "বাল্যবিবাহ নিরোধ (মেয়ে ১৪ ও ছেলে ১৮ বছর)", "বিধবা বিবাহ", "দাসপ্রথা উচ্ছেদ"] },
+          ans: 1,
+          exp: {
+            hi: ["बाल विवाह निरोध अधिनियम 1929 — प्रस्तावक हरबिलास शारदा; लड़की 14, लड़का 18 वर्ष।", "सहमति आयु अधिनियम (1891) — बहरामजी मालाबारी (लड़कियों की आयु 10 से 12 वर्ष)।", "वर्तमान (PCMA 2006): लड़की 18, लड़का 21 वर्ष।"],
+            en: ["Child Marriage Restraint Act 1929 by Harbilas Sarda: girls 14, boys 18.", "Age of Consent Act 1891 (Malabari) raised age from 10 to 12.", "Present law (PCMA 2006): girls 18, boys 21."],
+            bn: ["হরবিলাস সারদা প্রস্তাবিত; মেয়ে ১৪ ও ছেলে ১৮ বছর।", "বর্তমান আইন (PCMA 2006): মেয়ে ১৮, ছেলে ২১ বছর।"]
+          }
+        },
+        { id: 202, subject: "HIS",
+          q: { hi: "'यंग बंगाल आंदोलन' के प्रणेता कौन थे?", en: "Who led the 'Young Bengal Movement'?", bn: "'ইয়ং বেঙ্গল আন্দোলন'-এর প্রবক্তা কে ছিলেন?" },
+          options: { hi: ["हेनरी विवियन डेरोज़ियो", "देवेंद्रनाथ टैगोर", "रवींद्रनाथ टैगोर", "अरविंद घोष"], en: ["Henry Vivian Derozio", "Debendranath Tagore", "Rabindranath Tagore", "Aurobindo Ghosh"], bn: ["হেনরি ভিভিয়ান ডিরোজিও", "দেবেন্দ্রনাথ ঠাকুর", "রবীন্দ্রনাথ ঠাকুর", "অরবিন্দ ঘোষ"] },
+          ans: 0,
+          exp: {
+            hi: ["हेनरी विवियन डेरोज़ियो — हिंदू कॉलेज (कलकत्ता) के शिक्षक; 'आधुनिक भारत के प्रथम राष्ट्रवादी कवि'।", "उनके अनुयायी 'डेरोज़ियन' कहलाते थे।", "देवेंद्रनाथ टैगोर ने तत्वबोधिनी सभा (1839) बनाई।"],
+            en: ["Henry Vivian Derozio taught at Hindu College, Calcutta; first nationalist poet of modern India.", "Followers were known as Derozians (rationalists).", "Debendranath Tagore founded Tattvabodhini Sabha (1839)."],
+            bn: ["হেনরি ভিভিয়ান ডিরোজিও হিন্দু কলেজের শিক্ষক ছিলেন।", "তাঁর অনুসারীরা 'ডিরোজিয়ান' নামে পরিচিত।"]
+          }
+        },
+        { id: 203, subject: "HIS",
+          q: { hi: "निम्नलिखित में से कौन-सा युग्म (विद्रोह – क्षेत्र) सही नहीं है?", en: "Which pair (revolt - region) is NOT correct?", bn: "নিচের কোন জোড়াটি (বিদ্রোহ – অঞ্চল) সঠিক নয়?" },
+          options: { hi: ["पाइका विद्रोह – ओडिशा", "कूका आंदोलन – पंजाब", "खासी विद्रोह – मेघालय", "मोपला विद्रोह – बंगाल"], en: ["Paika Rebellion - Odisha", "Kuka Movement - Punjab", "Khasi revolt - Meghalaya", "Moplah revolt - Bengal"], bn: ["পাইক বিদ্রোহ – ওড়িশা", "কুকা আন্দোলন – পাঞ্জাব", "খাসি বিদ্রোহ – মেঘালয়", "মোপলা বিদ্রোহ – বাংলা"] },
+          ans: 3,
+          exp: {
+            hi: ["मोपला (मप्पिला) विद्रोह 1921 — मालाबार (केरल)।", "पाइका विद्रोह (1817) — ओडिशा (बख्शी जगबंधु)।", "कूका आंदोलन — पंजाब (बाबा राम सिंह); खासी विद्रोह — तीरथ सिंह।"],
+            en: ["Moplah (Mappila) revolt (1921) took place in Malabar, Kerala.", "Paika (1817) Odisha; Kuka — Punjab; Khasi (1829–33) — Meghalaya."],
+            bn: ["মোপলা বিদ্রোহ (১৯২১) কেরলের মালাবারে ঘটেছিল।", "পাইক বিদ্রোহ (১৮১৭) ওড়িশায় হয়।"]
+          }
+        },
+        { id: 204, subject: "HIS",
+          q: { hi: "कित्तूर (कर्नाटक) की किस रानी ने 1824 में अंग्रेजों के विरुद्ध सशस्त्र विद्रोह किया?", en: "Which queen of Kittur (Karnataka) led an armed revolt against the British in 1824?", bn: "১৮২৪ সালে কর্ণাটকের কিট্টুরের কোন রানি ব্রিটিশদের বিরুদ্ধে বিদ্রোহ করেন?" },
+          options: { hi: ["रानी अवंतीबाई", "रानी गाइदिन्ल्यू", "रानी चेन्नम्मा", "रानी वेलु नचियार"], en: ["Rani Avantibai", "Rani Gaidinliu", "Rani Chennamma", "Rani Velu Nachiyar"], bn: ["রানি অবন্তীবাঈ", "রানি গাইদিনলিউ", "রানি চেন্নাম্মা", "রানি ভেলু নাচিয়ার"] },
+          ans: 2,
+          exp: {
+            hi: ["कित्तूर की रानी चेन्नम्मा (1824) — दत्तक पुत्र को मान्यता न देने के विरुद्ध।", "रानी वेलु नचियार — शिवगंगा (तमिलनाडु, 1780)।", "रानी अवंतीबाई — रामगढ़ (MP, 1857); गाइदिन्ल्यू — नागा आंदोलन।"],
+            en: ["Rani Chennamma of Kittur (1824) resisted British refusal to recognise her adopted heir.", "Rani Velu Nachiyar (Sivaganga, 1780) was the first queen to fight the British."],
+            bn: ["কিট্টুরের রানি চেন্নাম্মা ১৮২৪ সালে সশস্ত্র বিদ্রোহ করেন।"]
+          }
+        },
+        { id: 205, subject: "HIS",
+          q: { hi: "'वहाबी आंदोलन' का प्रमुख केंद्र कहाँ था और भारतीय प्रवर्तक कौन थे?", en: "Main centre and Indian founder of the Wahabi movement:", bn: "ওয়াহাবি আন্দোলনের প্রধান কেন্দ্র ও ভারতীয় প্রবক্তা কে?" },
+          options: { hi: ["ढाका – हाजी शरीयतुल्ला", "अलीगढ़ – सर सैयद अहमद खान", "लखनऊ – शाह वलीउल्लाह", "पटना – सैयद अहमद बरेलवी"], en: ["Dhaka - Haji Shariatullah", "Aligarh - Sir Syed", "Lucknow - Shah Waliullah", "Patna - Syed Ahmad Barelvi"], bn: ["ঢাকা – হাজি শরীয়তুল্লাহ", "আলিগড় – স্যার সৈয়দ", "লখনউ – শাহ ওয়ালিউল্লাহ", "পাটনা – সৈয়দ আহমদ বেরেলভি"] },
+          ans: 3,
+          exp: {
+            hi: ["वहाबी आंदोलन — प्रवर्तक सैयद अहमद बरेलवी; प्रमुख केंद्र पटना।", "प्रेरणा: अरब के अब्दुल वहाब व भारत के शाह वलीउल्लाह।", "फराज़ी आंदोलन — हाजी शरीयतुल्ला (पूर्वी बंगाल)।"],
+            en: ["Syed Ahmad Barelvi founded it in India with Patna as the main centre.", "Faraizi movement in East Bengal was led by Haji Shariatullah."],
+            bn: ["প্রবক্তা সৈয়দ আহমদ বেরেলভি; প্রধান কেন্দ্র পাটনা।"]
+          }
+        },
+        { id: 206, subject: "HIS",
+          q: { hi: "डॉ. बी.आर. अंबेडकर द्वारा निकाले गए पत्र और आंदोलन का सही युग्म कौन-सा है?", en: "Which pair of Dr. Ambedkar's newspaper and movement is correct?", bn: "ড. বি.আর. আম্বেদকরের পত্রিকা ও আন্দোলনের সঠিক জোড়া কোনটি?" },
+          options: { hi: ["मूकनायक – महाड़ सत्याग्रह", "केसरी – वाइकोम सत्याग्रह", "हरिजन – गुरुवायूर सत्याग्रह", "यंग इंडिया – कालाराम मंदिर प्रवेश"], en: ["Mooknayak - Mahad Satyagraha", "Kesari - Vaikom Satyagraha", "Harijan - Guruvayur Satyagraha", "Young India - Kalaram temple entry"], bn: ["মूकনায়ক – মাহাদ সত্যাগ্রহ", "কেশরী – ভাইকোম", "হরিজন – গুরুভায়ুর", "ইয়ং ইন্ডিয়া – কালারাম"] },
+          ans: 0,
+          exp: {
+            hi: ["मूकनायक (1920), बहिष्कृत भारत (1927) — डॉ. अंबेडकर के पत्र।", "महाड़ सत्याग्रह (20 मार्च 1927) — चवदार तालाब से पानी का अधिकार।", "कालाराम मंदिर प्रवेश (1930, नासिक) — अंबेडकर।"],
+            en: ["Mooknayak (1920) & Bahishkrit Bharat (1927) were Ambedkar's papers.", "Mahad Satyagraha (20 March 1927) asserted right to drink from Chavdar tank."],
+            bn: ["মूकনায়ক (১৯২০) ও মাহাদ সত্যাগ্রহ (১৯২৭) ড. আম্বেদকরের সাথে যুক্ত।"]
+          }
+        },
+        { id: 207, subject: "HIS",
+          q: { hi: "प्लासी (1757) और बक्सर (1764) के युद्ध के संबंध में कौन-सा कथन सही है?", en: "Which statement about Plassey (1757) and Buxar (1764) is correct?", bn: "পলাশী (১৭৫৭) ও বক্সার (১৭৬৪) যুদ্ধ সম্পর্কে কোনটি সঠিক?" },
+          options: { hi: ["प्लासी में हेक्टर मुनरो ने नेतृत्व किया", "बक्सर में मीर कासिम, शुजाउद्दौला व शाह आलम II पराजित हुए", "प्लासी के बाद इलाहाबाद की संधि हुई", "बक्सर में सिराजुद्दौला पराजित हुआ"], en: ["Hector Munro led at Plassey", "At Buxar, Mir Qasim, Shuja-ud-Daula & Shah Alam II were defeated", "Treaty of Allahabad followed Plassey", "Siraj-ud-Daula lost at Buxar"], bn: ["পলাশীতে হেক্টর মুনরো", "বক্সারে মীর কাসিম, সুজাউদ্দৌলা ও দ্বিতীয় শাহ আলম পরাজিত হন", "পলাশীর পর এলাহাবাদ সন্ধি", "বক্সারে সিরাজউদ্দৌলা পরাজিত"] },
+          ans: 1,
+          exp: {
+            hi: ["बक्सर (22 अक्टूबर 1764): हेक्टर मुनरो ने संयुक्त सेना को हराया।", "इलाहाबाद की संधि (1765): बंगाल, बिहार, उड़ीसा की दीवानी मिली।", "प्लासी (23 जून 1757): क्लाइव बनाम सिराजुद्दौला।"],
+            en: ["Buxar (22 Oct 1764): Hector Munro defeated the triple alliance.", "Treaty of Allahabad (1765) granted Diwani of Bengal, Bihar & Odisha."],
+            bn: ["বক্সারের যুদ্ধে (১৭৬৪) হেক্টর মুনরো ত্রিশক্তিকে পরাজিত করেন।"]
+          }
+        },
+        { id: 208, subject: "HIS",
+          q: { hi: "'स्थायी बंदोबस्त' (Permanent Settlement) किसने और कब लागू किया?", en: "Who introduced the Permanent Settlement and when?", bn: "চিরস্থায়ী বন্দোবস্ত কে ও কবে চালু করেন?" },
+          options: { hi: ["थॉमस मुनरो – 1820", "वारेन हेस्टिंग्स – 1772", "होल्ट मैकेंजी – 1822", "लॉर्ड कॉर्नवालिस – 1793"], en: ["Thomas Munro - 1820", "Warren Hastings - 1772", "Holt Mackenzie - 1822", "Lord Cornwallis - 1793"], bn: ["টমাস মুনরো – ১৮২০", "ওয়ারেন হেস্টিংস – ১৭৭২", "হল্ট ম্যাকেঞ্জি – ১৮২২", "লর্ড কর্নওয়ালিস – ১৭৯৩"] },
+          ans: 3,
+          exp: {
+            hi: ["स्थायी बंदोबस्त (1793) — लॉर्ड कॉर्नवालिस (बंगाल, बिहार, उड़ीसा)।", "रैयतवाड़ी — थॉमस मुनरो; महालवाड़ी — होल्ट मैकेंजी।"],
+            en: ["Permanent Settlement (1793) by Cornwallis in Bengal, Bihar & Odisha (~19% area).", "Ryotwari: Thomas Munro; Mahalwari: Holt Mackenzie."],
+            bn: ["১৭৯৩ সালে লর্ড কর্নওয়ালিস বাংলা, বিহার ও ওড়িশায় চালু করেন।"]
+          }
+        },
+        { id: 209, subject: "HIS",
+          q: { hi: "भारतीय राष्ट्रीय कांग्रेस के प्रथम अधिवेशन के संबंध में कौन-सा कथन सही नहीं है?", en: "Which statement about the first INC session is NOT correct?", bn: "জাতীয় কংগ্রেসের প্রথম অধিবেশন সম্পর্কে কোনটি সঠিক নয়?" },
+          options: { hi: ["28 दिसंबर 1885 को बंबई में हुआ", "इसकी अध्यक्षता दादाभाई नौरोजी ने की", "इसमें 72 प्रतिनिधियों ने भाग लिया", "उस समय वायसराय लॉर्ड डफरिन थे"], en: ["Held 28 Dec 1885 at Bombay", "Presided by Dadabhai Naoroji", "72 delegates attended", "Lord Dufferin was Viceroy"], bn: ["২৮ ডিসেম্বর ১৮৮৫ বোম্বেতে", "সভাপতি ছিলেন দাদাভাই নওরোজি", "৭২ জন প্রতিনিধি", "ভাইসরয় লর্ড ডাফরিন"] },
+          ans: 1,
+          exp: {
+            hi: ["प्रथम अधिवेशन के अध्यक्ष व्योमेश चंद्र बनर्जी (W.C. Bonnerjee) थे।", "संस्थापक: ए.ओ. ह्यूम; स्थान: गोकुलदास तेजपाल संस्कृत कॉलेज, बंबई।", "दादाभाई नौरोजी दूसरे अधिवेशन (1886, कलकत्ता) के अध्यक्ष थे।"],
+            en: ["First session was presided by W.C. Bonnerjee (not Naoroji).", "Dadabhai Naoroji presided over the 2nd session (1886, Calcutta)."],
+            bn: ["প্রথম সভাপতি ছিলেন উমেশচন্দ্র বন্দ্যোপাধ্যায়।"]
+          }
+        },
+        { id: 210, subject: "HIS",
+          q: { hi: "कांग्रेस के अधिवेशनों और प्रमुख घटनाओं का कौन-सा युग्म सही है?", en: "Which pair of Congress session and major event is correct?", bn: "কংগ্রেসের অধিবেশন ও ঘটনার সঠিক জোড়া কোনটি?" },
+          options: { hi: ["1906 कलकत्ता – सूरत विभाजन", "1916 लखनऊ – कांग्रेस-लीग समझौता व नरम-गरम दल पुनर्मिलन", "1929 लाहौर – मौलिक अधिकार प्रस्ताव", "1931 कराची – पूर्ण स्वराज प्रस्ताव"], en: ["1906 Calcutta - Surat split", "1916 Lucknow - Congress-League pact & reunion", "1929 Lahore - Fundamental Rights", "1931 Karachi - Purna Swaraj"], bn: ["১৯০৬ কলকাতা – সুরাট বিভাজন", "১৯১৬ লখনউ – কংগ্রেস-লিগ চুক্তি ও পুনর্মিলন", "১৯২৯ লাহোর – মৌলিক অধিকার", "১৯৩১ করাচি – পূর্ণ স্বরাজ"] },
+          ans: 1,
+          exp: {
+            hi: ["1916 लखनऊ (अध्यक्ष ए.सी. मजूमदार) — लखनऊ समझौता व पुनर्मिलन।", "1907 सूरत विभाजन; 1929 लाहौर — पूर्ण स्वराज; 1931 कराची — मौलिक अधिकार।"],
+            en: ["1916 Lucknow (A.C. Majumdar): Lucknow Pact & reunion of Moderates-Extremists.", "1929 Lahore: Purna Swaraj; 1931 Karachi: Fundamental Rights."],
+            bn: ["১৯১৬ লখনউ অধিবেশনে (অম্বিকাচরণ মজুমদার) লখনউ চুক্তি হয়।"]
+          }
+        },
+        { id: 211, subject: "HIS",
+          q: { hi: "कांग्रेस की पहली महिला अध्यक्ष और पहली भारतीय महिला अध्यक्ष क्रमशः कौन थीं?", en: "First woman President and first Indian woman President of INC respectively:", bn: "কংগ্রেসের প্রথম মহিলা ও প্রথম ভারতীয় মহিলা সভাপতি যথাক্রমে:" },
+          options: { hi: ["सरोजिनी नायडू और एनी बेसेंट", "एनी बेसेंट और सरोजिनी नायडू", "एनी बेसेंट और नेली सेनगुप्ता", "नेली सेनगुप्ता और सरोजिनी नायडू"], en: ["Sarojini Naidu & Annie Besant", "Annie Besant & Sarojini Naidu", "Annie Besant & Nellie Sengupta", "Nellie Sengupta & Sarojini Naidu"], bn: ["সরোজিনী নাইডু ও অ্যানি বেসান্ত", "অ্যানি বেসান্ত ও সরোজিনী নাইডু", "অ্যানি বেসান্ত ও নেলি সেনগুপ্ত", "নেলি সেনগুপ্ত ও সরোজিনী নাইডু"] },
+          ans: 1,
+          exp: {
+            hi: ["एनी बेसेंट — 1917 (कलकत्ता); पहली महिला अध्यक्ष।", "सरोजिनी नायडू — 1925 (कानपुर); पहली भारतीय महिला अध्यक्ष।", "नेली सेनगुप्ता — 1933 (कलकत्ता)।"],
+            en: ["Annie Besant (1917, Calcutta): first woman President.", "Sarojini Naidu (1925, Kanpur): first Indian woman President."],
+            bn: ["অ্যানি বেসান্ত (১৯১৭) এবং সরোজিনী নাইডু (১৯২৫)।"]
+          }
+        },
+        { id: 212, subject: "HIS",
+          q: { hi: "'धन निष्कासन सिद्धांत' (Drain Theory) किसने और किस पुस्तक में दिया?", en: "Who propounded the 'Drain Theory' and in which book?", bn: "'সম্পদ নির্গমন তত্ত্ব' কে ও কোন বইয়ে দেন?" },
+          options: { hi: ["आर.सी. दत्त – Economic History of India", "दादाभाई नौरोजी – Poverty and Un-British Rule in India", "एम.जी. रानाडे – Essays on Indian Economics", "गोखले – हिंद स्वराज"], en: ["R.C. Dutt - Economic History of India", "Dadabhai Naoroji - Poverty and Un-British Rule in India", "M.G. Ranade - Essays", "Gokhale - Hind Swaraj"], bn: ["আর.সি. দত্ত", "দাদাভাই নওরোজি – Poverty and Un-British Rule in India", "রানাডে", "গোখলে"] },
+          ans: 1,
+          exp: {
+            hi: ["दादाभाई नौरोजी ('ग्रैंड ओल्ड मैन ऑफ इंडिया') — पुस्तक 1901।", "ब्रिटिश संसद के पहले भारतीय सदस्य (1892)।"],
+            en: ["Dadabhai Naoroji's book (1901) presented the Drain Theory.", "First Indian MP in British Parliament (1892)."],
+            bn: ["দাদাভাই নওরোজি ১৯০১ সালে এই তত্ত্ব দেন।"]
+          }
+        },
+        { id: 213, subject: "HIS",
+          q: { hi: "बंगाल विभाजन (1905): (1) 16 अक्टूबर 1905 प्रभावी (2) 7 अगस्त स्वदेशी घोषणा (3) 1911 में लॉर्ड मिंटो ने रद्द किया। सही?", en: "Partition of Bengal (1905): (1) 16 Oct 1905 effective (2) 7 Aug Swadeshi (3) Annulled 1911 by Lord Minto. Correct?", bn: "বঙ্গভঙ্গ (১৯০৫): (১) ১৬ অক্টোবর কার্যকর (২) ৭ আগস্ট স্বদেশী (৩) ১৯১১ লর্ড মিন্টো রদ করেন। সঠিক?" },
+          options: { hi: ["केवल 1 और 3", "केवल 1 और 2", "केवल 2 और 3", "1, 2 और 3"], en: ["Only 1 & 3", "Only 1 & 2", "Only 2 & 3", "1, 2 & 3"], bn: ["১ ও ৩", "১ ও ২", "২ ও ৩", "১, ২ ও ৩"] },
+          ans: 1,
+          exp: {
+            hi: ["1911 के दिल्ली दरबार में विभाजन लॉर्ड हार्डिंग-II ने रद्द किया (मिंटो नहीं)।", "16 अक्टूबर को शोक दिवस व टैगोर ने रक्षाबंधन मनाया।"],
+            en: ["Annulled in 1911 under Viceroy Lord Hardinge II (not Minto).", "7 August is observed as National Handloom Day."],
+            bn: ["১৯১১ সালে লর্ড হার্ডিঞ্জ-২ বঙ্গভঙ্গ রদ করেন।"]
+          }
+        },
+        { id: 214, subject: "HIS",
+          q: { hi: "मुस्लिम लीग की स्थापना कब और कहाँ हुई?", en: "When and where was the Muslim League founded?", bn: "মুসলিম লিগ কবে ও কোথায় প্রতিষ্ঠিত হয়?" },
+          options: { hi: ["1906, लखनऊ", "1909, अलीगढ़", "1906, ढाका", "1916, बंबई"], en: ["1906, Lucknow", "1909, Aligarh", "1906, Dhaka", "1916, Bombay"], bn: ["১৯০৬, লখনউ", "১৯০৯, আলিগড়", "১৯০৬, ঢাকা", "১৯১৬, বোম্বে"] },
+          ans: 2,
+          exp: {
+            hi: ["30 दिसंबर 1906, ढाका — आगा खान (प्रथम अध्यक्ष), नवाब सलीमुल्ला।", "1909 मार्ले-मिंटो सुधार: मुसलमानों हेतु पृथक निर्वाचन।"],
+            en: ["Founded 30 Dec 1906 at Dhaka; Aga Khan first President.", "Morley-Minto Reforms (1909) introduced separate electorates."],
+            bn: ["৩০ ডিসেম্বর ১৯০৬ সালে ঢাকায় প্রতিষ্ঠিত হয়।"]
+          }
+        },
+        { id: 215, subject: "HIS",
+          q: { hi: "होमरूल आंदोलन के संबंध में सही कथन चुनिए:", en: "Which statement about the Home Rule movement is correct?", bn: "হোমরুল আন্দোলন সম্পর্কে কোন বিবৃতিটি সঠিক?" },
+          options: { hi: ["तिलक का मुख्यालय मद्रास था", "दोनों 1920 में बनीं", "आयरलैंड से प्रेरित; तिलक (अप्रैल 1916) और एनी बेसेंट (सितंबर 1916)", "गांधीजी ने शुरू किया"], en: ["Tilak HQ Madras", "Both in 1920", "Inspired by Ireland; Tilak April 1916 & Besant Sept 1916", "Started by Gandhi"], bn: ["তিলকের সদর দপ্তর মাদ্রাজ", "১৯২০ সালে", "আয়ারল্যান্ড থেকে অনুপ্রাণিত; তিলক এপ্রিল ১৯১৬ ও বেসান্ত সেপ্টেম্বর ১৯১৬", "গান্ধীজি শুরু করেন"] },
+          ans: 2,
+          exp: {
+            hi: ["तिलक — बेलगाम (अप्रैल 1916); एनी बेसेंट — अड्यार, मद्रास (सितंबर 1916)।", "बेसेंट के पत्र: न्यू इंडिया व कॉमनवील।"],
+            en: ["Tilak: April 1916 (Belgaum); Annie Besant: Sept 1916 (Madras).", "Besant's papers: New India & Commonweal."],
+            bn: ["তিলক এপ্রিল ১৯১৬ এবং অ্যানি বেসান্ত সেপ্টেম্বর ১৯১৬ সালে লিগ গড়েন।"]
+          }
+        },
+        { id: 216, subject: "HIS",
+          q: { hi: "जलियाँवाला बाग हत्याकांड के संबंध में कौन-सा युग्म गलत है?", en: "Which pair about Jallianwala Bagh massacre is INCORRECT?", bn: "জালিয়ানওয়ালাবাগ হত্যাকাণ্ড সম্পর্কে কোন জোড়াটি ভুল?" },
+          options: { hi: ["तिथि – 13 अप्रैल 1919", "आदेश – जनरल रेजिनाल्ड डायर", "जाँच आयोग – साइमन आयोग", "नाइटहुड लौटाई – रवींद्रनाथ टैगोर"], en: ["Date - 13 April 1919", "Order - General Dyer", "Inquiry - Simon Commission", "Knighthood returned - Tagore"], bn: ["১৩ এপ্রিল ১৯১৯", "জেনারেল ডায়ার", "তদন্ত – সাইমন কমিশন", "নাইটহুড ত্যাগ – রবীন্দ্রনাথ"] },
+          ans: 2,
+          exp: {
+            hi: ["जाँच आयोग हंटर आयोग (1919) था, साइमन आयोग नहीं।", "उधम सिंह ने 1940 में लंदन में माइकल ओ'डायर को मारा।"],
+            en: ["Inquiry body was the Hunter Commission (1919), not Simon Commission.", "Tagore returned his knighthood in protest."],
+            bn: ["তদন্ত কমিশন ছিল হান্টার কমিশন (১৯১৯)।"]
+          }
+        },
+        { id: 217, subject: "HIS",
+          q: { hi: "असहयोग आंदोलन (1920–22) किस घटना के कारण वापस लिया गया?", en: "Why did Gandhi withdraw the Non-Cooperation Movement?", bn: "কোন ঘটনার পর অসহযোগ আন্দোলন প্রত্যাহার করা হয়?" },
+          options: { hi: ["जलियाँवाला बाग", "चौरी-चौरा कांड (5 फरवरी 1922)", "काकोरी कांड", "मोपला विद्रोह"], en: ["Jallianwala Bagh", "Chauri Chaura incident (5 Feb 1922)", "Kakori incident", "Moplah revolt"], bn: ["জালিয়ানওয়ালাবাগ", "চৌরিচৌরা কাণ্ড (৫ ফেব্রুয়ারি ১৯২২)", "কাকোরি", "মোপলা"] },
+          ans: 1,
+          exp: {
+            hi: ["चौरी-चौरा (गोरखपुर, UP): 22 पुलिसकर्मी मारे गए; 12 फरवरी 1922 को आंदोलन स्थगित।", "इसके बाद सी.आर. दास व मोतीलाल नेहरू ने स्वराज पार्टी (1923) बनाई।"],
+            en: ["5 Feb 1922: 22 policemen killed at Chauri Chaura; suspended 12 Feb 1922.", "Swaraj Party formed in 1923 by C.R. Das & Motilal Nehru."],
+            bn: ["৫ ফেব্রুয়ারি ১৯২২ চৌরিচৌরা ঘটনায় ২২ পুলিশকর্মী নিহত হন।"]
+          }
+        },
+        { id: 218, subject: "HIS",
+          q: { hi: "कालक्रम में लगाएँ: (1) रॉलेट एक्ट (2) चंपारण (3) साइमन कमीशन (4) चौरी-चौरा", en: "Chronological order: (1) Rowlatt Act (2) Champaran (3) Simon Commission (4) Chauri Chaura", bn: "কালানুক্রম: (১) রাওলাট আইন (২) চম্পারণ (৩) সাইমন কমিশন (৪) চৌরিচৌরা" },
+          options: { hi: ["1, 2, 4, 3", "2, 1, 4, 3", "2, 1, 3, 4", "1, 2, 3, 4"], en: ["1, 2, 4, 3", "2, 1, 4, 3", "2, 1, 3, 4", "1, 2, 3, 4"], bn: ["১, ২, ৪, ৩", "২, ১, ৪, ৩", "২, ১, ৩, ৪", "১, ২, ৩, ৪"] },
+          ans: 1,
+          exp: {
+            hi: ["चंपारण (1917) → रॉलेट एक्ट (1919) → चौरी-चौरा (1922) → साइमन कमीशन (1928)।"],
+            en: ["Champaran 1917 → Rowlatt 1919 → Chauri Chaura 1922 → Simon 1928."],
+            bn: ["চম্পারণ ১৯১৭ → রাওলাট ১৯১৯ → চৌরিচৌরা ১৯২২ → সাইমন ১৯২৮।"]
+          }
+        },
+        { id: 219, subject: "HIS",
+          q: { hi: "साइमन कमीशन विरोध के दौरान लाहौर में लाठीचार्ज से किस नेता की मृत्यु हुई?", en: "Which leader died after lathi-charge against Simon Commission in Lahore?", bn: "সাইমন কমিশন বিরোধী লাঠিচার্জে কোন নেতার মৃত্যু হয়?" },
+          options: { hi: ["भगत सिंह", "चंद्रशेखर आज़ाद", "लाला लाजपत राय", "मदन मोहन मालवीय"], en: ["Bhagat Singh", "Chandrashekhar Azad", "Lala Lajpat Rai", "Madan Mohan Malaviya"], bn: ["ভগৎ সিং", "চন্দ্রশেখর আজাদ", "লালা লাজপত রায়", "মদনমোহন মালব্য"] },
+          ans: 2,
+          exp: {
+            hi: ["लाला लाजपत राय ('पंजाब केसरी') — 17 नवंबर 1928 को मृत्यु।", "बदले में भगत सिंह व राजगुरु ने जे.पी. सांडर्स को मारा (17 दिसंबर 1928)।"],
+            en: ["Lala Lajpat Rai died on 17 Nov 1928 after police lathi-charge.", "Bhagat Singh & Rajguru avenged him by killing Saunders."],
+            bn: ["১৭ নভেম্বর ১৯২৮ সালে লালা লাজপত রায় মারা যান।"]
+          }
+        },
+        { id: 220, subject: "HIS",
+          q: { hi: "दांडी मार्च के संबंध में कौन-सा कथन सही नहीं है?", en: "Which statement about Dandi March is NOT correct?", bn: "ডান্ডি মার্চ সম্পর্কে কোনটি সঠিক নয়?" },
+          options: { hi: ["12 मार्च 1930 को साबरमती से शुरू", "गांधीजी के साथ 78 अनुयायी थे", "6 अप्रैल 1930 को नमक कानून तोड़ा", "यह असहयोग आंदोलन का प्रारंभ था"], en: ["Began 12 March 1930 from Sabarmati", "78 followers", "Broke salt law on 6 April 1930", "Start of Non-Cooperation Movement"], bn: ["১২ মার্চ ১৯৩০ শুরু", "৭৮ জন অনুসারী", "৬ এপ্রিল লবণ আইন ভঙ্গ", "অসহযোগ আন্দোলনের শুরু"] },
+          ans: 3,
+          exp: {
+            hi: ["दांडी मार्च ने सविनय अवज्ञा आंदोलन (1930) शुरू किया, असहयोग नहीं।", "दूरी ~385 किमी (24 दिन); दांडी — नवसारी जिला, गुजरात।"],
+            en: ["Dandi March launched the Civil Disobedience Movement (1930).", "Distance ~385 km over 24 days."],
+            bn: ["ডান্ডি মার্চ আইন অমান্য আন্দোলনের (১৯৩০) সূচনা করে।"]
+          }
+        },
+        { id: 221, subject: "HIS",
+          q: { hi: "'सीमांत गांधी' खान अब्दुल गफ्फार खान ने किस संगठन की स्थापना की?", en: "Khan Abdul Ghaffar Khan founded which organisation?", bn: "'সীমান্ত গান্ধী' কোন সংগঠন প্রতিষ্ঠা করেন?" },
+          options: { hi: ["खुदाई खिदमतगार (लाल कुर्ती)", "अहरार आंदोलन", "खाकसार आंदोलन", "जमीयत-उल-उलेमा"], en: ["Khudai Khidmatgar (Red Shirts)", "Ahrar", "Khaksar", "Jamiat-ul-Ulema"], bn: ["খুদাই খিদমতগার (লাল কুর্তা)", "আহরার", "খাকসার", "জমিয়ত"] },
+          ans: 0,
+          exp: {
+            hi: ["खुदाई खिदमतगार (1929, NWFP) — 'लाल कुर्ती'।", "भारत रत्न (1987) पाने वाले पहले गैर-भारतीय नागरिक।"],
+            en: ["Khudai Khidmatgar (1929, NWFP); first non-Indian Bharat Ratna (1987)."],
+            bn: ["১৯২৯ সালে প্রতিষ্ঠিত; প্রথম অ-ভারতীয় ভারতরত্ন (১৯৮৭)।"]
+          }
+        },
+        { id: 222, subject: "HIS",
+          q: { hi: "गांधी-इरविन समझौता (5 मार्च 1931) के बारे में सही कथन:", en: "Correct statement about Gandhi-Irwin Pact (5 March 1931):", bn: "গান্ধী-আরউইন চুক্তি (৫ মার্চ ১৯৩১) সম্পর্কে সঠিক:" },
+          options: { hi: ["भगत सिंह रिहा हुए", "प्रथम गोलमेज़ में कांग्रेस गई", "पूर्ण स्वतंत्रता घोषित", "सविनय अवज्ञा स्थगित व द्वितीय गोलमेज़ में भाग लेने की सहमति"], en: ["Bhagat Singh released", "1st RTC attended", "Complete independence", "Civil Disobedience suspended; agreed to 2nd RTC"], bn: ["ভগৎ সিং মুক্তি", "১ম গোলটেবিল", "পূর্ণ স্বাধীনতা", "আইন অমান্য স্থগিত ও ২য় গোলটেবিলে অংশগ্রহণের সম্মতি"] },
+          ans: 3,
+          exp: {
+            hi: ["कांग्रेस ने केवल द्वितीय गोलमेज़ सम्मेलन (1931) में भाग लिया।", "कराची अधिवेशन (मार्च 1931) में समझौते की पुष्टि हुई।"],
+            en: ["Gandhi attended the 2nd RTC as sole Congress representative."],
+            bn: ["গান্ধীজি ২য় গোলটেবিল বৈঠকে যোগ দেন।"]
+          }
+        },
+        { id: 223, subject: "HIS",
+          q: { hi: "पूना पैक्ट (24 सितंबर 1932) के संबंध में सही कथन:", en: "Correct statement about the Poona Pact (24 Sept 1932):", bn: "পুনা চুক্তি (২৪ সেপ্টেম্বর ১৯৩২) সম্পর্কে সঠিক:" },
+          options: { hi: ["गांधी और जिन्ना के बीच", "पृथक निर्वाचन स्वीकार", "संयुक्त निर्वाचन में दलितों हेतु 147 आरक्षित सीटें", "साबरमती आश्रम में"], en: ["Gandhi & Jinnah", "Accepted separate electorates", "147 reserved seats in joint electorate for depressed classes", "At Sabarmati"], bn: ["গান্ধী ও জিন্না", "পৃথক নির্বাচন", "যৌথ নির্বাচনে ১৪৭টি সংরক্ষিত আসন", "সবরমতীতে"] },
+          ans: 2,
+          exp: {
+            hi: ["गांधी व डॉ. अंबेडकर के बीच (यरवदा जेल); सीटें 71 से बढ़कर 147।", "पृष्ठभूमि: रैम्जे मैकडोनाल्ड का सांप्रदायिक पंचाट (1932)।"],
+            en: ["Signed between Gandhi & Dr. Ambedkar at Yerwada Jail (71 → 147 seats)."],
+            bn: ["গান্ধী ও আম্বেদকরের মধ্যে ইয়েরওয়াড়া জেলে স্বাক্ষরিত।"]
+          }
+        },
+        { id: 224, subject: "HIS",
+          q: { hi: "भारत छोड़ो आंदोलन (1942) के संबंध में गलत कथन:", en: "NOT correct about Quit India Movement (1942):", bn: "ভারত ছাড়ো আন্দোলন (১৯৪২) সম্পর্কে ভুল বিবৃতি:" },
+          options: { hi: ["8 अगस्त 1942 ग्वालिया टैंक मैदान", "गांधीजी का 'करो या मरो' नारा", "'भारत छोड़ो' नारा युसूफ मेहरअली", "मुस्लिम लीग व CPI ने पूर्ण समर्थन दिया"], en: ["8 Aug 1942 Gowalia Tank", "Do or Die by Gandhi", "Quit India by Yusuf Meherally", "Muslim League & CPI fully supported it"], bn: ["৮ আগস্ট গোয়ালিয়া ট্যাংক", "করেঙ্গে ইয়া মরেঙ্গে", "ইউসুফ মেহেরালি", "মুসলিম লিগ ও CPI পূর্ণ সমর্থন দেয়"] },
+          ans: 3,
+          exp: {
+            hi: ["मुस्लिम लीग और कम्युनिस्ट पार्टी (CPI) ने इस आंदोलन का विरोध/असमर्थन किया।", "अरुणा आसफ अली ने 9 अगस्त को तिरंगा फहराया।"],
+            en: ["Muslim League, CPI & Hindu Mahasabha opposed/did not support it."],
+            bn: ["মুসলিম লিগ ও CPI এতে সমর্থন দেয়নি।"]
+          }
+        },
+        { id: 225, subject: "HIS",
+          q: { hi: "भारत छोड़ो आंदोलन की समानांतर सरकारों का सही युग्म:", en: "Correct pair of parallel governments during Quit India:", bn: "সমান্তরাল সরকারের সঠিক জোড়া:" },
+          options: { hi: ["सतारा – चित्तू पांडे", "बलिया – चित्तू पांडे", "तामलुक – नाना पाटिल", "बलिया – जातीय सरकार"], en: ["Satara - Chittu Pande", "Ballia - Chittu Pande", "Tamluk - Nana Patil", "Ballia - Jatiya Sarkar"], bn: ["সাতারা – চিত্তু পাণ্ডে", "বালিয়া – চিত্তু পাণ্ডে", "তমলুক – নানা পাতিল", "বালিয়া – জাতীয় সরকার"] },
+          ans: 1,
+          exp: {
+            hi: ["बलिया — चित्तू पांडे (पहली); तामलुक — जातीय सरकार; सतारा — प्रति सरकार (सबसे लंबी)।"],
+            en: ["Ballia (Chittu Pande, first); Tamluk (Jatiya Sarkar); Satara (Nana Patil, longest)."],
+            bn: ["বালিয়ায় চিত্তু পাণ্ডে; তমলুকে জাতীয় সরকার।"]
+          }
+        },
+        { id: 226, subject: "HIS",
+          q: { hi: "आज़ाद हिंद की अस्थायी सरकार के बारे में सही कथन:", en: "Correct statement about Provisional Govt of Azad Hind:", bn: "আজাদ হিন্দ অস্থায়ী সরকার সম্পর্কে সঠিক:" },
+          options: { hi: ["21 अक्टूबर 1943, सिंगापुर (सुभाषचंद्र बोस)", "1942 टोक्यो (रासबिहारी बोस)", "1941 बर्लिन", "किसी देश ने मान्यता नहीं दी"], en: ["21 Oct 1943, Singapore by Subhas Bose", "1942 Tokyo", "1941 Berlin", "No recognition"], bn: ["২১ অক্টোবর ১৯৪৩, সিঙ্গাপুর (সুভাষ বোস)", "১৯৪২ টোকিও", "১৯৪১ বার্লিন", "কোনো স্বীকৃতি নেই"] },
+          ans: 0,
+          exp: {
+            hi: ["जापान, जर्मनी, इटली सहित 9 देशों ने मान्यता दी।", "अंडमान-निकोबार का नाम 'शहीद' व 'स्वराज' द्वीप रखा।"],
+            en: ["Founded by Netaji at Singapore; recognised by 9 countries incl. Japan."],
+            bn: ["সুভাষচন্দ্র বসু সিঙ্গাপুরে গঠন করেন।"]
+          }
+        },
+        { id: 227, subject: "HIS",
+          q: { hi: "कैबिनेट मिशन (1946) के सदस्यों में कौन शामिल नहीं था?", en: "Who was NOT a member of the Cabinet Mission (1946)?", bn: "ক্যাবিনেট মিশনের (১৯৪৬) সদস্য কে ছিলেন না?" },
+          options: { hi: ["पेथिक लॉरेंस", "स्टैफ़र्ड क्रिप्स", "लॉर्ड वेवेल", "ए.वी. अलेक्जेंडर"], en: ["Pethick-Lawrence", "Stafford Cripps", "Lord Wavell", "A.V. Alexander"], bn: ["পেথিক লরেন্স", "স্ট্যাফোর্ড ক্রিপস", "লর্ড ওয়াভেল", "এ.ভি. আলেকজান্ডার"] },
+          ans: 2,
+          exp: {
+            hi: ["लॉर्ड वेवेल उस समय भारत के वायसराय थे, मिशन के सदस्य नहीं।", "अध्यक्ष: पेथिक लॉरेंस; अन्य सदस्य: क्रिप्स व अलेक्जेंडर।"],
+            en: ["Wavell was the Viceroy, not a Cabinet Mission member."],
+            bn: ["লর্ড ওয়াভেল ভাইসরয় ছিলেন, সদস্য নন।"]
+          }
+        },
+        { id: 228, subject: "HIS",
+          q: { hi: "गांधीजी ने क्रिप्स प्रस्तावों (1942) को क्या कहा था?", en: "How did Gandhi describe Cripps proposals (1942)?", bn: "গান্ধীজি ক্রিপস প্রস্তাবকে কী বলেছিলেন?" },
+          options: { hi: ["बिना वकील, बिना अपील", "पोस्ट-डेटेड चेक (उत्तरतिथीय चेक)", "हिमालयी भूल", "कागज़ी शेर"], en: ["No vakil, no appeal", "Post-dated cheque", "Himalayan blunder", "Paper tiger"], bn: ["বিনা উকিল", "পোস্ট-ডেটেড চেক", "হিমালয়ান ব্লান্ডার", "কাগজের বাঘ"] },
+          ans: 1,
+          exp: {
+            hi: ["'A post-dated cheque on a crashing/failing bank'।"],
+            en: ["Called it a 'post-dated cheque on a crashing bank'."],
+            bn: ["একটি ফেল করা ব্যাংকের পোস্ট-ডেটেড চেক।"]
+          }
+        },
+        { id: 229, subject: "HIS",
+          q: { hi: "केंद्रीय विधानसभा में 8 अप्रैल 1929 को बम किसने फेंका?", en: "Who threw a bomb in the Central Assembly on 8 April 1929?", bn: "কেন্দ্রীয় আইনসভায় বোমা কে নিক্ষেপ করেন?" },
+          options: { hi: ["भगत सिंह और बटुकेश्वर दत्त", "आज़ाद और राजगुरु", "सुखदेव और वोहरा", "बिस्मिल और अशफ़ाकउल्ला"], en: ["Bhagat Singh & Batukeshwar Dutt", "Azad & Rajguru", "Sukhdev & Vohra", "Bismil & Ashfaqulla"], bn: ["ভগৎ সিং ও বটুকেশ্বর দত্ত", "আজাদ ও রাজগুরু", "সুখদেব", "বিসমিল"] },
+          ans: 0,
+          exp: {
+            hi: ["पब्लिक सेफ्टी व ट्रेड डिस्प्यूट बिल के विरोध में; 'इंकलाब ज़िंदाबाद' नारा।", "भगत सिंह, राजगुरु, सुखदेव को 23 मार्च 1931 को फाँसी।"],
+            en: ["Protesting Public Safety & Trade Disputes Bills; hanged 23 March 1931."],
+            bn: ["২৩ মার্চ ১৯৩১ সালে ভগৎ সিং, রাজগুরু ও সুখদেবের ফাঁসি হয়।"]
+          }
+        },
+        { id: 230, subject: "HIS",
+          q: { hi: "काकोरी षड्यंत्र (9 अगस्त 1925) से कौन संबंधित नहीं था?", en: "Who was NOT linked with the Kakori conspiracy (1925)?", bn: "কাকোরি ষড়যন্ত্রের (১৯২৫) সাথে কে যুক্ত ছিলেন না?" },
+          options: { hi: ["रामप्रसाद बिस्मिल", "अशफ़ाकउल्ला खान", "सूर्य सेन", "राजेंद्र लाहिड़ी"], en: ["Ram Prasad Bismil", "Ashfaqulla Khan", "Surya Sen", "Rajendra Lahiri"], bn: ["রামপ্রসাদ বিসমিল", "আশফাকউল্লাহ খান", "সূর্য সেন", "রাজেন্দ্র লাহিড়ী"] },
+          ans: 2,
+          exp: {
+            hi: ["सूर्य सेन ('मास्टर दा') — चटगाँव शस्त्रागार छापा (18 अप्रैल 1930)।", "काकोरी में HRA के 4 क्रांतिकारियों को फाँसी हुई।"],
+            en: ["Surya Sen led the Chittagong Armoury Raid (1930)."],
+            bn: ["সূর্য সেন চট্টগ্রাম অস্ত্রাগার লুণ্ঠনের (১৯৩০) নেতা ছিলেন।"]
+          }
+        },
+        { id: 231, subject: "HIS",
+          q: { hi: "'गदर पार्टी' के संबंध में सही कथन:", en: "Correct statement about Ghadar Party:", bn: "গদর পার্টি সম্পর্কে সঠিক:" },
+          options: { hi: ["1913 सैन फ्रांसिस्को; लाला हरदयाल प्रमुख संस्थापक", "बर्लिन में स्थापना", "अहिंसक संगठन", "अध्यक्ष भगत सिंह"], en: ["1913 San Francisco; Lala Har Dayal key founder", "Founded Berlin", "Non-violent", "Bhagat Singh President"], bn: ["১৯১৩ সান ফ্রান্সিসকো; লালা হরদয়াল", "বার্লিন", "অহিংস", "ভগৎ সিং"] },
+          ans: 0,
+          exp: {
+            hi: ["अध्यक्ष: सोहन सिंह भकना; सचिव: लाला हरदयाल; मुख्यालय: युगांतर आश्रम।"],
+            en: ["President Sohan Singh Bhakna; Secretary Lala Har Dayal."],
+            bn: ["সভাপতি সোহন সিং ভাকনা; সম্পাদক লালা হরদয়াল।"]
+          }
+        },
+        { id: 232, subject: "HIS",
+          q: { hi: "'स्वराज मेरा जन्मसिद्ध अधिकार है और मैं इसे लेकर रहूँगा' — किसने कहा?", en: "Who said 'Swaraj is my birthright and I shall have it'?", bn: "উক্তিটি কার?" },
+          options: { hi: ["लाला लाजपत राय", "बिपिनचंद्र पाल", "अरविंद घोष", "बाल गंगाधर तिलक"], en: ["Lala Lajpat Rai", "Bipin Chandra Pal", "Aurobindo Ghosh", "Bal Gangadhar Tilak"], bn: ["লাজপত রায়", "বিপিনচন্দ্র পাল", "অরবিন্দ ঘোষ", "বাল গঙ্গাধর তিলক"] },
+          ans: 3,
+          exp: {
+            hi: ["तिलक ('लोकमान्य'); पत्र: केसरी (मराठी) व मराठा (अंग्रेजी); पुस्तक: गीता रहस्य।"],
+            en: ["Lokmanya Tilak; papers Kesari & Maratha; book Gita Rahasya."],
+            bn: ["বাল গঙ্গাধর তিলকের বিখ্যাত উক্তি।"]
+          }
+        },
+        { id: 233, subject: "HIS",
+          q: { hi: "भारतीय स्वतंत्रता अधिनियम, 1947 के बारे में सही कथन:", en: "Correct statement about Indian Independence Act, 1947:", bn: "ভারতীয় স্বাধীনতা আইন, ১৯৪৭ সম্পর্কে সঠিক:" },
+          options: { hi: ["माउंटबेटन योजना (3 जून 1947) पर आधारित; 18 जुलाई को शाही स्वीकृति", "संविधान सभा द्वारा पारित", "भारत तुरंत गणराज्य बना", "रियासतों का विलय अनिवार्य"], en: ["Based on Mountbatten Plan; royal assent 18 July 1947", "Passed by Constituent Assembly", "Immediately republic", "Princely merger compulsory"], bn: ["মাউন্টব্যাটেন পরিকল্পনার ভিত্তিতে; ১৮ জুলাই রাজকীয় সম্মতি", "গণপরিষদ", "প্রজাতন্ত্র", "বাধ্যতামূলক"] },
+          ans: 0,
+          exp: {
+            hi: ["15 अगस्त 1947 से प्रभावी; भारत 26 जनवरी 1950 को गणराज्य बना।"],
+            en: ["Effective 15 Aug 1947; India became a republic on 26 Jan 1950."],
+            bn: ["১৫ আগস্ট ১৯৪৭ থেকে কার্যকর হয়।"]
+          }
+        },
+        { id: 234, subject: "HIS",
+          q: { hi: "समाचार-पत्र और संस्थापक का कौन-सा युग्म गलत है?", en: "Which newspaper-founder pair is INCORRECT?", bn: "পত্রিকা ও প্রতিষ্ঠাতার ভুল জোড়া কোনটি?" },
+          options: { hi: ["अल-हिलाल – मौलाना आज़ाद", "यंग इंडिया – महात्मा गांधी", "न्यू इंडिया – एनी बेसेंट", "मूकनायक – बाल गंगाधर तिलक"], en: ["Al-Hilal - Maulana Azad", "Young India - Gandhi", "New India - Annie Besant", "Mooknayak - Tilak"], bn: ["আল-হিলাল – আজাদ", "ইয়ং ইন্ডিয়া – গান্ধী", "নিউ ইন্ডিয়া – বেসান্ত", "মूकনায়ক – তিলক"] },
+          ans: 3,
+          exp: {
+            hi: ["मूकनायक (1920) — डॉ. बी.आर. अंबेडकर।", "तिलक के पत्र: केसरी व मराठा।"],
+            en: ["Mooknayak (1920) was founded by Dr. B.R. Ambedkar."],
+            bn: ["মूकনায়ক পত্রিকাটি ড. আম্বেদকরের।"]
+          }
+        },
+        { id: 235, subject: "HIS",
+          q: { hi: "वायसराय और घटना का गलत युग्म चुनिए:", en: "INCORRECT Viceroy-event pair:", bn: "ভাইসরয় ও ঘটনার ভুল জোড়া:" },
+          options: { hi: ["लॉर्ड लिटन – वर्नाक्युलर प्रेस एक्ट (1878)", "लॉर्ड रिपन – इल्बर्ट बिल विवाद", "लॉर्ड कर्ज़न – कांग्रेस की स्थापना", "लॉर्ड इरविन – साइमन कमीशन व दांडी मार्च"], en: ["Lytton - Vernacular Press Act", "Ripon - Ilbert Bill", "Curzon - Foundation of INC", "Irwin - Simon & Dandi"], bn: ["লিটন – ভার্নাকুলার প্রেস", "রিপন – ইলবার্ট বিল", "কার্জন – কংগ্রেস প্রতিষ্ঠা", "আরউইন – সাইমন ও ডান্ডি"] },
+          ans: 2,
+          exp: {
+            hi: ["कांग्रेस की स्थापना (1885) लॉर्ड डफरिन के कार्यकाल में हुई।", "कर्ज़न (1899–1905): बंगाल विभाजन।"],
+            en: ["INC was founded (1885) during Lord Dufferin's tenure."],
+            bn: ["১৮৮৫ সালে লর্ড ডাফরিনের আমলে কংগ্রেস প্রতিষ্ঠিত হয়।"]
+          }
+        },
+        { id: 236, subject: "HIS",
+          q: { hi: "'व्यक्तिगत सत्याग्रह' (1940) के पहले और दूसरे सत्याग्रही कौन थे?", en: "First and second satyagrahis of Individual Satyagraha (1940):", bn: "ব্যক্তিগত সত্যাগ্রহের (১৯৪০) প্রথম ও দ্বিতীয় সত্যাগ্রহী:" },
+          options: { hi: ["नेहरू और पटेल", "विनोबा भावे और जवाहरलाल नेहरू", "गांधी और विनोबा भावे", "सरोजिनी नायडू और राजाजी"], en: ["Nehru & Patel", "Vinoba Bhave & Jawaharlal Nehru", "Gandhi & Vinoba", "Sarojini & Rajaji"], bn: ["নেহরু ও প্যাটেল", "বিনোবা ভাবে ও জওহরলাল নেহরু", "গান্ধী ও বিনোবা", "সরোজিনী"] },
+          ans: 1,
+          exp: {
+            hi: ["17 अक्टूबर 1940; पहले: विनोबा भावे, दूसरे: नेहरू, तीसरे: ब्रह्म दत्त।", "इसे 'दिल्ली चलो आंदोलन' भी कहा जाता था।"],
+            en: ["1st: Vinoba Bhave; 2nd: Jawaharlal Nehru; 3rd: Brahma Datt."],
+            bn: ["প্রথম বিনোবা ভাবে, দ্বিতীয় জওহরলাল নেহরু।"]
+          }
+        },
+        { id: 237, subject: "HIS",
+          q: { hi: "अंतिम वायसराय और स्वतंत्र भारत के पहले व अंतिम भारतीय गवर्नर जनरल:", en: "Last Viceroy & first/last Indian Governor-General:", bn: "শেষ ভাইসরয় এবং প্রথম ও শেষ ভারতীয় গভর্নর-জেনারেল:" },
+          options: { hi: ["वेवेल और राजाजी", "माउंटबेटन और पटेल", "लॉर्ड माउंटबेटन और सी. राजगोपालाचारी", "लिनलिथगो और नेहरू"], en: ["Wavell & Rajaji", "Mountbatten & Patel", "Lord Mountbatten & C. Rajagopalachari", "Linlithgow & Nehru"], bn: ["ওয়াভেল", "মাউন্টব্যাটেন ও প্যাটেল", "লর্ড মাউন্টব্যাটেন ও সি. রাজাগোপালাচারী", "নেহরু"] },
+          ans: 2,
+          exp: {
+            hi: ["माउंटबेटन: अंतिम वायसराय व पहले स्वतंत्र GG।", "सी. राजगोपालाचारी (1948–50): पहले व अंतिम भारतीय GG (भारत रत्न 1954)।"],
+            en: ["Mountbatten was last Viceroy; Rajaji was the only Indian GG."],
+            bn: ["সি. রাজাগোপালাচারী ছিলেন একমাত্র ভারতীয় গভর্নর-জেনারেল।"]
+          }
+        },
+        { id: 238, subject: "HIS",
+          q: { hi: "निम्नलिखित नारों और प्रवर्तकों का सही युग्म कौन-सा है?", en: "Which slogan-originator pair is correct?", bn: "স্লোগান ও প্রবক্তার সঠিক জোড়া কোনটি?" },
+          options: { hi: ["इंकलाब ज़िंदाबाद – भगत सिंह", "करो या मरो – सुभाषचंद्र बोस", "'जय हिंद' – सुभाषचंद्र बोस (आबिद हसन सफ़रानी से प्रेरित)", "दिल्ली चलो – महात्मा गांधी"], en: ["Inquilab Zindabad - Bhagat Singh", "Do or Die - Bose", "'Jai Hind' - Subhas Bose (from Abid Hasan Safrani)", "Delhi Chalo - Gandhi"], bn: ["ইনকিলাব", "করেঙ্গে ইয়া মরেঙ্গে", "'জয় হিন্দ' – সুভাষ বোস (আবিদ হাসান থেকে অনুপ্রাণিত)", "দিল্লি চলো"] },
+          ans: 2,
+          exp: {
+            hi: ["'इंकलाब ज़िंदाबाद' — मौलाना हसरत मोहानी (1921); भगत सिंह ने लोकप्रिय बनाया।", "'करो या मरो' — गांधीजी; 'दिल्ली चलो' — सुभाषचंद्र बोस।"],
+            en: ["'Jai Hind' was popularised by Bose (suggested by Abid Hasan Safrani).", "'Inquilab Zindabad' was coined by Hasrat Mohani."],
+            bn: ["'জয় হিন্দ' স্লোগানটি সুভাষ বোস জনপ্রিয় করেন।"]
+          }
+        },
+
+        // ==================== INDIAN GEOGRAPHY: Q239–Q246 ====================
+        { id: 239, subject: "GEO",
+          q: { hi: "कर्क रेखा भारत के कितने राज्यों से गुजरती है और कौन-सा शामिल नहीं है?", en: "Through how many states does the Tropic of Cancer pass, and which is NOT among them?", bn: "কর্কটক্রান্তি রেখা ভারতের কয়টি রাজ্যের উপর দিয়ে গেছে এবং কোনটি নয়?" },
+          options: { hi: ["8 राज्य; ओडिशा", "8 राज्य; झारखंड", "7 राज्य; मिज़ोरम", "9 राज्य; बिहार"], en: ["8 states; Odisha", "8 states; Jharkhand", "7 states; Mizoram", "9 states; Bihar"], bn: ["৮টি রাজ্য; ওড়িশা", "৮টি; ঝাড়খণ্ড", "৭টি; মিজোরাম", "৯টি; বিহার"] },
+          ans: 0,
+          exp: {
+            hi: ["8 राज्य: गुजरात, राजस्थान, MP, छत्तीसगढ़, झारखंड, प. बंगाल, त्रिपुरा, मिज़ोरम।", "माही नदी कर्क रेखा को दो बार काटती है।"],
+            en: ["8 states: Gujarat, Rajasthan, MP, Chhattisgarh, Jharkhand, WB, Tripura, Mizoram.", "Mahi river crosses it twice."],
+            bn: ["৮টি রাজ্য; ওড়িশা ও বিহারের উপর দিয়ে যায় না।"]
+          }
+        },
+        { id: 240, subject: "GEO",
+          q: { hi: "भारतीय मानक समय (IST) किस देशांतर रेखा पर आधारित है?", en: "IST is based on which longitude and passes near which city?", bn: "IST কোন দ্রাঘিমাংশের উপর ভিত্তি করে?" },
+          options: { hi: ["80°30'E – नागपुर", "82°30'E – मिर्ज़ापुर", "85°30'E – पटना", "77°30'E – दिल्ली"], en: ["80°30'E - Nagpur", "82°30'E - Mirzapur", "85°30'E - Patna", "77°30'E - Delhi"], bn: ["80°30'E – নাগপুর", "82°30'E – মির্জাপুর", "85°30'E – পাটনা", "77°30'E – দিল্লি"] },
+          ans: 1,
+          exp: {
+            hi: ["IST = GMT + 5:30 घंटे; मिर्ज़ापुर (UP) के निकट से गुजरती है।", "यह 5 राज्यों (UP, MP, छत्तीसगढ़, ओडिशा, आंध्र प्रदेश) से गुजरती है।"],
+            en: ["82°30'E near Mirzapur (UP); GMT + 5:30; passes through 5 states."],
+            bn: ["মির্জাপুরের (UP) কাছ দিয়ে গেছে; GMT + ৫:৩০।"]
+          }
+        },
+        { id: 241, subject: "GEO",
+          q: { hi: "सीमा लंबाई के घटते क्रम में लगाएँ: (1) चीन (2) पाकिस्तान (3) बांग्लादेश (4) नेपाल", en: "Decreasing order of border length: (1) China (2) Pakistan (3) Bangladesh (4) Nepal", bn: "সীমান্ত দৈর্ঘ্যের অধঃক্রম: (১) চীন (২) পাকিস্তান (৩) বাংলাদেশ (৪) নেপাল" },
+          options: { hi: ["1, 3, 2, 4", "3, 2, 1, 4", "1, 2, 3, 4", "3, 1, 2, 4"], en: ["1, 3, 2, 4", "3, 2, 1, 4", "1, 2, 3, 4", "3, 1, 2, 4"], bn: ["১, ৩, ২, ৪", "৩, ২, ১, ৪", "১, ২, ৩, ৪", "৩, ১, ২, ৪"] },
+          ans: 3,
+          exp: {
+            hi: ["बांग्लादेश (4,096 किमी) > चीन (3,488) > पाकिस्तान (3,323) > नेपाल (1,751)।", "सबसे छोटी सीमा: अफगानिस्तान (106 किमी)।"],
+            en: ["Bangladesh (4,096 km) > China (3,488) > Pakistan (3,323) > Nepal (1,751)."],
+            bn: ["বাংলাদেশ (৪,০৯৬ কিমি) ভারতের দীর্ঘতম স্থলসীমান্ত।"]
+          }
+        },
+        { id: 242, subject: "GEO",
+          q: { hi: "अंडमान और निकोबार द्वीप समूह को अलग करने वाला जल-मार्ग:", en: "Channel separating Andaman and Nicobar Islands:", bn: "আন্দামান ও নিকোবরকে পৃথককারী চ্যানেল:" },
+          options: { hi: ["8° चैनल", "9° चैनल", "10° चैनल", "पाक जलडमरूमध्य"], en: ["8° Channel", "9° Channel", "10° Channel", "Palk Strait"], bn: ["৮° চ্যানেল", "৯° চ্যানেল", "১০° চ্যানেল", "পক প্রণালী"] },
+          ans: 2,
+          exp: {
+            hi: ["10° चैनल: अंडमान व निकोबार।", "8° चैनल: मिनिकॉय-मालदीव; 9° चैनल: मिनिकॉय-लक्षद्वीप।"],
+            en: ["10° Channel separates Andaman from Nicobar Islands."],
+            bn: ["১০° চ্যানেল আন্দামান ও নিকোবরকে আলাদা করে।"]
+          }
+        },
+        { id: 243, subject: "GEO",
+          q: { hi: "भारत का एकमात्र सक्रिय ज्वालामुखी कहाँ स्थित है?", en: "Where is India's only active volcano located?", bn: "ভারতের একমাত্র সক্রিয় আগ্নেয়গিরি কোথায়?" },
+          options: { hi: ["नारकोंडम द्वीप", "माजुली द्वीप", "ग्रेट निकोबार", "बैरन द्वीप"], en: ["Narcondam Island", "Majuli Island", "Great Nicobar", "Barren Island"], bn: ["নারকোন্ডাম", "মাজুলি", "গ্রেট নিকোবর", "ব্যারেন দ্বীপ"] },
+          ans: 3,
+          exp: {
+            hi: ["बैरन द्वीप (अंडमान सागर) — भारत व दक्षिण एशिया का एकमात्र सक्रिय ज्वालामुखी।", "नारकोंडम एक सुप्त (dormant) ज्वालामुखी है।"],
+            en: ["Barren Island in the Andaman Sea is India's only active volcano."],
+            bn: ["আন্দামান সাগরের ব্যারেন দ্বীপ একমাত্র সক্রিয় আগ্নেয়গিরি।"]
+          }
+        },
+        { id: 244, subject: "GEO",
+          q: { hi: "हिमालय की श्रेणियों के संबंध में कौन-सा कथन सही है?", en: "Which statement about Himalayan ranges is correct?", bn: "হিমালয়ের পর্বতশ্রেণী সম্পর্কে কোনটি সঠিক?" },
+          options: { hi: ["शिवालिक सबसे प्राचीन श्रेणी है", "पीर पंजाल महान हिमालय में है", "'दून' घाटियाँ लघु हिमालय और शिवालिक के बीच पाई जाती हैं", "हिमाद्रि में अधिकांश हिल स्टेशन हैं"], en: ["Shiwaliks oldest", "Pir Panjal in Great Himalaya", "'Duns' lie between Lesser Himalaya & Shiwaliks", "Most hill stations in Himadri"], bn: ["শিবালিক প্রাচীনতম", "পীর পাঞ্জাল হিমাদ্রিতে", "'দুন' উপত্যকা ক্ষুদ্র হিমালয় ও শিবালিকের মাঝে অবস্থিত", "হিমাদ্রিতে হিল স্টেশন"] },
+          ans: 2,
+          exp: {
+            hi: ["दून घाटियाँ: देहरादून, पाटली दून, कोटली दून।", "शिवालिक सबसे नवीन श्रेणी है; अधिकांश हिल स्टेशन लघु हिमालय में हैं।"],
+            en: ["Longitudinal valleys called Duns lie between Himachal (Lesser) & Shiwaliks."],
+            bn: ["দেরাদুন এর অন্যতম উদাহরণ।"]
+          }
+        },
+        { id: 245, subject: "GEO",
+          q: { hi: "दर्रे और उनके द्वारा जोड़े जाने वाले स्थानों का गलत युग्म:", en: "INCORRECT pass-region pair:", bn: "গিরিপথ ও অঞ্চলের ভুল জোড়া:" },
+          options: { hi: ["ज़ोजिला – श्रीनगर और लेह", "शिपकी ला – हिमाचल और तिब्बत", "नाथुला – सिक्किम और तिब्बत", "पालघाट – कर्नाटक और गोवा"], en: ["Zoji La - Srinagar & Leh", "Shipki La - Himachal & Tibet", "Nathu La - Sikkim & Tibet", "Palghat - Karnataka & Goa"], bn: ["জোজি লা – শ্রীনগর ও লেহ", "শিপকি লা – হিমাচল ও তিব্বত", "নাথু লা – সিকিম ও তিব্বত", "পালঘাট – কর্ণাটক ও গোয়া"] },
+          ans: 3,
+          exp: {
+            hi: ["पालघाट (पालक्काड) दर्रा केरल और तमिलनाडु को जोड़ता है।", "सतलुज नदी शिपकी ला से भारत में प्रवेश करती है।"],
+            en: ["Palghat (Palakkad) Gap connects Kerala and Tamil Nadu."],
+            bn: ["পালঘাট গিরিপথ কেরল ও তামিলনাড়ুকে যুক্ত করে।"]
+          }
+        },
+        { id: 246, subject: "GEO",
+          q: { hi: "भारत की सबसे ऊँची चोटी (भारतीय क्षेत्र में) और पूर्णतः भारत में स्थित सबसे ऊँची चोटी क्रमशः:", en: "India's highest peak (in Indian territory) and highest peak wholly within India:", bn: "ভারতের সর্বোচ্চ শৃঙ্গ এবং সম্পূর্ণ ভারতে অবস্থিত সর্বোচ্চ শৃঙ্গ যথাক্রমে:" },
+          options: { hi: ["K2 और कंचनजंगा", "कंचनजंगा और नंदा देवी", "नंदा देवी और कामेत", "एवरेस्ट और K2"], en: ["K2 & Kangchenjunga", "Kangchenjunga & Nanda Devi", "Nanda Devi & Kamet", "Everest & K2"], bn: ["K2 ও কাঞ্চনজঙ্ঘা", "কাঞ্চনজঙ্ঘা ও নন্দাদেবী", "নন্দাদেবী ও কামেট", "এভারেস্ট ও K2"] },
+          ans: 0,
+          exp: {
+            hi: ["K2 (गॉडविन ऑस्टिन, 8,611 मी) — काराकोरम, PoK।", "कंचनजंगा (8,586 मी) — सिक्किम; नंदा देवी (7,816 मी) — उत्तराखंड।", "दक्षिण भारत की सबसे ऊँची चोटी: अनाइमुडी (2,695 मी, केरल)।"],
+            en: ["K2 (8,611 m) is highest in Indian-claimed territory; Kangchenjunga (8,586 m) in Sikkim."],
+            bn: ["K2 (৮,৬১১ মিটার) ও কাঞ্চনজঙ্ঘা (৮,৫৮৬ মিটার)।"]
+          }
+        }
+      ];
+
+      // ===================== STATE =====================
+      var state = {
+        view: "cover",
+        studentName: "",
+        quizName: "SSC MATH • NTPC Analysis Top MCQs (Part 3)",
+        mode: "practice",
+        lang: "hi",
+        activeSubject: "ALL",
+        currentIndex: 0,
+        answers: {},
+        marked: {},
+        timeLeft: EXAM_DURATION_SEC,
+        elapsedSec: 0,
+        submitted: false,
+        reviewMode: false
+      };
+
+      var timerId = null;
+      var lastScoreText = "";
+
+      function $(id) { return document.getElementById(id); }
+
+      var coverView = $("cover-view");
+      var quizView = $("quiz-view");
+      var resultView = $("result-view");
+      var studentNameInput = $("student-name");
+      var quizNameInput = $("quiz-name");
+      var nameError = $("name-error");
+      var resumeCard = $("resume-card");
+      var resumeMeta = $("resume-meta");
+      var coverQCount = $("cover-q-count");
+      var modePracticeBtn = $("mode-practice-btn");
+      var modeExamBtn = $("mode-exam-btn");
+      var timerDisplay = $("timer-display");
+      var navProgress = $("nav-progress");
+      var progressBar = $("progress-bar");
+      var subjectBar = $("subject-bar");
+      var navSubjectBar = $("nav-subject-bar");
+      var qNumBadge = $("q-num-badge");
+      var qSecBadge = $("q-sec-badge");
+      var qMarkChip = $("q-mark-chip");
+      var qText = $("q-text");
+      var optionsContainer = $("options-container");
+      var explanationBox = $("explanation-box");
+      var expTitle = $("exp-title");
+      var expList = $("exp-list");
+      var btnPrev = $("btn-prev");
+      var btnClear = $("btn-clear");
+      var btnMark = $("btn-mark");
+      var btnNext = $("btn-next");
+      var btnReviewBack = $("btn-review-back");
+      var navModal = $("nav-modal");
+      var navGrid = $("nav-grid");
+      var btnNavSubmit = $("btn-nav-submit");
+      var confirmModal = $("confirm-modal");
+      var confirmDesc = $("confirm-desc");
+      var toast = $("toast");
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.remove("hidden");
+        setTimeout(function () { toast.classList.add("hidden"); }, 2600);
+      }
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      function loadState() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) { return null; }
+      }
+
+      function formatTime(sec) {
+        var s = Math.max(0, Math.floor(sec));
+        var m = Math.floor(s / 60);
+        var r = s % 60;
+        return (m < 10 ? "0" : "") + m + ":" + (r < 10 ? "0" : "") + r;
+      }
+
+      function getFilteredIndices(subject) {
+        var res = [];
+        for (var i = 0; i < QUESTIONS.length; i++) {
+          if (!subject || subject === "ALL" || QUESTIONS[i].subject === subject) {
+            res.push(i);
+          }
+        }
+        return res;
+      }
+
+      function updateModeUI(mode) {
+        state.mode = mode;
+        modePracticeBtn.classList.toggle("active", mode === "practice");
+        modeExamBtn.classList.toggle("active", mode === "exam");
+      }
+
+      function updateLangUI() {
+        var btns = document.querySelectorAll(".lang-btn");
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].classList.toggle("active", btns[i].getAttribute("data-lang") === state.lang);
+        }
+      }
+
+      function stopTimer() {
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+      }
+
+      function updateTimerText() {
+        timerDisplay.textContent = state.mode === "exam" ? formatTime(state.timeLeft) : formatTime(state.elapsedSec);
+      }
+
+      function startTimer() {
+        stopTimer();
+        if (state.submitted || state.reviewMode) return;
+        updateTimerText();
+        timerId = setInterval(function () {
+          if (state.mode === "exam") {
+            if (state.timeLeft > 0) {
+              state.timeLeft--;
+              updateTimerText();
+              if (state.timeLeft % 5 === 0) saveState();
+            } else {
+              stopTimer();
+              finalizeQuiz();
+            }
+          } else {
+            state.elapsedSec++;
+            updateTimerText();
+            if (state.elapsedSec % 10 === 0) saveState();
+          }
+        }, 1000);
+      }
+
+      function showView(name) {
+        state.view = name;
+        coverView.classList.toggle("hidden", name !== "cover");
+        quizView.classList.toggle("hidden", name !== "quiz");
+        resultView.classList.toggle("hidden", name !== "result");
+        if (name === "quiz") {
+          updateLangUI();
+          renderSubjectBars();
+          renderQuestion();
+          startTimer();
+        } else {
+          stopTimer();
+        }
+        saveState();
+      }
+
+      function renderSubjectBars() {
+        function build(container, inNav) {
+          container.innerHTML = "";
+          SUBJECT_TABS.forEach(function (tab) {
+            var count = getFilteredIndices(tab).length;
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "subject-tab" + (state.activeSubject === tab ? " active" : "");
+
+            var label = document.createElement("span");
+            label.textContent = SUBJECT_LABELS[tab][state.lang] || tab;
+
+            var badge = document.createElement("span");
+            badge.className = "tab-badge";
+            badge.textContent = String(count);
+
+            btn.appendChild(label);
+            btn.appendChild(badge);
+            btn.addEventListener("click", function () {
+              state.activeSubject = tab;
+              var filtered = getFilteredIndices(tab);
+              if (filtered.length > 0 && filtered.indexOf(state.currentIndex) === -1) {
+                state.currentIndex = filtered[0];
+              }
+              saveState();
+              renderSubjectBars();
+              renderQuestion();
+              if (inNav) openNavigator();
+            });
+            container.appendChild(btn);
+          });
+        }
+        build(subjectBar, false);
+        build(navSubjectBar, true);
+      }
+
+      function renderQuestion() {
+        var lang = state.lang;
+        var t = UI_TEXT[lang];
+        var filtered = getFilteredIndices(state.activeSubject);
+
+        btnReviewBack.textContent = t.scoreCard;
+        btnReviewBack.classList.toggle("hidden", !state.reviewMode);
+        btnNavSubmit.textContent = t.navSubmit;
+
+        if (filtered.indexOf(state.currentIndex) === -1) {
+          state.currentIndex = filtered[0] || 0;
+        }
+
+        var idx = state.currentIndex;
+        var pos = filtered.indexOf(idx);
+        var item = QUESTIONS[idx];
+        var userAns = state.answers[idx];
+        var hasAnswered = userAns !== undefined;
+        var isMarked = !!state.marked[idx];
+        var showFeedback = state.reviewMode || state.submitted || (state.mode === "practice" && hasAnswered);
+
+        navProgress.textContent = (pos + 1) + "/" + filtered.length;
+        progressBar.style.width = Math.round(((pos + 1) / filtered.length) * 100) + "%";
+
+        qNumBadge.textContent = "Q" + item.id;
+        qSecBadge.textContent = SUBJECT_LABELS[item.subject][lang] || item.subject;
+        qMarkChip.textContent = t.markedChip;
+        qMarkChip.classList.toggle("hidden", !isMarked);
+        qText.textContent = item.q[lang] || item.q.en;
+
+        optionsContainer.innerHTML = "";
+        var letters = ["A", "B", "C", "D"];
+        var opts = item.options[lang] || item.options.en;
+        opts.forEach(function (optText, optIdx) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-btn";
+
+          var isCorrect = optIdx === item.ans;
+          var isSelected = userAns === optIdx;
+
+          if (showFeedback) {
+            if (isCorrect) btn.classList.add("correct");
+            else if (isSelected) btn.classList.add("selected");
+            else btn.classList.add("dimmed");
+          } else if (isSelected) {
+            btn.classList.add("selected");
+          }
+
+          var keySpan = document.createElement("span");
+          keySpan.className = "opt-key";
+          keySpan.textContent = (showFeedback && isCorrect) ? "✓" : letters[optIdx];
+
+          var textSpan = document.createElement("span");
+          textSpan.className = "opt-text";
+          textSpan.textContent = optText;
+
+          btn.appendChild(keySpan);
+          btn.appendChild(textSpan);
+
+          if (!state.reviewMode && !state.submitted) {
+            btn.addEventListener("click", function () {
+              state.answers[idx] = optIdx;
+              saveState();
+              renderQuestion();
+            });
+          }
+          optionsContainer.appendChild(btn);
+        });
+
+        if (showFeedback) {
+          expTitle.textContent = t.expTitle;
+          expList.innerHTML = "";
+          var lines = item.exp[lang] || item.exp.en || [];
+          lines.forEach(function (line) {
+            var li = document.createElement("li");
+            var bullet = document.createElement("span");
+            bullet.className = "exp-bullet";
+            bullet.textContent = "▸";
+            var text = document.createElement("span");
+            text.textContent = line;
+            li.appendChild(bullet);
+            li.appendChild(text);
+            expList.appendChild(li);
+          });
+          explanationBox.classList.remove("hidden");
+        } else {
+          explanationBox.classList.add("hidden");
+        }
+
+        btnPrev.textContent = t.prev;
+        btnClear.textContent = t.clear;
+        btnMark.textContent = isMarked ? t.unmark : t.mark;
+        btnPrev.disabled = pos <= 0;
+        btnClear.disabled = !hasAnswered || state.reviewMode || state.submitted;
+        btnMark.disabled = state.reviewMode || state.submitted;
+        btnNext.disabled = false;
+
+        var isLast = pos === filtered.length - 1;
+        btnNext.textContent = state.reviewMode ? (isLast ? t.scoreCard : t.next) : (isLast ? t.submit : t.next);
+      }
+
+      function openNavigator() {
+        renderSubjectBars();
+        navGrid.innerHTML = "";
+        var filtered = getFilteredIndices(state.activeSubject);
+        filtered.forEach(function (idx) {
+          var cell = document.createElement("button");
+          cell.type = "button";
+          cell.className = "nav-cell";
+          cell.textContent = String(QUESTIONS[idx].id);
+          if (state.marked[idx]) cell.classList.add("marked");
+          else if (state.answers[idx] !== undefined) cell.classList.add("answered");
+          if (idx === state.currentIndex) cell.classList.add("current");
+
+          cell.addEventListener("click", function () {
+            state.currentIndex = idx;
+            navModal.classList.add("hidden");
+            saveState();
+            renderQuestion();
+          });
+          navGrid.appendChild(cell);
+        });
+        btnNavSubmit.classList.toggle("hidden", state.reviewMode || state.submitted);
+        navModal.classList.remove("hidden");
+      }
+
+      function copyToClipboard(text) {
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast("Scorecard copied! Opening WhatsApp...");
+        } catch (e) {
+          showToast("Ready to share with Pramod Sir!");
+        }
+      }
+
+      function finalizeQuiz() {
+        stopTimer();
+        state.submitted = true;
+        state.reviewMode = false;
+
+        var total = QUESTIONS.length;
+        var correct = 0;
+        var attempted = 0;
+        for (var i = 0; i < total; i++) {
+          if (state.answers[i] !== undefined) {
+            attempted++;
+            if (state.answers[i] === QUESTIONS[i].ans) correct++;
+          }
+        }
+        var unattempted = total - attempted;
+        var markedCount = Object.keys(state.marked).length;
+        var percent = Math.round((correct / total) * 100);
+        var accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+        var timeTaken = state.mode === "exam" ? Math.max(0, EXAM_DURATION_SEC - state.timeLeft) : state.elapsedSec;
+
+        $("res-quiz-name").textContent = state.quizName;
+        $("res-student-name").textContent = state.studentName;
+        $("res-mode-badge").textContent = state.mode === "exam" ? "Exam Mode (45 min)" : "Practice Mode";
+        $("res-score").textContent = correct + "/" + total;
+        $("res-percent").textContent = percent + "%";
+        $("res-accuracy").textContent = accuracy + "%";
+        $("res-correct").textContent = String(correct);
+        $("res-attempted").textContent = String(attempted);
+        $("res-unattempted").textContent = String(unattempted);
+        $("res-marked").textContent = String(markedCount);
+        $("res-time").textContent = formatTime(timeTaken);
+
+        lastScoreText = [
+          "*SSC MATH CLASSES*",
+          "\"Where Logic Meets Selection\"",
+          "Quiz: " + state.quizName,
+          "Student: " + state.studentName,
+          "Mode: " + (state.mode === "exam" ? "Exam Mode" : "Practice Mode"),
+          "Score: " + correct + "/" + total + " (" + percent + "%)",
+          "Accuracy: " + accuracy + "%",
+          "Attempted: " + attempted + " | Unattempted: " + unattempted + " | Marked: " + markedCount,
+          "Time Taken: " + formatTime(timeTaken),
+          "Admin: Pramod Bhagat (9737235162)"
+        ].join("\n");
+
+        showView("result");
+      }
+
+      // ===================== EVENT LISTENERS =====================
+      modePracticeBtn.addEventListener("click", function () { updateModeUI("practice"); });
+      modeExamBtn.addEventListener("click", function () { updateModeUI("exam"); });
+
+      var langBtns = document.querySelectorAll(".lang-btn");
+      for (var i = 0; i < langBtns.length; i++) {
+        langBtns[i].addEventListener("click", function () {
+          state.lang = this.getAttribute("data-lang");
+          saveState();
+          updateLangUI();
+          renderSubjectBars();
+          renderQuestion();
+        });
+      }
+
+      btnPrev.addEventListener("click", function () {
+        var filtered = getFilteredIndices(state.activeSubject);
+        var pos = filtered.indexOf(state.currentIndex);
+        if (pos > 0) {
+          state.currentIndex = filtered[pos - 1];
+          saveState();
+          renderQuestion();
+        }
+      });
+
+      btnClear.addEventListener("click", function () {
+        delete state.answers[state.currentIndex];
+        saveState();
+        renderQuestion();
+      });
+
+      btnMark.addEventListener("click", function () {
+        if (state.marked[state.currentIndex]) delete state.marked[state.currentIndex];
+        else state.marked[state.currentIndex] = true;
+        saveState();
+        renderQuestion();
+      });
+
+      btnNext.addEventListener("click", function () {
+        var filtered = getFilteredIndices(state.activeSubject);
+        var pos = filtered.indexOf(state.currentIndex);
+        if (pos >= 0 && pos < filtered.length - 1) {
+          state.currentIndex = filtered[pos + 1];
+          saveState();
+          renderQuestion();
+        } else if (state.reviewMode) {
+          showView("result");
+        } else {
+          confirmDesc.textContent = "You have attempted " + Object.keys(state.answers).length + " out of " + QUESTIONS.length + " questions. Submit now to see your Score Card and line-to-line solutions.";
+          confirmModal.classList.remove("hidden");
+        }
+      });
+
+      btnReviewBack.addEventListener("click", function () { showView("result"); });
+      $("btn-nav-open").addEventListener("click", openNavigator);
+      $("btn-nav-close").addEventListener("click", function () { navModal.classList.add("hidden"); });
+      btnNavSubmit.addEventListener("click", function () {
+        navModal.classList.add("hidden");
+        confirmDesc.textContent = "You have attempted " + Object.keys(state.answers).length + " out of " + QUESTIONS.length + " questions. Submit now to see your Score Card and line-to-line solutions.";
+        confirmModal.classList.remove("hidden");
+      });
+
+      $("confirm-cancel").addEventListener("click", function () { confirmModal.classList.add("hidden"); });
+      $("confirm-ok").addEventListener("click", function () {
+        confirmModal.classList.add("hidden");
+        finalizeQuiz();
+      });
+
+      $("btn-share-sir").addEventListener("click", function () {
+        copyToClipboard(lastScoreText);
+        window.open("https://wa.me/919737235162?text=" + encodeURIComponent(lastScoreText), "_blank", "noopener,noreferrer");
+      });
+
+      $("btn-review-all").addEventListener("click", function () {
+        state.reviewMode = true;
+        state.activeSubject = "ALL";
+        state.currentIndex = 0;
+        showView("quiz");
+      });
+
+      $("btn-retake").addEventListener("click", function () {
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        state.answers = {};
+        state.marked = {};
+        state.currentIndex = 0;
+        state.activeSubject = "ALL";
+        state.timeLeft = EXAM_DURATION_SEC;
+        state.elapsedSec = 0;
+        state.submitted = false;
+        state.reviewMode = false;
+        resumeCard.classList.add("hidden");
+        showView("cover");
+      });
+
+      $("btn-start").addEventListener("click", function () {
+        var name = studentNameInput.value.trim();
+        if (!name) {
+          nameError.classList.remove("hidden");
+          studentNameInput.focus();
+          return;
+        }
+        nameError.classList.add("hidden");
+        state.studentName = name;
+        state.quizName = quizNameInput.value.trim() || "SSC MATH • NTPC Analysis Top MCQs (Part 3)";
+        state.answers = {};
+        state.marked = {};
+        state.activeSubject = "ALL";
+        state.currentIndex = 0;
+        state.timeLeft = EXAM_DURATION_SEC;
+        state.elapsedSec = 0;
+        state.submitted = false;
+        state.reviewMode = false;
+        showView("quiz");
+      });
+
+      $("btn-resume").addEventListener("click", function () {
+        var saved = loadState();
+        if (saved) {
+          state = saved;
+          if (state.submitted) finalizeQuiz();
+          else showView("quiz");
+        }
+      });
+
+      // ===================== INIT =====================
+      coverQCount.textContent = QUESTIONS.length + " MCQs";
+      var saved = loadState();
+      if (saved && saved.studentName) {
+        studentNameInput.value = saved.studentName;
+        quizNameInput.value = saved.quizName || quizNameInput.value;
+        updateModeUI(saved.mode || "practice");
+        resumeCard.classList.remove("hidden");
+        resumeMeta.textContent = saved.studentName + " • " + Object.keys(saved.answers || {}).length + "/" + QUESTIONS.length + " attempted";
+      }
+    })();
+  </script>
+</body>
+</html>

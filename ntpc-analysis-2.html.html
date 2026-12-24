@@ -1,0 +1,1933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>SSC MATH • NTPC Analysis Top MCQs (Part 2)</title>
+  <style>
+    :root {
+      --bg-deep: #070d1a;
+      --bg-card: #0f172a;
+      --bg-elevated: #162036;
+      --border: #24324d;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --emerald: #10b981;
+      --emerald-light: #34d399;
+      --emerald-bg: rgba(16, 185, 129, 0.14);
+      --indigo: #6366f1;
+      --indigo-bg: rgba(99, 102, 241, 0.16);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.16);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100dvh;
+      width: 100%;
+      overflow: hidden;
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", "Noto Sans Bengali", Arial, sans-serif;
+    }
+
+    .app-shell {
+      height: 100dvh;
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(160deg, #091022 0%, #0f172a 55%, #07121e 100%);
+      padding-top: var(--safe-top);
+      padding-bottom: var(--safe-bottom);
+      padding-left: var(--safe-left);
+      padding-right: var(--safe-right);
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.55);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hidden { display: none !important; }
+
+    .scroll-area {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 16px;
+    }
+
+    .scroll-area::-webkit-scrollbar,
+    .tabs-bar::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    .scroll-area::-webkit-scrollbar-thumb,
+    .tabs-bar::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.35);
+      border-radius: 999px;
+    }
+
+    /* ================= COVER VIEW ================= */
+    .cover-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+      padding: 24px 18px;
+    }
+
+    .cover-center {
+      width: 100%;
+      max-width: 480px;
+      margin: auto;
+    }
+
+    .brand-block {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .brand-logo {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 12px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #34d399, #059669);
+      color: #052e16;
+      font-size: 24px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .brand-tagline {
+      margin: 6px 0 0;
+      color: #fbbf24;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .brand-admin {
+      margin: 6px 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .resume-card {
+      background: var(--emerald-bg);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .cover-card {
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .field-group { margin-bottom: 14px; }
+
+    .field-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #070d1a;
+      border: 1px solid #334155;
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .text-input:focus {
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+    }
+
+    .error-msg {
+      color: #fb7185;
+      font-size: 12px;
+      margin-top: 5px;
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .mode-btn {
+      text-align: left;
+      padding: 12px;
+      border-radius: 14px;
+      border: 2px solid #2b3b5a;
+      background: #070d1a;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .mode-btn.active {
+      border-color: var(--emerald);
+      background: var(--emerald-bg);
+    }
+
+    .mode-btn-title {
+      font-size: 14px;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .mode-btn-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.35;
+      display: block;
+    }
+
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      background: linear-gradient(135deg, #10b981, #0d9488);
+      color: #052e16;
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.28);
+      margin-top: 6px;
+      transition: transform 0.12s;
+    }
+
+    .btn-primary:active { transform: scale(0.98); }
+
+    .btn-sm {
+      border: none;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      background: var(--emerald);
+      color: #052e16;
+      white-space: nowrap;
+    }
+
+    .cover-meta {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .cover-footer {
+      text-align: center;
+      padding-top: 14px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .cover-footer a {
+      color: #fbbf24;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    /* ================= QUIZ VIEW ================= */
+    .quiz-header {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      background: rgba(15, 23, 42, 0.96);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .lang-group {
+      display: inline-flex;
+      background: #070d1a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: var(--emerald);
+      color: #052e16;
+    }
+
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 10px;
+      background: var(--indigo-bg);
+      border: 1px solid rgba(99, 102, 241, 0.45);
+      color: #c7d2fe;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-trigger {
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #f8fafc;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .review-back-btn {
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      background: var(--amber-bg);
+      color: #fcd34d;
+      border-radius: 10px;
+      padding: 6px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .progress-track {
+      flex-shrink: 0;
+      height: 4px;
+      width: 100%;
+      background: #0b1220;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 1%;
+      background: linear-gradient(90deg, #10b981, #2dd4bf);
+      transition: width 0.25s ease;
+    }
+
+    .tabs-bar {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      background: rgba(15, 23, 42, 0.85);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+    }
+
+    .subject-tab {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: #070d1a;
+      color: #cbd5e1;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .subject-tab.active {
+      background: var(--emerald);
+      border-color: var(--emerald-light);
+      color: #052e16;
+    }
+
+    .tab-badge {
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 800;
+      background: #1e293b;
+      color: #e2e8f0;
+    }
+
+    .subject-tab.active .tab-badge {
+      background: rgba(5, 46, 22, 0.2);
+      color: #052e16;
+    }
+
+    .q-card {
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .pill-q {
+      background: var(--indigo-bg);
+      color: #c7d2fe;
+      border: 1px solid rgba(99, 102, 241, 0.35);
+    }
+
+    .pill-sec {
+      background: #1e293b;
+      color: #cbd5e1;
+    }
+
+    .pill-mark {
+      background: var(--amber-bg);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+
+    .q-title {
+      margin: 0 0 16px;
+      font-size: 16px;
+      line-height: 1.55;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #070d1a;
+      color: #e2e8f0;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .opt-btn:hover { border-color: #475569; }
+
+    .opt-btn.selected {
+      border-color: #818cf8;
+      background: var(--indigo-bg);
+      color: #ffffff;
+    }
+
+    .opt-btn.correct {
+      border-color: var(--emerald);
+      background: var(--emerald-bg);
+      color: #ecfdf5;
+    }
+
+    .opt-btn.dimmed { opacity: 0.65; }
+
+    .opt-key {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #e2e8f0;
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .opt-btn.selected .opt-key {
+      background: var(--indigo);
+      border-color: #818cf8;
+      color: #fff;
+    }
+
+    .opt-btn.correct .opt-key {
+      background: var(--emerald);
+      border-color: var(--emerald-light);
+      color: #052e16;
+    }
+
+    .opt-text {
+      font-size: 14.5px;
+      line-height: 1.45;
+      padding-top: 2px;
+    }
+
+    .exp-box {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--emerald-bg);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+    }
+
+    .exp-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--emerald-light);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+
+    .exp-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: var(--emerald);
+      color: #052e16;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .exp-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .exp-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: #e2e8f0;
+    }
+
+    .exp-bullet {
+      color: var(--emerald-light);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .quiz-footer {
+      flex-shrink: 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      padding: 10px 12px;
+      background: rgba(15, 23, 42, 0.98);
+      border-top: 1px solid var(--border);
+    }
+
+    .foot-btn {
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #f8fafc;
+      border-radius: 11px;
+      padding: 11px 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .foot-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .foot-btn.mark {
+      background: var(--amber-bg);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fcd34d;
+    }
+
+    .foot-btn.next {
+      background: var(--emerald);
+      border-color: var(--emerald-light);
+      color: #052e16;
+      font-weight: 800;
+    }
+
+    /* ================= RESULT VIEW ================= */
+    .result-card {
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .score-ring {
+      width: 112px;
+      height: 112px;
+      margin: 16px auto;
+      border-radius: 999px;
+      background: #070d1a;
+      border: 5px solid var(--emerald);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.25);
+    }
+
+    .score-big {
+      font-size: 22px;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .score-sub {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--emerald-light);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      text-align: left;
+      margin-top: 14px;
+    }
+
+    .stat-box {
+      background: #070d1a;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+
+    .stat-label {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .stat-val {
+      font-size: 17px;
+      font-weight: 800;
+      margin-top: 2px;
+      color: #fff;
+    }
+
+    .actions-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-bottom: 20px;
+    }
+
+    .action-btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 13px 14px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-wa-group { background: #16a34a; color: #ffffff; }
+    .btn-wa-sir { background: #0d9488; color: #ffffff; }
+    .btn-review { background: #4f46e5; color: #ffffff; }
+
+    .action-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-help {
+      background: #0f172a;
+      border: 1px solid #334155;
+      color: #fbbf24;
+    }
+
+    .btn-retake {
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #f8fafc;
+    }
+
+    .toast-msg {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #10b981;
+      color: #052e16;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      z-index: 90;
+    }
+
+    /* ================= MODALS ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(7, 13, 26, 0.84);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .modal-backdrop.center {
+      align-items: center;
+      padding: 16px;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 480px;
+      max-height: 82dvh;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 22px 22px 0 0;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 360px;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 20px;
+      padding: 18px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-close {
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: #1e293b;
+      color: #e2e8f0;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 0;
+      font-size: 11px;
+      color: #cbd5e1;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      padding: 12px 0;
+      overflow-y: auto;
+    }
+
+    .nav-cell {
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #e2e8f0;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .nav-cell.answered {
+      background: var(--emerald);
+      border-color: var(--emerald-light);
+      color: #052e16;
+    }
+
+    .nav-cell.marked {
+      background: var(--amber);
+      border-color: #fbbf24;
+      color: #451a03;
+    }
+
+    .nav-cell.current {
+      outline: 2px solid #818cf8;
+      outline-offset: 2px;
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop { align-items: center; padding: 16px; }
+      .modal-sheet { border-radius: 22px; }
+      .stats-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div id="app" class="app-shell">
+
+    <!-- ===================== COVER PAGE (NO LANGUAGE SELECTOR) ===================== -->
+    <section id="cover-view" class="cover-wrap">
+      <div class="cover-center">
+        <div class="brand-block">
+          <div class="brand-logo">SM</div>
+          <h1 class="brand-title">SSC MATH CLASSES</h1>
+          <p class="brand-tagline">"Where Logic Meets Selection"</p>
+          <p class="brand-admin">Admin: <strong style="color:#e2e8f0;">Pramod Bhagat</strong></p>
+        </div>
+
+        <div id="resume-card" class="resume-card hidden">
+          <div>
+            <div style="font-size:11px;font-weight:800;color:#34d399;text-transform:uppercase;">Saved Session Found</div>
+            <div id="resume-meta" style="font-size:13px;color:#e2e8f0;margin-top:2px;"></div>
+          </div>
+          <button id="btn-resume" type="button" class="btn-sm">Resume</button>
+        </div>
+
+        <div class="cover-card">
+          <div class="field-group">
+            <label for="student-name" class="field-label">Student Name *</label>
+            <input id="student-name" type="text" class="text-input" placeholder="Enter your full name" autocomplete="name" />
+            <div id="name-error" class="error-msg hidden">Please enter your name to start the quiz.</div>
+          </div>
+
+          <div class="field-group">
+            <label for="quiz-name" class="field-label">Quiz Name</label>
+            <input id="quiz-name" type="text" class="text-input" value="SSC MATH • NTPC Analysis Top MCQs (Part 2)" />
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">Select Mode</span>
+            <div class="mode-grid">
+              <button type="button" id="mode-practice-btn" class="mode-btn active">
+                <span class="mode-btn-title">Practice Mode</span>
+                <span class="mode-btn-sub">Instant green highlight &amp; right-answer facts.</span>
+              </button>
+              <button type="button" id="mode-exam-btn" class="mode-btn">
+                <span class="mode-btn-title">Exam Mode (45 min)</span>
+                <span class="mode-btn-sub">45:00 countdown timer &amp; final score card.</span>
+              </button>
+            </div>
+          </div>
+
+          <button id="btn-start" type="button" class="btn-primary">Start Quiz</button>
+
+          <div class="cover-meta">
+            <span id="cover-q-count">100 MCQs</span> • POLITY | COMP | HIS • HI / EN / BN Inside
+          </div>
+        </div>
+      </div>
+
+      <div class="cover-footer">
+        Need Help? <a href="tel:7984383952">7984383952</a>
+      </div>
+    </section>
+
+    <!-- ===================== QUIZ VIEW ===================== -->
+    <section id="quiz-view" class="hidden" style="display:flex;flex-direction:column;flex:1;min-height:0;">
+      <header class="quiz-header">
+        <div class="lang-group" role="group" aria-label="Language Switcher">
+          <button type="button" data-lang="hi" class="lang-btn active">HI</button>
+          <button type="button" data-lang="en" class="lang-btn">EN</button>
+          <button type="button" data-lang="bn" class="lang-btn">BN</button>
+        </div>
+
+        <div class="timer-pill">
+          <span>⏱</span>
+          <span id="timer-display">45:00</span>
+        </div>
+
+        <div class="header-right">
+          <button id="btn-review-back" type="button" class="review-back-btn hidden">Score Card</button>
+          <button id="btn-nav-open" type="button" class="nav-trigger">☰ <span id="nav-progress">1/100</span></button>
+        </div>
+      </header>
+
+      <div class="progress-track">
+        <div id="progress-bar" class="progress-fill"></div>
+      </div>
+
+      <div id="subject-bar" class="tabs-bar"></div>
+
+      <main class="scroll-area">
+        <div id="question-card" class="q-card">
+          <div class="q-meta">
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+              <span id="q-num-badge" class="pill pill-q">Q101</span>
+              <span id="q-sec-badge" class="pill pill-sec">POLITY</span>
+            </div>
+            <span id="q-mark-chip" class="pill pill-mark hidden">★ Marked</span>
+          </div>
+
+          <h2 id="q-text" class="q-title"></h2>
+          <div id="options-container" class="options-list"></div>
+
+          <div id="explanation-box" class="exp-box hidden">
+            <div class="exp-header">
+              <span class="exp-check">✓</span>
+              <span id="exp-title">Explanation / Key Facts</span>
+            </div>
+            <ul id="exp-list" class="exp-list"></ul>
+          </div>
+        </div>
+      </main>
+
+      <footer class="quiz-footer">
+        <button id="btn-prev" type="button" class="foot-btn">Prev</button>
+        <button id="btn-clear" type="button" class="foot-btn">Clear</button>
+        <button id="btn-mark" type="button" class="foot-btn mark">Mark</button>
+        <button id="btn-next" type="button" class="foot-btn next">Next</button>
+      </footer>
+    </section>
+
+    <!-- ===================== SCORE CARD VIEW ===================== -->
+    <section id="result-view" class="scroll-area hidden">
+      <div class="result-card">
+        <div style="font-size:12px;font-weight:800;color:#34d399;letter-spacing:0.1em;text-transform:uppercase;">SSC MATH CLASSES</div>
+        <div style="font-size:12px;color:#fbbf24;margin-top:2px;">"Where Logic Meets Selection"</div>
+        <div style="font-size:11px;color:#94a3b8;margin-top:2px;">Admin: Pramod Bhagat</div>
+
+        <h2 id="res-quiz-name" style="font-size:17px;color:#fff;margin:14px 0 4px;"></h2>
+        <div style="font-size:13.5px;color:#cbd5e1;">Student: <strong id="res-student-name" style="color:#6ee7b7;"></strong></div>
+        <div id="res-mode-badge" class="pill pill-q" style="margin-top:8px;">Practice Mode</div>
+
+        <div class="score-ring">
+          <div id="res-score" class="score-big">0/100</div>
+          <div id="res-percent" class="score-sub">0%</div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-label">Accuracy</div>
+            <div id="res-accuracy" class="stat-val" style="color:#34d399;">0%</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Correct</div>
+            <div id="res-correct" class="stat-val" style="color:#34d399;">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Attempted</div>
+            <div id="res-attempted" class="stat-val">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Unattempted</div>
+            <div id="res-unattempted" class="stat-val" style="color:#cbd5e1;">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Marked</div>
+            <div id="res-marked" class="stat-val" style="color:#fbbf24;">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Time Taken</div>
+            <div id="res-time" class="stat-val" style="color:#a5b4fc;">00:00</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions-stack">
+        <a href="https://chat.whatsapp.com/HU2MsXYR2cJLchQi8q7B8x" target="_blank" rel="noopener noreferrer" class="action-btn btn-wa-group">
+          Share to WhatsApp Group
+        </a>
+        <button id="btn-share-sir" type="button" class="action-btn btn-wa-sir">
+          Copy Scorecard &amp; Message Pramod Sir (9737235162)
+        </button>
+        <button id="btn-review-all" type="button" class="action-btn btn-review">
+          Review Solutions
+        </button>
+        <div class="action-row-2">
+          <a href="tel:7984383952" class="action-btn btn-help">Help: 7984383952</a>
+          <button id="btn-retake" type="button" class="action-btn btn-retake">Retake Quiz</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== QUESTION NAVIGATOR MODAL ===================== -->
+    <div id="nav-modal" class="modal-backdrop hidden">
+      <div class="modal-sheet">
+        <div class="modal-head">
+          <strong style="font-size:15px;color:#fff;">Question Navigator</strong>
+          <button id="btn-nav-close" type="button" class="modal-close">✕</button>
+        </div>
+
+        <div class="legend">
+          <span><i class="legend-dot" style="background:#10b981;"></i>Answered</span>
+          <span><i class="legend-dot" style="background:#f59e0b;"></i>Marked</span>
+          <span><i class="legend-dot" style="background:#1e293b;border:1px solid #475569;"></i>Unattempted</span>
+          <span><i class="legend-dot" style="background:#1e293b;border:2px solid #818cf8;"></i>Current</span>
+        </div>
+
+        <div id="nav-subject-bar" class="tabs-bar" style="padding:8px 0;background:transparent;"></div>
+        <div id="nav-grid" class="nav-grid"></div>
+        <button id="btn-nav-submit" type="button" class="btn-primary" style="margin-top:8px;">Submit Quiz</button>
+      </div>
+    </div>
+
+    <!-- ===================== CONFIRM MODAL ===================== -->
+    <div id="confirm-modal" class="modal-backdrop center hidden">
+      <div class="modal-dialog">
+        <h3 style="margin:0 0 8px;color:#fff;font-size:18px;">Submit Quiz?</h3>
+        <p id="confirm-desc" style="margin:0 0 16px;color:#cbd5e1;font-size:13.5px;line-height:1.5;"></p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <button id="confirm-cancel" type="button" class="foot-btn">Cancel</button>
+          <button id="confirm-ok" type="button" class="foot-btn next">Submit</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast-msg hidden">Scorecard copied!</div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var STORAGE_KEY = "ssc_math_ntpc_part2_v1";
+      var EXAM_DURATION_SEC = 45 * 60;
+      var SUBJECT_TABS = ["ALL", "POLITY", "COMP", "HIS"];
+      var SUBJECT_LABELS = {
+        ALL: { en: "ALL", hi: "सभी", bn: "সব" },
+        POLITY: { en: "POLITY", hi: "राजव्यवस्था", bn: "রাজনীতি" },
+        COMP: { en: "COMP", hi: "कंप्यूटर", bn: "কম্পিউটার" },
+        HIS: { en: "HIS", hi: "इतिहास", bn: "ইতিহাস" }
+      };
+
+      var UI_TEXT = {
+        en: {
+          prev: "Prev", clear: "Clear", mark: "Mark", unmark: "Unmark",
+          next: "Next", submit: "Submit", scoreCard: "Score Card",
+          expTitle: "Explanation / Key Facts", navSubmit: "Submit Quiz", markedChip: "★ Marked"
+        },
+        hi: {
+          prev: "पिछला", clear: "हटाएँ", mark: "चिह्नित", unmark: "चिह्न हटाएँ",
+          next: "अगला", submit: "जमा करें", scoreCard: "स्कोर कार्ड",
+          expTitle: "व्याख्या / महत्वपूर्ण तथ्य", navSubmit: "क्विज़ जमा करें", markedChip: "★ चिह्नित"
+        },
+        bn: {
+          prev: "পূর্ববর্তী", clear: "মুছুন", mark: "চিহ্নিত", unmark: "চিহ্ন সরান",
+          next: "পরবর্তী", submit: "জমা দিন", scoreCard: "স্কোর কার্ড",
+          expTitle: "ব্যাখ্যা / গুরুত্বপূর্ণ তথ্য", navSubmit: "কুইজ জমা দিন", markedChip: "★ চিহ্নিত"
+        }
+      };
+
+      // Helper to keep data compact, clean and syntax-error free
+      var QUESTIONS = [
+        // ==================== POLITY: Q101–Q120 ====================
+        { id: 101, subject: "POLITY",
+          q: { hi: "भारत के सर्वोच्च न्यायालय के न्यायाधीश को हटाने के संबंध में सही कथन चुनिए:", en: "Choose the correct statement about removal of a Supreme Court judge:", bn: "সুপ্রিম কোর্টের বিচারপতি অপসারণ সম্পর্কে সঠিক বিবৃতি কোনটি?" },
+          options: { hi: ["राष्ट्रपति स्वयं अपने विवेक से हटा सकता है", "केवल लोकसभा के प्रस्ताव पर हटाया जा सकता है", "'सिद्ध कदाचार या असमर्थता' पर संसद के दोनों सदनों के विशेष बहुमत के बाद राष्ट्रपति आदेश से", "CJI की सिफारिश पर केंद्र सरकार हटाती है"], en: ["President can remove at discretion", "Only on a Lok Sabha resolution", "On 'proved misbehaviour or incapacity', by President's order after special majority in each House", "Govt removes on CJI's recommendation"], bn: ["রাষ্ট্রপতি নিজের ইচ্ছায় সরাতে পারেন", "কেবল লোকসভার প্রস্তাবে", "প্রমাণিত অসদাচরণ বা অক্ষমতায় উভয় কক্ষের বিশেষ সংখ্যাগরিষ্ঠতার পর রাষ্ট্রপতির আদেশে", "প্রধান বিচারপতির সুপারিশে সরকার"] },
+          ans: 2,
+          exp: {
+            hi: ["अनु. 124(4): सिद्ध कदाचार/असमर्थता पर प्रत्येक सदन के विशेष बहुमत से समावेदन।", "प्रक्रिया: न्यायाधीश (जाँच) अधिनियम 1968; अब तक कोई SC न्यायाधीश हटाया नहीं गया।", "SC न्यायाधीश की सेवानिवृत्ति आयु 65 वर्ष; HC की 62 वर्ष है।"],
+            en: ["Art. 124(4): Proved misbehaviour/incapacity with special majority in each House.", "Judges (Inquiry) Act 1968 governs the process; none removed so far.", "Retirement age: SC 65 years; HC 62 years."],
+            bn: ["অনুচ্ছেদ ১২৪(৪): প্রমাণিত অসদাচরণ/অক্ষমতায় উভয় কক্ষের বিশেষ সংখ্যাগরিষ্ঠতা প্রয়োজন।", "অবসরের বয়স: সুপ্রিম কোর্ট ৬৫ বছর; হাইকোর্ট ৬২ বছর।"]
+          }
+        },
+        { id: 102, subject: "POLITY",
+          q: { hi: "सर्वोच्च न्यायालय का 'परामर्शी क्षेत्राधिकार' किस अनुच्छेद में है और किस देश से प्रेरित है?", en: "The Supreme Court's advisory jurisdiction is in which Article and inspired by which country?", bn: "সুপ্রিম কোর্টের পরামর্শমূলক এখতিয়ার কোন অনুচ্ছেদে এবং কোন দেশ থেকে গৃহীত?" },
+          options: { hi: ["अनुच्छेद 143 - कनाडा", "अनुच्छेद 131 - अमेरिका", "अनुच्छेद 136 - ब्रिटेन", "अनुच्छेद 142 - आयरलैंड"], en: ["Article 143 - Canada", "Article 131 - USA", "Article 136 - UK", "Article 142 - Ireland"], bn: ["অনুচ্ছেদ ১৪৩ - কানাডা", "অনুচ্ছেদ ১৩১ - আমেরিকা", "অনুচ্ছেদ ১৩৬ - ব্রিটেন", "অনুচ্ছেদ ১৪২ - আয়ারল্যান্ড"] },
+          ans: 0,
+          exp: {
+            hi: ["अनु. 143: राष्ट्रपति विधि/तथ्य के प्रश्न पर SC की राय माँग सकते हैं (बाध्यकारी नहीं)।", "यह कनाडा के संविधान से प्रेरित है।"],
+            en: ["Art. 143: President can seek SC advisory opinion (not binding).", "Inspired by the Canadian Constitution."],
+            bn: ["অনুচ্ছেদ ১৪৩ অনুযায়ী রাষ্ট্রপতি সুপ্রিম কোর্টের পরামর্শ চাইতে পারেন (বাধ্যতামূলক নয়)।", "এটি কানাডা থেকে গৃহীত।"]
+          }
+        },
+        { id: 103, subject: "POLITY",
+          q: { hi: "'कॉलेजियम प्रणाली' किस वाद से अस्तित्व में आई?", en: "The 'Collegium system' originated from which case?", bn: "'কলেজিয়াম ব্যবস্থা' কোন মামলা থেকে উদ্ভূত?" },
+          options: { hi: ["प्रथम न्यायाधीश वाद (1981)", "तृतीय न्यायाधीश वाद (1998)", "चौथा न्यायाधीश वाद (2015)", "द्वितीय न्यायाधीश वाद (SCAORA, 1993)"], en: ["First Judges Case (1981)", "Third Judges Case (1998)", "Fourth Judges Case (2015)", "Second Judges Case (SCAORA, 1993)"], bn: ["প্রথম বিচারপতি মামলা (১৯৮১)", "তৃতীয় বিচারপতি মামলা (১৯৯৮)", "চতুর্থ বিচারপতি মামলা (২০১৫)", "দ্বিতীয় বিচারপতি মামলা (১৯৯৩)"] },
+          ans: 3,
+          exp: {
+            hi: ["द्वितीय न्यायाधीश वाद (1993) से कॉलेजियम प्रणाली का जन्म हुआ।", "तृतीय वाद (1998): CJI + 4 वरिष्ठतम न्यायाधीश।"],
+            en: ["Second Judges Case (1993) created the Collegium system.", "Third Judges Case (1998): CJI + 4 senior-most judges."],
+            bn: ["দ্বিতীয় বিচারপতি মামলা (১৯৯৩) থেকে কলেজিয়াম ব্যবস্থার শুরু।"]
+          }
+        },
+        { id: 104, subject: "POLITY",
+          q: { hi: "भारत के सबसे पुराने उच्च न्यायालय के संबंध में सही विकल्प चुनिए:", en: "Choose the correct option about India's oldest High Court:", bn: "ভারতের প্রাচীনতম হাইকোর্ট সম্পর্কে সঠিক বিকল্প কোনটি?" },
+          options: { hi: ["कलकत्ता उच्च न्यायालय - 1862", "इलाहाबाद उच्च न्यायालय - 1866", "मद्रास उच्च न्यायालय - 1857", "बॉम्बे उच्च न्यायालय - 1875"], en: ["Calcutta High Court - 1862", "Allahabad HC - 1866", "Madras HC - 1857", "Bombay HC - 1875"], bn: ["কলকাতা হাইকোর্ট - ১৮৬২", "এলাহাবাদ হাইকোর্ট - ১৮৬৬", "মাদ্রাজ হাইকোর্ট - ১৮৫৭", "বোম্বে হাইকোর্ট - ১৮৭৫"] },
+          ans: 0,
+          exp: {
+            hi: ["भारतीय उच्च न्यायालय अधिनियम 1861 के तहत कलकत्ता (प्रथम, 1 जुलाई 1862), बॉम्बे व मद्रास बने।", "वर्तमान में भारत में 25 उच्च न्यायालय हैं।"],
+            en: ["Calcutta HC (1 July 1862) was the first, followed by Bombay & Madras under Act of 1861.", "India currently has 25 High Courts."],
+            bn: ["কলকাতা হাইকোর্ট (১৮৬২) ভারতের প্রাচীনতম হাইকোর্ট।"]
+          }
+        },
+        { id: 105, subject: "POLITY",
+          q: { hi: "उच्च न्यायालय के न्यायाधीश को शपथ कौन दिलाता है?", en: "Who administers the oath to a High Court judge?", bn: "হাইকোর্টের বিচারপতিকে কে শপথবাক্য পাঠ করান?" },
+          options: { hi: ["भारत के मुख्य न्यायाधीश", "संबंधित राज्य का राज्यपाल", "राष्ट्रपति", "उच्च न्यायालय का मुख्य न्यायाधीश"], en: ["Chief Justice of India", "Governor of the state", "President", "Chief Justice of HC"], bn: ["ভারতের প্রধান বিচারপতি", "সংশ্লিষ্ট রাজ্যের রাজ্যপাল", "রাষ্ট্রপতি", "হাইকোর্টের প্রধান বিচারপতি"] },
+          ans: 1,
+          exp: {
+            hi: ["अनु. 219: राज्यपाल या उसके द्वारा नियुक्त व्यक्ति।", "नियुक्ति व त्यागपत्र राष्ट्रपति से संबंधित है।"],
+            en: ["Art. 219: Governor of the state (or person appointed by him).", "Appointed by and resigns to the President."],
+            bn: ["অনুচ্ছেদ ২১৯ অনুযায়ী রাজ্যপাল শপথ করান।"]
+          }
+        },
+        { id: 106, subject: "POLITY",
+          q: { hi: "राष्ट्रीय आपातकाल के संबंध में कौन-सा कथन सही है?", en: "Which statement about National Emergency is correct?", bn: "জাতীয় জরুরি অবস্থা সম্পর্কে কোন বিবৃতিটি সঠিক?" },
+          options: { hi: ["44वें संशोधन ने 'आंतरिक अशांति' की जगह 'सशस्त्र विद्रोह' रखा", "PM की मौखिक सलाह पर लागू", "6 माह में संसद अनुमोदन", "अब तक केवल एक बार लगा"], en: ["44th Amendment replaced 'internal disturbance' with 'armed rebellion'", "On PM's oral advice", "Approve within 6 months", "Declared only once"], bn: ["৪৪তম সংশোধনীতে 'অভ্যন্তরীণ অশান্তি'-র বদলে 'সশস্ত্র বিদ্রোহ'", "প্রধানমন্ত্রীর মৌখিক পরামর্শে", "৬ মাসে অনুমোদন", "কেবল একবার ঘোষিত"] },
+          ans: 0,
+          exp: {
+            hi: ["44वाँ संशोधन 1978: केवल कैबिनेट की लिखित सिफारिश पर।", "अब तक 3 बार: 1962, 1971 और 1975।"],
+            en: ["44th Amendment (1978): Requires written Cabinet recommendation.", "Declared thrice: 1962, 1971, 1975."],
+            bn: ["৪৪তম সংশোধনীতে (১৯৭৮) 'সশস্ত্র বিদ্রোহ' শব্দটি যুক্ত হয়।"]
+          }
+        },
+        { id: 107, subject: "POLITY",
+          q: { hi: "किस निर्णय में कहा गया कि अनुच्छेद 356 (राष्ट्रपति शासन) न्यायिक समीक्षा के अधीन है?", en: "Which judgment held that President's Rule under Art. 356 is subject to judicial review?", bn: "কোন রায়ে বলা হয় যে রাষ্ট্রপতি শাসন (অনু. ৩৫৬) বিচার বিভাগীয় পর্যালোচনার অধীন?" },
+          options: { hi: ["केशवानंद भारती (1973)", "मिनर्वा मिल्स (1980)", "एस.आर. बोम्मई बनाम भारत संघ (1994)", "गोलकनाथ (1967)"], en: ["Kesavananda Bharati (1973)", "Minerva Mills (1980)", "S.R. Bommai v. Union of India (1994)", "Golaknath (1967)"], bn: ["কেশবানন্দ ভারতী (১৯৭৩)", "মিনার্ভা মিলস (১৯৮০)", "এস.আর. বোম্মাই মামলা (১৯৯৪)", "গোলকনাথ (১৯৬৭)"] },
+          ans: 2,
+          exp: {
+            hi: ["एस.आर. बोम्मई (1994): अनु. 356 न्यायिक समीक्षा योग्य और बहुमत परीक्षण सदन के पटल पर।", "पहला राष्ट्रपति शासन पंजाब (1951) में लगा।"],
+            en: ["S.R. Bommai (1994): Judicial review applies; majority tested on floor of the House.", "First imposed in Punjab (1951)."],
+            bn: ["এস.আর. বোম্মাই মামলায় (১৯৯৪) এটি প্রতিষ্ঠিত হয়।"]
+          }
+        },
+        { id: 108, subject: "POLITY",
+          q: { hi: "वित्तीय आपातकाल (अनु. 360) के बारे में सही कथन कौन-सा है?", en: "Which statement about Financial Emergency (Art. 360) is correct?", bn: "আর্থিক জরুরি অবস্থা (অনু. ৩৬০) সম্পর্কে কোনটি সঠিক?" },
+          options: { hi: ["अब तक दो बार लगा", "न्यायाधीशों के वेतन में कटौती संभव; अब तक कभी नहीं लगा", "1991 के संकट में लगा", "संसद स्वीकृति आवश्यक नहीं"], en: ["Imposed twice", "Judges' salary cut possible; never imposed", "Imposed in 1991", "No parliamentary approval"], bn: ["দুবার জারি হয়েছে", "বিচারপতিদের বেতন কাটা সম্ভব; কখনোই জারি হয়নি", "১৯৯১ সালে জারি", "সংসদের অনুমোদন লাগে না"] },
+          ans: 1,
+          exp: {
+            hi: ["अनु. 360 भारत में अब तक कभी लागू नहीं हुआ।", "संसद द्वारा 2 माह में साधारण बहुमत से अनुमोदन आवश्यक।"],
+            en: ["Never imposed in India; requires parliamentary approval within 2 months."],
+            bn: ["ভারতে আর্থিক জরুরি অবস্থা কখনোই জারি হয়নি।"]
+          }
+        },
+        { id: 109, subject: "POLITY",
+          q: { hi: "राज्यपाल के संबंध में कौन-सा कथन सही नहीं है?", en: "Which statement about the Governor is NOT correct?", bn: "রাজ্যপাল সম্পর্কে কোন বিবৃতিটি সঠিক নয়?" },
+          options: { hi: ["राष्ट्रपति द्वारा नियुक्त (अनु. 155)", "एक व्यक्ति दो राज्यों का राज्यपाल हो सकता है", "राज्यपाल मृत्युदंड को क्षमा कर सकता है", "राष्ट्रपति के प्रसादपर्यंत पद धारण (अनु. 156)"], en: ["Appointed by President (Art. 155)", "One person for 2+ states", "Governor can pardon death sentence", "Pleasure of President (Art. 156)"], bn: ["রাষ্ট্রপতি নিয়োগ করেন", "একাধিক রাজ্যের রাজ্যপাল হতে পারেন", "রাজ্যপাল মৃত্যুদণ্ড ক্ষমা করতে পারেন", "রাষ্ট্রপতির সন্তুষ্টিতে পদে থাকেন"] },
+          ans: 2,
+          exp: {
+            hi: ["अनु. 161: राज्यपाल मृत्युदंड को क्षमा नहीं कर सकता (केवल राष्ट्रपति कर सकते हैं)।"],
+            en: ["Art. 161: Only the President can pardon a death sentence, not the Governor."],
+            bn: ["রাজ্যপাল মৃত্যুদণ্ড ক্ষমা করতে পারেন না; কেবল রাষ্ট্রপতি পারেন।"]
+          }
+        },
+        { id: 110, subject: "POLITY",
+          q: { hi: "निम्नलिखित में से किस राज्य में विधान परिषद नहीं है?", en: "Which of the following states does NOT have a Legislative Council?", bn: "নিচের কোন রাজ্যে বিধান পরিষদ নেই?" },
+          options: { hi: ["कर्नाटक", "तेलंगाना", "बिहार", "तमिलनाडु"], en: ["Karnataka", "Telangana", "Bihar", "Tamil Nadu"], bn: ["কর্ণাটক", "তেলেঙ্গানা", "বিহার", "তামিলনাড়ু"] },
+          ans: 3,
+          exp: {
+            hi: ["वर्तमान में 6 राज्यों में विधान परिषद: UP, बिहार, महाराष्ट्र, कर्नाटक, आंध्र प्रदेश, तेलंगाना।"],
+            en: ["6 states have Councils: UP, Bihar, Maharashtra, Karnataka, AP, Telangana."],
+            bn: ["৬টি রাজ্যে বিধান পরিষদ আছে: UP, বিহার, মহারাষ্ট্র, কর্ণাটক, অন্ধ্রপ্রদেশ, তেলেঙ্গানা।"]
+          }
+        },
+        { id: 111, subject: "POLITY",
+          q: { hi: "भारत के निर्वाचन आयोग के संबंध में सही कथन चुनिए:", en: "Choose the correct statement about the Election Commission of India:", bn: "ভারতের নির্বাচন কমিশন সম্পর্কে সঠিক বিবৃতি কোনটি?" },
+          options: { hi: ["अनु. 324 में संवैधानिक निकाय; स्थापना 25 जनवरी 1950", "पंचायत चुनाव भी कराता है", "पहले CEC टी.एन. शेषन थे", "आरंभ से तीन सदस्यीय"], en: ["Constitutional body under Art. 324; est. 25 Jan 1950", "Conducts panchayat polls", "T.N. Seshan was first CEC", "Three-member since start"], bn: ["অনু. ৩২৪-এ সাংবিধানিক সংস্থা; প্রতিষ্ঠা ২৫ জানুয়ারি ১৯৫০", "পঞ্চায়েত ভোট করায়", "টি.এন. শেষন প্রথম CEC", "শুরু থেকেই ৩ সদস্য"] },
+          ans: 0,
+          exp: {
+            hi: ["स्थापना: 25 जनवरी 1950 (राष्ट्रीय मतदाता दिवस); पहले CEC: सुकुमार सेन।", "स्थानीय चुनाव राज्य निर्वाचन आयोग कराता है।"],
+            en: ["Est. 25 Jan 1950 (National Voters' Day); first CEC: Sukumar Sen."],
+            bn: ["প্রতিষ্ঠা ২৫ জানুয়ারি ১৯৫০; প্রথম CEC সুকুমার সেন।"]
+          }
+        },
+        { id: 112, subject: "POLITY",
+          q: { hi: "'स्थानीय स्वशासन के जनक' लॉर्ड रिपन ने किस वर्ष प्रस्ताव पारित किया?", en: "In which year did Lord Ripon pass his resolution on local self-government?", bn: "লর্ড রিপন কবে স্থানীয় স্বায়ত্তশাসনের প্রস্তাব পাস করেন?" },
+          options: { hi: ["1882 - लॉर्ड रिपन", "1870 - लॉर्ड मेयो", "1909 - लॉर्ड मिंटो", "1919 - लॉर्ड चेम्सफोर्ड"], en: ["1882 - Lord Ripon", "1870 - Lord Mayo", "1909 - Lord Minto", "1919 - Lord Chelmsford"], bn: ["১৮৮২ - লর্ড রিপন", "১৮৭০ - লর্ড মেয়ো", "১৯০৯ - লর্ড মিন্টো", "১৯১৯ - লর্ড চেমসফোর্ড"] },
+          ans: 0,
+          exp: {
+            hi: ["18 मई 1882 का प्रस्ताव 'स्थानीय स्वशासन का मैग्ना कार्टा' कहलाता है।"],
+            en: ["Ripon's resolution of 1882 is the Magna Carta of local self-government in India."],
+            bn: ["১৮৮২ সালের প্রস্তাবটি স্থানীয় স্বায়ত্তশাসনের ম্যাগনা কার্টা।"]
+          }
+        },
+        { id: 113, subject: "POLITY",
+          q: { hi: "बलवंत राय मेहता समिति (1957) के संबंध में सही कथन:", en: "Which statement about Balwant Rai Mehta Committee (1957) is correct?", bn: "বলবন্ত রাই মেহতা কমিটি (১৯৫৭) সম্পর্কে সঠিক বিবৃতি:" },
+          options: { hi: ["द्वि-स्तरीय पंचायती राज", "त्रि-स्तरीय पंचायती राज और 'लोकतांत्रिक विकेंद्रीकरण'", "संवैधानिक दर्जा", "जनता सरकार द्वारा"], en: ["Two-tier system", "Three-tier system & democratic decentralisation", "Constitutional status", "By Janata govt"], bn: ["দ্বিস্তরীয় ব্যবস্থা", "ত্রিস্তরীয় পঞ্চায়েতি রাজ ও গণতান্ত্রিক বিকেন্দ্রীকরণ", "সাংবিধানিক মর্যাদা", "জনতা সরকার"] },
+          ans: 1,
+          exp: {
+            hi: ["त्रि-स्तरीय: ग्राम पंचायत, पंचायत समिति, जिला परिषद।", "पहला पंचायती राज: नागौर (राजस्थान), 2 अक्टूबर 1959।"],
+            en: ["Three-tier: Gram Panchayat, Panchayat Samiti, Zila Parishad.", "First implemented in Nagaur, Rajasthan (2 Oct 1959)."],
+            bn: ["ত্রিস্তরীয় ব্যবস্থা সুপারিশ করে; প্রথম চালু হয় রাজস্থানের নাগৌরে।"]
+          }
+        },
+        { id: 114, subject: "POLITY",
+          q: { hi: "73वें संशोधन के अंतर्गत कौन-सा प्रावधान अनिवार्य नहीं है?", en: "Which provision is NOT compulsory under the 73rd Amendment?", bn: "৭৩তম সংশোধনীর অধীনে কোনটি বাধ্যতামূলক নয়?" },
+          options: { hi: ["ग्राम सभा का गठन", "महिलाओं को 1/3 आरक्षण", "न्यूनतम आयु 21 वर्ष", "पिछड़े वर्गों (OBC) को आरक्षण"], en: ["Gram Sabha", "1/3 women reservation", "Min age 21", "OBC reservation"], bn: ["গ্রামসভা", "মহিলাদের ১/৩ সংরক্ষণ", "ন্যূনতম বয়স ২১", "OBC সংরক্ষণ"] },
+          ans: 3,
+          exp: {
+            hi: ["OBC आरक्षण स्वैच्छिक प्रावधान है; राज्य सरकार निर्णय लेती है।"],
+            en: ["Reservation for OBCs is voluntary, not compulsory."],
+            bn: ["OBC সংরক্ষণ ঐচ্ছিক বিধান।"]
+          }
+        },
+        { id: 115, subject: "POLITY",
+          q: { hi: "PESA अधिनियम किस वर्ष और किस समिति की सिफारिश पर पारित हुआ?", en: "When was PESA passed and on whose recommendation?", bn: "PESA আইন কবে ও কোন কমিটির সুপারিশে পাস হয়?" },
+          options: { hi: ["1993 - एल.एम. सिंघवी", "2006 - ढेबर आयोग", "1992 - पी.के. थुंगन", "1996 - दिलीप सिंह भूरिया समिति"], en: ["1993 - L.M. Singhvi", "2006 - Dhebar", "1992 - P.K. Thungon", "1996 - Dilip Singh Bhuria Committee"], bn: ["১৯৯৩ - সিংভি", "২০০৬ - ঢেবর", "১৯৯২ - থুঙ্গন", "১৯৯৬ - দিলীপ সিং ভুরিয়া কমিটি"] },
+          ans: 3,
+          exp: {
+            hi: ["PESA: 24 दिसंबर 1996; पाँचवीं अनुसूची क्षेत्रों (10 राज्य) तक विस्तार।"],
+            en: ["Passed on 24 Dec 1996; extends Part IX to Fifth Schedule areas."],
+            bn: ["২৪ ডিসেম্বর ১৯৯৬ সালে পাস হয়।"]
+          }
+        },
+        { id: 116, subject: "POLITY",
+          q: { hi: "74वें संशोधन के अनुसार 'नगर पंचायत' किस क्षेत्र के लिए गठित होती है?", en: "As per the 74th Amendment, a 'Nagar Panchayat' is for:", bn: "৭৪তম সংশোধনী অনুযায়ী 'নগর পঞ্চায়েত' কোন এলাকার জন্য?" },
+          options: { hi: ["बड़े शहरी क्षेत्र", "छावनी क्षेत्र", "संक्रमणशील क्षेत्र (ग्रामीण से शहरी)", "महानगर क्षेत्र"], en: ["Larger urban area", "Cantonment area", "Transitional area (rural to urban)", "Metropolitan area"], bn: ["বড় শহুরে এলাকা", "ক্যান্টনমেন্ট", "রূপান্তরশীল এলাকা (গ্রাম থেকে শহর)", "মহানগর"] },
+          ans: 2,
+          exp: {
+            hi: ["अनु. 243Q: नगर पंचायत (संक्रमणशील), नगर परिषद (छोटा शहर), नगर निगम (बड़ा शहर)।"],
+            en: ["Art. 243Q: Nagar Panchayat (transitional area)."],
+            bn: ["অনুচ্ছেদ ২৪৩Q অনুযায়ী রূপান্তরশীল এলাকার জন্য গঠিত।"]
+          }
+        },
+        { id: 117, subject: "POLITY",
+          q: { hi: "भारत के नियंत्रक एवं महालेखा परीक्षक (CAG) के संबंध में सही कथन:", en: "Which statement about the CAG is correct?", bn: "CAG সম্পর্কে কোন বিবৃতিটি সঠিক?" },
+          options: { hi: ["रिपोर्ट सीधे संसद को देता है", "कार्यकाल 5 वर्ष / 62 आयु", "सेवानिवृत्ति के बाद सरकारी पद हेतु अपात्र", "नियुक्ति प्रधानमंत्री करते हैं"], en: ["Reports directly to Parliament", "Tenure 5 yrs/62 age", "Ineligible for any further govt office after retirement", "Appointed by PM"], bn: ["সরাসরি সংসদে রিপোর্ট দেয়", "মেয়াদ ৫ বছর/৬২", "অবসরের পর সরকারি পদের অযোগ্য", "প্রধানমন্ত্রী নিয়োগ করেন"] },
+          ans: 2,
+          exp: {
+            hi: ["अनु. 148: नियुक्ति राष्ट्रपति द्वारा; कार्यकाल 6 वर्ष या 65 वर्ष आयु।", "सेवानिवृत्ति के बाद किसी पद का पात्र नहीं।"],
+            en: ["Art. 148: Appointed by President; 6 yrs or age 65; no post-retirement office."],
+            bn: ["অনুচ্ছেদ ১৪৮ অনুযায়ী রাষ্ট্রপতি নিয়োগ করেন; মেয়াদ ৬ বছর/৬৫ বয়স।"]
+          }
+        },
+        { id: 118, subject: "POLITY",
+          q: { hi: "अंतर-राज्य परिषद (Inter-State Council) से संबंधित सही कथन:", en: "Which statement about the Inter-State Council is correct?", bn: "আন্তঃরাজ্য পরিষদ সম্পর্কে সঠিক বিবৃতি:" },
+          options: { hi: ["अनु. 263 में; 1990 में सरकारिया आयोग की सिफारिश पर", "वैधानिक निकाय", "अध्यक्ष गृह मंत्री", "क्षेत्रीय परिषदें भी अनु. 263 में"], en: ["Art. 263; 1990 on Sarkaria Commission advice", "Statutory body", "Chaired by Home Minister", "Zonal councils under Art. 263"], bn: ["অনু. ২৬৩; ১৯৯০ সালে সরকারিয়া কমিশনের সুপারিশে", "বিধিবদ্ধ সংস্থা", "সভাপতি স্বরাষ্ট্রমন্ত্রী", "আঞ্চলিক পরিষদও অনু. ২৬৩-এ"] },
+          ans: 0,
+          exp: {
+            hi: ["अध्यक्ष: प्रधानमंत्री। क्षेत्रीय परिषदें वैधानिक (1956 अधिनियम) हैं।"],
+            en: ["Chaired by the PM; Zonal Councils are statutory (1956 Act)."],
+            bn: ["সভাপতি প্রধানমন্ত্রী।"]
+          }
+        },
+        { id: 119, subject: "POLITY",
+          q: { hi: "प्रधानमंत्री व मंत्रिपरिषद के संबंध में कौन-सा कथन गलत है?", en: "Which statement about PM and Council of Ministers is INCORRECT?", bn: "প্রধানমন্ত্রী ও মন্ত্রিপরিষদ সম্পর্কে কোনটি ভুল?" },
+          options: { hi: ["लोकसभा के प्रति सामूहिक उत्तरदायी", "आकार लोकसभा का अधिकतम 15%", "गैर-सदस्य 6 माह में MP बने", "राज्यसभा के प्रति सामूहिक उत्तरदायी"], en: ["Collectively responsible to Lok Sabha", "Max size 15% of LS", "Non-member must be MP in 6 months", "Collectively responsible to Rajya Sabha"], bn: ["লোকসভার কাছে যৌথভাবে দায়ী", "সর্বোচ্চ আকার ১৫%", "৬ মাসে সাংসদ হতে হয়", "রাজ্যসভার কাছে যৌথভাবে দায়ী"] },
+          ans: 3,
+          exp: {
+            hi: ["अनु. 75(3): मंत्रिपरिषद केवल लोकसभा के प्रति सामूहिक रूप से उत्तरदायी है।"],
+            en: ["Art. 75(3): Collective responsibility is strictly to the Lok Sabha."],
+            bn: ["অনুচ্ছেদ ৭৫(৩): কেবল লোকসভার কাছে যৌথভাবে দায়ী।"]
+          }
+        },
+        { id: 120, subject: "POLITY",
+          q: { hi: "लोक अदालत के संबंध में सही कथन चुनिए:", en: "Choose the correct statement about Lok Adalats:", bn: "লোক আদালত সম্পর্কে সঠিক বিবৃতি:" },
+          options: { hi: ["HC में अपील हो सकती है", "विधिक सेवा प्राधिकरण अधिनियम 1987 के तहत; कोई अपील नहीं", "गैर-समझौता योग्य अपराध निपटाती है", "पहली 2002 दिल्ली में"], en: ["Appeal lies to HC", "Statutory under LSA Act 1987; no appeal against award", "Non-compoundable crimes", "First 2002 Delhi"], bn: ["হাইকোর্টে আপিল চলে", "১৯৮৭ সালের আইনে বিধিবদ্ধ; কোনো আপিল নেই", "অ-মীমাংসাযোগ্য অপরাধ", "প্রথম ২০০২ দিল্লি"] },
+          ans: 1,
+          exp: {
+            hi: ["निर्णय दीवानी न्यायालय की डिक्री के समान; पहली लोक अदालत गुजरात (1982)।"],
+            en: ["Award equals civil decree with no appeal; first in Gujarat (1982)."],
+            bn: ["এর রায়ের বিরুদ্ধে কোনো আপিল চলে না।"]
+          }
+        },
+
+        // ==================== COMPUTER: Q121–Q179 ====================
+        { id: 121, subject: "COMP", q: { hi: "कौन-सी मेमोरी 'अस्थिर' (Volatile) है?", en: "Which memory is 'volatile'?", bn: "কোন মেমোরিটি ভোলাটাইল?" }, options: { hi: ["EPROM", "फ्लैश मेमोरी", "DRAM", "हार्ड डिस्क"], en: ["EPROM", "Flash memory", "DRAM", "Hard disk"], bn: ["EPROM", "ফ্ল্যাশ", "DRAM", "হার্ড ডিস্ক"] }, ans: 2, exp: { hi: ["RAM (SRAM व DRAM) अस्थिर होती है।"], en: ["RAM (SRAM & DRAM) loses data on power off."], bn: ["RAM হলো অস্থায়ী মেমোরি।"] } },
+        { id: 122, subject: "COMP", q: { hi: "तेज से धीमे क्रम में लगाएँ: (1) कैश (2) रजिस्टर (3) RAM (4) हार्ड डिस्क", en: "Fastest to slowest: (1) Cache (2) Register (3) RAM (4) Hard disk", bn: "দ্রুত থেকে ধীর: (১) ক্যাশে (২) রেজিস্টার (৩) RAM (৪) হার্ড ডিস্ক" }, options: { hi: ["1,2,3,4", "2,1,3,4", "2,3,1,4", "3,2,1,4"], en: ["1,2,3,4", "2,1,3,4", "2,3,1,4", "3,2,1,4"], bn: ["১,২,৩,৪", "২,১,৩,৪", "২,৩,১,৪", "৩,২,১,৪"] }, ans: 1, exp: { hi: ["रजिस्टर > कैश > RAM > हार्ड डिस्क।"], en: ["Register > Cache > RAM > Hard disk."], bn: ["রেজিস্টার > ক্যাশে > RAM > হার্ড ডিস্ক।"] } },
+        { id: 123, subject: "COMP", q: { hi: "CPU का कौन-सा भाग 'केंद्रीय तंत्रिका तंत्र' कहलाता है?", en: "Which CPU part is called the 'central nervous system'?", bn: "CPU-র কোন অংশকে 'কেন্দ্রীয় স্নায়ুতন্ত্র' বলা হয়?" }, options: { hi: ["ALU", "रजिस्टर", "कैश", "नियंत्रण इकाई (CU)"], en: ["ALU", "Register", "Cache", "Control Unit (CU)"], bn: ["ALU", "রেজিস্টার", "ক্যাশে", "কন্ট্রোল ইউনিট (CU)"] }, ans: 3, exp: { hi: ["CU सभी कंप्यूटर क्रियाओं का समन्वय व नियंत्रण करता है।"], en: ["CU decodes instructions and coordinates all units."], bn: ["CU সব কার্যক্রম পরিচালনা ও সমন্বয় করে।"] } },
+        { id: 124, subject: "COMP", q: { hi: "कंप्यूटर पीढ़ी व तकनीक का सही युग्म:", en: "Correct pair of computer generation and technology:", bn: "প্রজন্ম ও প্রযুক্তির সঠিক জোড়া:" }, options: { hi: ["प्रथम - ट्रांजिस्टर", "चतुर्थ - माइक्रोप्रोसेसर (VLSI)", "द्वितीय - IC", "तृतीय - वैक्यूम ट्यूब"], en: ["1st - Transistor", "4th - Microprocessor (VLSI)", "2nd - IC", "3rd - Vacuum tube"], bn: ["১ম - ট্রানজিস্টর", "৪র্থ - মাইক্রোপ্রোসেসর (VLSI)", "২য় - IC", "৩য় - ভ্যাকুয়াম টিউব"] }, ans: 1, exp: { hi: ["4th Gen: Microprocessor/VLSI (Intel 4004, 1971)।"], en: ["1st: Vacuum tube; 2nd: Transistor; 3rd: IC; 4th: VLSI; 5th: AI/ULSI."], bn: ["৪র্থ প্রজন্মে মাইক্রোপ্রোসেসর/VLSI ব্যবহৃত হয়।"] } },
+        { id: 125, subject: "COMP", q: { hi: "बैंक चेक पढ़ने की तकनीक:", en: "Technology to read special characters on bank cheques:", bn: "ব্যাংক চেক পড়ার প্রযুক্তি:" }, options: { hi: ["OCR", "OMR", "MICR", "बारकोड रीडर"], en: ["OCR", "OMR", "MICR", "Barcode reader"], bn: ["OCR", "OMR", "MICR", "বারকোড রিডার"] }, ans: 2, exp: { hi: ["MICR = Magnetic Ink Character Recognition (9 अंक)।"], en: ["MICR reads magnetic iron-oxide ink on cheques."], bn: ["MICR চুম্বকীয় কালি পড়ে।"] } },
+        { id: 126, subject: "COMP", q: { hi: "इनपुट व आउटपुट दोनों का कार्य कौन करता है?", en: "Which device works as both input and output?", bn: "কোন যন্ত্রটি ইনপুট ও আউটপুট উভয়ই?" }, options: { hi: ["टच स्क्रीन", "प्लॉटर", "स्कैनर", "लाइट पेन"], en: ["Touch screen", "Plotter", "Scanner", "Light pen"], bn: ["টাচ স্ক্রিন", "প্লটার", "স্ক্যানার", "লাইট পেন"] }, ans: 0, exp: { hi: ["टच स्क्रीन स्पर्श से इनपुट और डिस्प्ले से आउटपुट देती है।"], en: ["Touch screen takes touch input and displays output."], bn: ["টাচ স্ক্রিন উভয় কাজ করে।"] } },
+        { id: 127, subject: "COMP", q: { hi: "दशमलव 45 का बाइनरी मान:", en: "Binary equivalent of decimal 45:", bn: "দশমিক ৪৫-এর বাইনারি মান:" }, options: { hi: ["101011", "110101", "100111", "101101"], en: ["101011", "110101", "100111", "101101"], bn: ["101011", "110101", "100111", "101101"] }, ans: 3, exp: { hi: ["45 = 32 + 8 + 4 + 1 = 101101₂।"], en: ["45 = 32 + 8 + 4 + 1 = 101101₂."], bn: ["৪৫ = ৩২ + ৮ + ৪ + ১ = 101101₂।"] } },
+        { id: 128, subject: "COMP", q: { hi: "हेक्साडेसिमल (2F)₁₆ का दशमलव मान:", en: "Decimal value of hexadecimal (2F)₁₆:", bn: "হেক্সাডেসিমাল (2F)₁₆-এর দশমিক মান:" }, options: { hi: ["45", "47", "32", "63"], en: ["45", "47", "32", "63"], bn: ["৪৫", "৪৭", "৩২", "৬৩"] }, ans: 1, exp: { hi: ["2×16 + 15 = 47 (F = 15)।"], en: ["2×16 + 15 = 47 (since F = 15)."], bn: ["২×১৬ + ১৫ = ৪৭।"] } },
+        { id: 129, subject: "COMP", q: { hi: "कौन-से लॉजिक गेट 'सार्वभौमिक गेट' हैं?", en: "Which logic gates are 'Universal Gates'?", bn: "কোনগুলি 'ইউনিভার্সাল গেট'?" }, options: { hi: ["AND, OR", "XOR, XNOR", "NAND, NOR", "NOT, AND"], en: ["AND, OR", "XOR, XNOR", "NAND, NOR", "NOT, AND"], bn: ["AND, OR", "XOR, XNOR", "NAND, NOR", "NOT, AND"] }, ans: 2, exp: { hi: ["NAND और NOR से कोई भी गेट बनाया जा सकता है।"], en: ["NAND & NOR can construct any other logic gate."], bn: ["NAND ও NOR দিয়ে সব গেট তৈরি করা যায়।"] } },
+        { id: 130, subject: "COMP", q: { hi: "कंपाइलर और इंटरप्रेटर में सही कथन:", en: "Correct statement about Compiler & Interpreter:", bn: "কম্পাইলার ও ইন্টারপ্রেটার সম্পর্কে সঠিক:" }, options: { hi: ["कंपाइलर पंक्ति-दर-पंक्ति", "इंटरप्रेटर एक साथ", "असेंबली बदलते हैं", "कंपाइलर पूरा प्रोग्राम एक साथ अनुवादित करता है"], en: ["Compiler line-by-line", "Interpreter whole program", "Both convert assembly", "Compiler translates whole program at once (faster)"], bn: ["কম্পাইলার লাইন বাই লাইন", "ইন্টারপ্রেটার একসাথে", "উভয়ই অ্যাসেম্বলি বদলায়", "কম্পাইলার পুরো প্রোগ্রাম একসাথে অনুবাদ করে"] }, ans: 3, exp: { hi: ["कंपाइलर: C, C++; इंटरप्रेटर: Python, JS।"], en: ["Compiler: C, C++ (faster); Interpreter: Python, JS (line-by-line)."], bn: ["কম্পাইলার দ্রুত; ইন্টারপ্রেটার লাইন বাই লাইন।"] } },
+        { id: 131, subject: "COMP", q: { hi: "'C' प्रोग्रामिंग भाषा का विकास किसने किया?", en: "Who developed the 'C' programming language?", bn: "'C' ভাষা কে তৈরি করেন?" }, options: { hi: ["डेनिस रिची - बेल लैब्स", "जेम्स गोस्लिंग", "बियार्ने स्ट्राउस्ट्रप", "गुइडो वैन रॉसम"], en: ["Dennis Ritchie - Bell Labs", "James Gosling", "Bjarne Stroustrup", "Guido van Rossum"], bn: ["ডেনিস রিচি - বেল ল্যাবস", "জেমস গসলিং", "বজার্ন স্ট্রাউস্ট্রুপ", "গুইডো ভ্যান রসাম"] }, ans: 0, exp: { hi: ["1972, बेल लैब्स में डेनिस रिची द्वारा।"], en: ["Developed by Dennis Ritchie at Bell Labs in 1972."], bn: ["১৯৭২ সালে বেল ল্যাবসে ডেনিস রিচি তৈরি করেন।"] } },
+        { id: 132, subject: "COMP", q: { hi: "भारत का पहला सुपर कंप्यूटर:", en: "India's first supercomputer:", bn: "ভারতের প্রথম সুপার কম্পিউটার:" }, options: { hi: ["प्रत्यूष - 2018", "PARAM 8000 - C-DAC - 1991", "सिद्धार्थ - 1966", "आदित्य - 2013"], en: ["Pratyush - 2018", "PARAM 8000 - C-DAC - 1991", "Siddhartha - 1966", "Aaditya - 2013"], bn: ["প্রত্যুষ - ২০১৮", "PARAM 8000 - C-DAC - ১৯৯১", "সিদ্ধার্থ", "আদিত্য"] }, ans: 1, exp: { hi: ["C-DAC पुणे (1991); परियोजना प्रमुख विजय भटकर।"], en: ["Built by C-DAC Pune (1991) under Vijay Bhatkar."], bn: ["১৯৯১ সালে C-DAC পুনে তৈরি করে।"] } },
+        { id: 133, subject: "COMP", q: { hi: "1 TB में कितने MB होते हैं?", en: "How many MB are in 1 TB?", bn: "১ TB সমান কত MB?" }, options: { hi: ["1024 × 1024", "1000", "1024³", "1024"], en: ["1024 × 1024", "1000", "1024³", "1024"], bn: ["১০২৪ × ১০২৪", "১০০০", "১০২৪³", "১০২৪"] }, ans: 0, exp: { hi: ["1 TB = 1024 GB = 1024 × 1024 MB।"], en: ["1 TB = 1024 × 1024 MB = 1,048,576 MB."], bn: ["১ TB = ১০২৪ GB = ১০২৪×১০২৪ MB।"] } },
+        { id: 134, subject: "COMP", q: { hi: "OS का मूल भाग जो हार्डवेयर से सीधे संवाद करता है:", en: "Core part of OS interacting directly with hardware:", bn: "OS-এর মূল অংশ যা হার্ডওয়্যারের সাথে সরাসরি কথা বলে:" }, options: { hi: ["शेल", "कर्नेल", "BIOS", "GUI"], en: ["Shell", "Kernel", "BIOS", "GUI"], bn: ["শেল", "কার্নেল", "BIOS", "GUI"] }, ans: 1, exp: { hi: ["कर्नेल OS का केंद्र है जो हमेशा मेमोरी में रहता है।"], en: ["Kernel stays resident in RAM and manages processes/memory."], bn: ["কার্নেল সবসময় মেমোরিতে থাকে।"] } },
+        { id: 135, subject: "COMP", q: { hi: "कौन-सा OS ओपन सोर्स है?", en: "Which OS is open source?", bn: "কোন OS ওপেন সোর্স?" }, options: { hi: ["Windows 11", "macOS", "Linux", "MS-DOS"], en: ["Windows 11", "macOS", "Linux", "MS-DOS"], bn: ["Windows 11", "macOS", "Linux", "MS-DOS"] }, ans: 2, exp: { hi: ["Linux (लिनस टोरवाल्ड्स, 1991); शुभंकर 'टक्स'।"], en: ["Linux (Linus Torvalds, 1991); mascot Tux."], bn: ["Linux ওপেন সোর্স OS।"] } },
+        { id: 136, subject: "COMP", q: { hi: "RTOS का मुख्य प्रयोग:", en: "Main use of Real-Time OS (RTOS):", bn: "RTOS-এর প্রধান ব্যবহার:" }, options: { hi: ["वर्ड प्रोसेसिंग", "ईमेल सर्वर", "गेम डाउनलोड", "मिसाइल प्रणाली, विमान नियंत्रण व चिकित्सा उपकरण"], en: ["Word processing", "Email servers", "Game downloads", "Missile systems, flight control & medical devices"], bn: ["ওয়ার্ড প্রসেসিং", "ইমেইল সার্ভার", "গেম", "মিসাইল, বিমান নিয়ন্ত্রণ ও চিকিৎসা যন্ত্র"] }, ans: 3, exp: { hi: ["निश्चित समय-सीमा में तत्काल प्रतिक्रिया आवश्यक।"], en: ["Guarantees response within strict time deadlines."], bn: ["নির্দিষ্ট সময়ের মধ্যে তাৎক্ষণিক সাড়া দেয়।"] } },
+        { id: 137, subject: "COMP", q: { hi: "'डेडलॉक' से तात्पर्य:", en: "What is 'Deadlock'?", bn: "'ডেডলক' কী?" }, options: { hi: ["हार्ड डिस्क भरना", "प्रक्रियाओं का एक-दूसरे के संसाधनों की अनंत प्रतीक्षा", "वायरस लॉक", "बार-बार रीस्टार्ट"], en: ["Full HDD", "Processes waiting indefinitely for each other's resources", "Virus lock", "Restart loop"], bn: ["হার্ড ডিস্ক পূর্ণ", "প্রক্রিয়াগুলির একে অপরের রিসোর্সের জন্য অসীম অপেক্ষা", "ভাইরাস লক", "রিস্টার্ট"] }, ans: 1, exp: { hi: ["4 कॉफमैन शर्तें; बचाव हेतु बैंकर एल्गोरिदम।"], en: ["4 Coffman conditions; Banker's algorithm avoids it."], bn: ["ব্যাংকার অ্যালগরিদম এটি প্রতিরোধ করে।"] } },
+        { id: 138, subject: "COMP", q: { hi: "MS-DOS के बारे में सही कथन:", en: "Correct statement about MS-DOS:", bn: "MS-DOS সম্পর্কে সঠিক:" }, options: { hi: ["GUI बहु-उपयोगकर्ता", "Linux संस्करण", "CLI आधारित, एकल-उपयोगकर्ता, एकल-कार्य OS", "Apple द्वारा"], en: ["GUI multi-user", "Linux version", "CLI-based single-user, single-tasking OS", "By Apple"], bn: ["GUI", "Linux", "CLI-ভিত্তিক একক-ব্যবহারকারী OS", "Apple"] }, ans: 2, exp: { hi: ["Microsoft (1981); कमांड टाइप कर कार्य।"], en: ["Command-line interface (CLI) OS by Microsoft (1981)."], bn: ["কমান্ড-লাইন ভিত্তিক OS।"] } },
+        { id: 139, subject: "COMP", q: { hi: "स्थायी रूप से फाइल हटाने (रीसायकल बिन के बिना) की कुंजी:", en: "Shortcut to permanently delete a file without Recycle Bin:", bn: "রিসাইকেল বিন ছাড়া স্থায়ীভাবে ডিলিট করার শর্টকাট:" }, options: { hi: ["Ctrl + Delete", "Shift + Delete", "Alt + Delete", "Ctrl + D"], en: ["Ctrl + Delete", "Shift + Delete", "Alt + Delete", "Ctrl + D"], bn: ["Ctrl + Delete", "Shift + Delete", "Alt + Delete", "Ctrl + D"] }, ans: 1, exp: { hi: ["Shift + Delete सीधे स्थायी रूप से फाइल हटाता है।"], en: ["Shift + Delete bypasses the Recycle Bin."], bn: ["Shift + Delete স্থায়ীভাবে মুছে ফেলে।"] } },
+        { id: 140, subject: "COMP", q: { hi: "Windows 'क्लिपबोर्ड' के संबंध में सही कथन:", en: "Correct statement about Windows Clipboard:", bn: "ক্লিপবোর্ড সম্পর্কে সঠিক:" }, options: { hi: ["RAM में अस्थायी भंडार (कॉपी/कट डेटा)", "हार्ड डिस्क में स्थायी", "केवल चित्र", "बंद करने पर सुरक्षित"], en: ["Temporary storage in RAM for copied/cut data", "Permanent on HDD", "Only images", "Saved on shutdown"], bn: ["RAM-এ অস্থায়ী সঞ্চয়স্থান", "স্থায়ী", "কেবল ছবি", "বন্ধ করলেও থাকে"] }, ans: 0, exp: { hi: ["Win + V क्लिपबोर्ड इतिहास दिखाता है।"], en: ["Win + V opens clipboard history in Windows 10/11."], bn: ["Win + V দিয়ে ক্লিপবোর্ড ইতিহাস দেখা যায়।"] } },
+        { id: 141, subject: "COMP", q: { hi: "पहली बार 'स्टार्ट बटन' और 'टास्कबार' किस Windows में आए?", en: "Which Windows first introduced Start button & Taskbar?", bn: "কোন Windows-এ প্রথম স্টার্ট বাটন ও টাস্কবার আসে?" }, options: { hi: ["Windows 3.1", "Windows XP", "Windows 98", "Windows 95"], en: ["Windows 3.1", "Windows XP", "Windows 98", "Windows 95"], bn: ["Win 3.1", "Win XP", "Win 98", "Windows 95"] }, ans: 3, exp: { hi: ["Windows 95 (अगस्त 1995)।"], en: ["Introduced in Windows 95 (August 1995)."], bn: ["Windows 95-এ প্রথম আসে।"] } },
+        { id: 142, subject: "COMP", q: { hi: "फाइल का नाम बदलने (Rename) की फंक्शन कुंजी:", en: "Function key to rename a file in Windows:", bn: "ফাইলের নাম বদলানোর ফাংশন কি:" }, options: { hi: ["F2", "F3", "F5", "F10"], en: ["F2", "F3", "F5", "F10"], bn: ["F2", "F3", "F5", "F10"] }, ans: 0, exp: { hi: ["F2: Rename; F5: Refresh; F3: Search।"], en: ["F2: Rename; F3: Search; F5: Refresh."], bn: ["F2: রিনেম; F5: রিফ্রেশ।"] } },
+        { id: 143, subject: "COMP", q: { hi: "'डिस्क डीफ़्रैगमेंटेशन' का मुख्य उद्देश्य:", en: "Main purpose of Disk Defragmentation:", bn: "ডিস্ক ডিফ্র্যাগমেন্টেশনের মূল উদ্দেশ্য:" }, options: { hi: ["वायरस हटाना", "बिखरे खंडों को सन्निहित कर गति बढ़ाना", "फॉर्मेट करना", "अस्थायी फाइलें हटाना"], en: ["Remove viruses", "Rearrange scattered fragments contiguously for speed", "Format disk", "Delete temp files"], bn: ["ভাইরাস সরানো", "বিচ্ছিন্ন অংশ একত্রিত করে গতি বাড়ানো", "ফরম্যাট", "টেম্প ফাইল"] }, ans: 1, exp: { hi: ["SSD पर डीफ्रैग की आवश्यकता नहीं (TRIM चलता है)।"], en: ["Improves HDD speed; SSD uses TRIM instead."], bn: ["HDD-র গতি বাড়ায়।"] } },
+        { id: 144, subject: "COMP", q: { hi: "FAT32 में एकल फाइल का अधिकतम आकार:", en: "Max single file size in FAT32:", bn: "FAT32-এ একক ফাইলের সর্বোচ্চ আকার:" }, options: { hi: ["2 GB", "8 GB", "4 GB", "16 TB"], en: ["2 GB", "8 GB", "4 GB", "16 TB"], bn: ["2 GB", "8 GB", "4 GB", "16 TB"] }, ans: 2, exp: { hi: ["FAT32 अधिकतम 4 GB प्रति फाइल।"], en: ["FAT32 supports up to 4 GB per single file."], bn: ["সর্বোচ্চ ৪ GB।"] } },
+        { id: 145, subject: "COMP", q: { hi: "कौन-सा 'सिस्टम सॉफ्टवेयर' नहीं है?", en: "Which is NOT system software?", bn: "কোনটি সিস্টেম সফটওয়্যার নয়?" }, options: { hi: ["ऑपरेटिंग सिस्टम", "डिवाइस ड्राइवर", "कंपाइलर", "MS Excel"], en: ["Operating System", "Device driver", "Compiler", "MS Excel"], bn: ["OS", "ডিভাইস ড্রাইভার", "কম্পাইলার", "MS Excel"] }, ans: 3, exp: { hi: ["MS Excel एप्लिकेशन सॉफ्टवेयर है।"], en: ["MS Excel is application software."], bn: ["MS Excel হলো অ্যাপ্লিকেশন সফটওয়্যার।"] } },
+        { id: 146, subject: "COMP", q: { hi: "OSI मॉडल की किस परत पर 'राउटर' कार्य करता है?", en: "At which OSI layer does a Router operate?", bn: "রাউটার OSI মডেলের কোন স্তরে কাজ করে?" }, options: { hi: ["फिजिकल", "डेटा लिंक", "नेटवर्क परत (3)", "ट्रांसपोर्ट"], en: ["Physical", "Data link", "Network layer (3)", "Transport"], bn: ["ফিজিক্যাল", "ডেটা লিঙ্ক", "নেটওয়ার্ক স্তর (৩)", "ট্রান্সপোর্ট"] }, ans: 2, exp: { hi: ["राउटर IP पते पर काम करता है (Layer 3)।"], en: ["Layer 3 (Network) using IP addresses."], bn: ["স্তর ৩ (IP অ্যাড্রেস)।"] } },
+        { id: 147, subject: "COMP", q: { hi: "IPv4 और IPv6 पतों की लंबाई:", en: "Lengths of IPv4 and IPv6 addresses:", bn: "IPv4 ও IPv6 অ্যাড্রেসের দৈর্ঘ্য:" }, options: { hi: ["32 बिट व 128 बिट", "16 व 64 बिट", "32 व 64 बिट", "64 व 128 बिट"], en: ["32-bit & 128-bit", "16 & 64", "32 & 64", "64 & 128"], bn: ["৩২ ও ১২৮ বিট", "১৬ ও ৬৪", "৩২ ও ৬৪", "৬৪ ও ১২৮"] }, ans: 0, exp: { hi: ["MAC पता 48 बिट का होता है।"], en: ["IPv4: 32-bit; IPv6: 128-bit; MAC: 48-bit."], bn: ["IPv4: ৩২ বিট; IPv6: ১২৮ বিট।"] } },
+        { id: 148, subject: "COMP", q: { hi: "HTTPS में 'S' का अर्थ और पोर्ट:", en: "'S' in HTTPS and its port:", bn: "HTTPS-এ 'S'-এর অর্থ ও পোর্ট:" }, options: { hi: ["Secure - 443", "Server - 80", "Simple - 21", "System - 25"], en: ["Secure - port 443", "Server - 80", "Simple - 21", "System - 25"], bn: ["Secure - 443", "Server - 80", "Simple - 21", "System - 25"] }, ans: 0, exp: { hi: ["HTTP पोर्ट 80; HTTPS पोर्ट 443 (SSL/TLS)।"], en: ["Secure HTTP over SSL/TLS uses port 443."], bn: ["পোর্ট ৪৪৩ ব্যবহার করে।"] } },
+        { id: 149, subject: "COMP", q: { hi: "फाइलों को एन्क्रिप्ट कर फिरौती माँगने वाला मैलवेयर:", en: "Malware that encrypts files and demands ransom:", bn: "ফাইল এনক্রিপ্ট করে মুক্তিপণ চাওয়া ম্যালওয়্যার:" }, options: { hi: ["वर्म", "रैनसमवेयर", "स्पाइवेयर", "एडवेयर"], en: ["Worm", "Ransomware", "Spyware", "Adware"], bn: ["ওয়ার্ম", "র‍্যানসমওয়্যার", "স্পাইওয়্যার", "অ্যাডওয়্যার"] }, ans: 1, exp: { hi: ["उदाहरण: WannaCry (2017)।"], en: ["Example: WannaCry (2017)."], bn: ["উদাহরণ: WannaCry।"] } },
+        { id: 150, subject: "COMP", q: { hi: "किस टोपोलॉजी में सभी उपकरण केंद्रीय हब/स्विच से जुड़े होते हैं?", en: "Topology connecting all devices to a central hub/switch:", bn: "সব ডিভাইস কেন্দ্রীয় হাব/সুইচে যুক্ত থাকে কোন টপোলজিতে?" }, options: { hi: ["बस", "रिंग", "मेश", "स्टार"], en: ["Bus", "Ring", "Mesh", "Star"], bn: ["বাস", "রিং", "মেশ", "স্টার"] }, ans: 3, exp: { hi: ["स्टार टोपोलॉजी LAN में सर्वाधिक प्रचलित है।"], en: ["Star topology is the most common in LANs."], bn: ["LAN-এ সবচেয়ে বেশি ব্যবহৃত।"] } },
+        { id: 151, subject: "COMP", q: { hi: "MS Word में 'मेल मर्ज' किस टैब में है?", en: "Mail Merge in MS Word is under which tab?", bn: "MS Word-এ Mail Merge কোন ট্যাবে?" }, options: { hi: ["Insert", "Review", "References", "Mailings"], en: ["Insert", "Review", "References", "Mailings"], bn: ["Insert", "Review", "References", "Mailings"] }, ans: 3, exp: { hi: ["Mailings टैब → Mail Merge।"], en: ["Mailings tab → Start Mail Merge."], bn: ["Mailings ট্যাবে থাকে।"] } },
+        { id: 152, subject: "COMP", q: { hi: "MS Word में वॉटरमार्क और पेज बॉर्डर किस टैब में होते हैं?", en: "Watermark & Page Borders in MS Word (2013+):", bn: "ওয়াটারমার্ক ও পেজ বর্ডার কোন ট্যাবে?" }, options: { hi: ["Design", "Layout", "Insert", "View"], en: ["Design", "Layout", "Insert", "View"], bn: ["Design", "Layout", "Insert", "View"] }, ans: 0, exp: { hi: ["Word 2013+ में Design टैब।"], en: ["Under Design tab in Word 2013+."], bn: ["Design ট্যাবে থাকে।"] } },
+        { id: 153, subject: "COMP", q: { hi: "MS Word में 'थिसॉरस' की शॉर्टकट कुंजी:", en: "Shortcut for Thesaurus in MS Word:", bn: "থিসারাসের শর্টকাট কি:" }, options: { hi: ["F7", "Shift + F7", "Ctrl + F7", "Alt + F7"], en: ["F7", "Shift + F7", "Ctrl + F7", "Alt + F7"], bn: ["F7", "Shift + F7", "Ctrl + F7", "Alt + F7"] }, ans: 1, exp: { hi: ["Shift + F7: थिसॉरस; F7: स्पेलिंग जाँच।"], en: ["Shift + F7: Thesaurus; F7: Spelling & Grammar."], bn: ["Shift + F7।"] } },
+        { id: 154, subject: "COMP", q: { hi: "MS Word में 'ड्रॉप कैप' क्या है?", en: "What is Drop Cap in MS Word?", bn: "Drop Cap কী?" }, options: { hi: ["पेज का नीचे का नोट", "सभी बड़े अक्षर", "पैराग्राफ का पहला अक्षर बड़ा कर कई पंक्तियों में फैलाना", "शीर्षक केंद्र में"], en: ["Page footnote", "All caps", "Enlarging first letter across several lines", "Center heading"], bn: ["ফুটনোট", "সব বড় হাতের", "অনুচ্ছেদের প্রথম অক্ষর বড় করে কয়েকটি লাইনে ছড়ানো", "শিরোনাম"] }, ans: 2, exp: { hi: ["डिफ़ॉल्ट 3 पंक्तियाँ; Insert टैब में।"], en: ["Default drops 3 lines; under Insert tab."], bn: ["ডিফল্ট ৩ লাইন।"] } },
+        { id: 155, subject: "COMP", q: { hi: "MS Word में Ctrl + E और Ctrl + J का कार्य:", en: "Ctrl + E and Ctrl + J in MS Word:", bn: "Ctrl + E ও Ctrl + J-এর কাজ:" }, options: { hi: ["Center व Justify संरेखण", "Erase व Jump", "Edit व Join", "Export व Justify"], en: ["Center align & Justify", "Erase & Jump", "Edit & Join", "Export & Justify"], bn: ["Center ও Justify", "Erase", "Edit", "Export"] }, ans: 0, exp: { hi: ["Ctrl + L: Left; Ctrl + R: Right; Ctrl + E: Center; Ctrl + J: Justify।"], en: ["Center (E) because Ctrl+C is Copy."], bn: ["Ctrl+E সেন্টার; Ctrl+J জাস্টিফাই।"] } },
+        { id: 156, subject: "COMP", q: { hi: "'फ़ॉर्मेट पेंटर' का उपयोग:", en: "Use of Format Painter:", bn: "ফরম্যাট পেইন্টারের কাজ:" }, options: { hi: ["चित्र बनाना", "पृष्ठ रंग", "टेक्स्ट कॉपी", "एक टेक्स्ट की फ़ॉर्मेटिंग दूसरे पर लागू करना"], en: ["Draw pictures", "Page color", "Copy text", "Copy formatting from one text to another"], bn: ["ছবি আঁকা", "পৃষ্ঠার রঙ", "টেক্সট কপি", "এক টেক্সটের ফরম্যাটিং অন্যটিতে প্রয়োগ"] }, ans: 3, exp: { hi: ["शॉर्टकट: Ctrl+Shift+C / Ctrl+Shift+V।"], en: ["Copies only formatting, not text."], bn: ["কেবল ফরম্যাটিং কপি করে।"] } },
+        { id: 157, subject: "COMP", q: { hi: "नया 'पेज ब्रेक' डालने की शॉर्टकट कुंजी:", en: "Shortcut to insert a page break:", bn: "পেজ ব্রেকের শর্টকাট:" }, options: { hi: ["Shift + Enter", "Ctrl + Enter", "Alt + Enter", "Ctrl + Shift + Enter"], en: ["Shift + Enter", "Ctrl + Enter", "Alt + Enter", "Ctrl + Shift + Enter"], bn: ["Shift + Enter", "Ctrl + Enter", "Alt + Enter", "Ctrl + Shift + Enter"] }, ans: 1, exp: { hi: ["Ctrl + Enter: पेज ब्रेक; Shift + Enter: लाइन ब्रेक।"], en: ["Ctrl + Enter inserts a page break."], bn: ["Ctrl + Enter।"] } },
+        { id: 158, subject: "COMP", q: { hi: "MS Word में Ctrl + ] से क्या होता है?", en: "What does Ctrl + ] do in MS Word?", bn: "Ctrl + ] চাপলে কী হয়?" }, options: { hi: ["फ़ॉन्ट आकार 1 पॉइंट बढ़ता है", "दाएँ संरेखण", "सुपरस्क्रिप्ट", "नया पैराग्राफ"], en: ["Increases font size by 1 pt", "Right align", "Superscript", "New paragraph"], bn: ["ফন্ট সাইজ ১ পয়েন্ট বাড়ে", "ডানদিকে", "সুপারস্ক্রিপ্ট", "নতুন অনুচ্ছেদ"] }, ans: 0, exp: { hi: ["Ctrl + [ से 1 पॉइंट घटता है।"], en: ["Ctrl + [ decreases font size by 1 pt."], bn: ["Ctrl + [ ১ পয়েন্ট কমায়।"] } },
+        { id: 159, subject: "COMP", q: { hi: "लाल लहरदार रेखा क्या संकेत देती है?", en: "What does a red wavy underline indicate?", bn: "লাল ঢেউখেলানো দাগ কী বোঝায়?" }, options: { hi: ["व्याकरण त्रुटि", "हाइपरलिंक", "संभावित वर्तनी (Spelling) त्रुटि", "ट्रैक परिवर्तन"], en: ["Grammar error", "Hyperlink", "Possible spelling error", "Tracked change"], bn: ["ব্যাকরণ ভুল", "হাইপারলিঙ্ক", "বানান ভুল", "পরিবর্তন"] }, ans: 2, exp: { hi: ["नीली दोहरी रेखा व्याकरण त्रुटि बताती है।"], en: ["Red = spelling; blue double = grammar."], bn: ["লাল = বানান ভুল।"] } },
+        { id: 160, subject: "COMP", q: { hi: "'Table of Contents' किस टैब से बनती है?", en: "Table of Contents tab & basis:", bn: "Table of Contents কোন ট্যাবে?" }, options: { hi: ["Insert - चित्रों पर", "References - हेडिंग स्टाइल्स पर", "Review - टिप्पणियों पर", "Layout - पेज नंबर"], en: ["Insert - pictures", "References - heading styles", "Review - comments", "Layout - page numbers"], bn: ["Insert", "References - হেডিং স্টাইল", "Review", "Layout"] }, ans: 1, exp: { hi: ["References टैब → Heading 1, 2... पर आधारित।"], en: ["Built from Heading styles under References tab."], bn: ["References ট্যাবে।"] } },
+        { id: 161, subject: "COMP", q: { hi: "Excel 2007+ वर्कशीट में पंक्तियाँ और कॉलम:", en: "Rows and columns in Excel 2007+:", bn: "Excel 2007+-এ সারি ও কলাম:" }, options: { hi: ["65,536 × 256", "1,048,576 × 256", "1,048,576 × 16,384", "16,384 × 1,048,576"], en: ["65,536 × 256", "1,048,576 × 256", "1,048,576 × 16,384", "16,384 × 1,048,576"], bn: ["65,536×256", "1,048,576×256", "1,048,576 × 16,384", "16,384×1,048,576"] }, ans: 2, exp: { hi: ["अंतिम कॉलम XFD (16,384)।"], en: ["1,048,576 rows and 16,384 columns (last: XFD)."], bn: ["শেষ কলাম XFD।"] } },
+        { id: 162, subject: "COMP", q: { hi: "Excel में '$B$5' किस प्रकार का संदर्भ है?", en: "What type of reference is '$B$5' in Excel?", bn: "'$B$5' কী ধরনের রেফারেন্স?" }, options: { hi: ["सापेक्ष", "मिश्रित", "परिपत्र", "निरपेक्ष (Absolute)"], en: ["Relative", "Mixed", "Circular", "Absolute reference"], bn: ["আপেক্ষিক", "মিশ্র", "বৃত্তাকার", "পরম (Absolute)"] }, ans: 3, exp: { hi: ["F4 कुंजी संदर्भ प्रकार बदलती है।"], en: ["Locks both row and column; toggle with F4."], bn: ["রো ও কলাম লক থাকে।"] } },
+        { id: 163, subject: "COMP", q: { hi: "A1=10, A2=20, A3 खाली, A4='Rail': =COUNT(A1:A4) व =COUNTA(A1:A4)?", en: "If A1=10, A2=20, A3 blank, A4='Rail', COUNT & COUNTA?", bn: "A1=10, A2=20, A3 ফাঁকা, A4='Rail': COUNT ও COUNTA?" }, options: { hi: ["2 और 3", "3 और 4", "2 और 4", "4 और 3"], en: ["2 and 3", "3 and 4", "2 and 4", "4 and 3"], bn: ["২ এবং ৩", "৩ এবং ৪", "২ এবং ৪", "৪ এবং ৩"] }, ans: 0, exp: { hi: ["COUNT केवल संख्या (2); COUNTA सभी गैर-रिक्त (3)।"], en: ["COUNT = numeric cells (2); COUNTA = non-empty (3)."], bn: ["COUNT=2; COUNTA=3।"] } },
+        { id: 164, subject: "COMP", q: { hi: "Excel में '#DIV/0!' त्रुटि कब दिखती है?", en: "When does '#DIV/0!' appear in Excel?", bn: "'#DIV/0!' ত্রুটি কখন দেখা যায়?" }, options: { hi: ["गलत फ़ंक्शन नाम", "शून्य या रिक्त सेल से भाग देने पर", "कॉलम संकरा", "अमान्य संदर्भ"], en: ["Misspelled function", "Dividing by zero or blank cell", "Narrow column", "Invalid reference"], bn: ["ভুল ফাংশন", "শূন্য বা ফাঁকা সেল দিয়ে ভাগ করলে", "সরু কলাম", "অবৈধ"] }, ans: 1, exp: { hi: ["शून्य/खाली सेल से विभाजन पर।"], en: ["Triggered by division by zero or blank cell."], bn: ["শূন্য দিয়ে ভাগ করলে।"] } },
+        { id: 165, subject: "COMP", q: { hi: "=ROUND(15.678, 1) का परिणाम:", en: "Result of =ROUND(15.678, 1):", bn: "=ROUND(15.678, 1)-এর ফল:" }, options: { hi: ["15.6", "15.68", "16", "15.7"], en: ["15.6", "15.68", "16", "15.7"], bn: ["15.6", "15.68", "16", "15.7"] }, ans: 3, exp: { hi: ["1 दशमलव स्थान तक पूर्णांकन → 15.7।"], en: ["Rounded to 1 decimal place = 15.7."], bn: ["১ দশমিক স্থানে রাউন্ড = 15.7।"] } },
+        { id: 166, subject: "COMP", q: { hi: "VLOOKUP का सही सिंटैक्स:", en: "Correct syntax of VLOOKUP:", bn: "VLOOKUP-এর সঠিক সিনট্যাক্স:" }, options: { hi: ["=VLOOKUP(lookup_value, table_array, col_index_num, [range_lookup])", "table_array पहले", "col_index पहले", "row_index"], en: ["=VLOOKUP(lookup_value, table_array, col_index_num, [range_lookup])", "table_array first", "col_index first", "row_index"], bn: ["=VLOOKUP(lookup_value, table_array, col_index_num, [range_lookup])", "table_array প্রথম", "col প্রথম", "row_index"] }, ans: 0, exp: { hi: ["ऊर्ध्वाधर खोज; FALSE सटीक मिलान हेतु।"], en: ["Vertical lookup; FALSE for exact match."], bn: ["FALSE সঠিক মিলের জন্য।"] } },
+        { id: 167, subject: "COMP", q: { hi: "एक श्रृंखला के प्रतिशत भाग दिखाने हेतु सर्वोत्तम चार्ट:", en: "Best chart to show parts of a whole:", bn: "সম্পূর্ণের অংশ দেখাতে সেরা চার্ট:" }, options: { hi: ["लाइन चार्ट", "स्कैटर चार्ट", "पाई चार्ट", "एरिया चार्ट"], en: ["Line chart", "Scatter chart", "Pie chart", "Area chart"], bn: ["লাইন", "স্ক্যাটার", "পাই চার্ট", "এরিয়া"] }, ans: 2, exp: { hi: ["पाई चार्ट कुल का अनुपात/प्रतिशत दर्शाता है।"], en: ["Pie chart shows proportions of a single series."], bn: ["পাই চার্ট শতকরা অংশ দেখায়।"] } },
+        { id: 168, subject: "COMP", q: { hi: "Excel में 'Freeze Panes' का उपयोग:", en: "Use of Freeze Panes in Excel:", bn: "Freeze Panes-এর কাজ:" }, options: { hi: ["सेल सुरक्षा", "स्क्रॉल करते समय शीर्षक दृश्यमान रखना", "पासवर्ड लॉक", "सूत्र बदलना"], en: ["Protect cells", "Keep selected rows/columns visible while scrolling", "Password lock", "Convert formulas"], bn: ["নিরাপত্তা", "স্ক্রল করার সময় হেডার স্থির রাখা", "পাসওয়ার্ড", "ফর্মুলা"] }, ans: 1, exp: { hi: ["View टैब → Freeze Panes।"], en: ["Under View tab → Window group."], bn: ["View ট্যাবে থাকে।"] } },
+        { id: 169, subject: "COMP", q: { hi: "Excel में वर्तमान तिथि (स्थिर) डालने का शॉर्टकट:", en: "Shortcut to insert static current date in Excel:", bn: "বর্তমান তারিখ বসানোর শর্টকাট:" }, options: { hi: ["Ctrl + ;", "Ctrl + Shift + ;", "Ctrl + D", "Alt + ="], en: ["Ctrl + ;", "Ctrl + Shift + ;", "Ctrl + D", "Alt + ="], bn: ["Ctrl + ;", "Ctrl + Shift + ;", "Ctrl + D", "Alt + ="] }, ans: 0, exp: { hi: ["Ctrl + ; तिथि; Ctrl + Shift + ; समय।"], en: ["Ctrl + ; = date; Ctrl + Shift + ; = time."], bn: ["Ctrl + ; = তারিখ।"] } },
+        { id: 170, subject: "COMP", q: { hi: "=IF(B2>=33,'Pass','Fail') यदि B2=33 हो तो परिणाम:", en: "If B2=33, =IF(B2>=33,'Pass','Fail') returns:", bn: "B2=33 হলে ফলাফল:" }, options: { hi: ["Fail", "TRUE", "Pass", "#VALUE!"], en: ["Fail", "TRUE", "Pass", "#VALUE!"], bn: ["Fail", "TRUE", "Pass", "#VALUE!"] }, ans: 2, exp: { hi: ["33 >= 33 सत्य है → 'Pass'।"], en: ["33 >= 33 evaluates TRUE → 'Pass'."], bn: ["শর্ত সত্য হওয়ায় 'Pass'।"] } },
+        { id: 171, subject: "COMP", q: { hi: "PivotTable किस टैब से डाली जाती है?", en: "PivotTable tab and main use:", bn: "PivotTable কোন ট্যাবে?" }, options: { hi: ["Data - छाँटना", "Formulas - जाँचना", "Insert - बड़े डेटा का सारांश व विश्लेषण", "View - लेआउट"], en: ["Data - sorting", "Formulas - auditing", "Insert - summarising large data", "View - layout"], bn: ["Data", "Formulas", "Insert - বড় ডেটার সারসংক্ষেপ", "View"] }, ans: 2, exp: { hi: ["Insert टैब → PivotTable।"], en: ["Under Insert tab; summarises large datasets."], bn: ["Insert ট্যাবে থাকে।"] } },
+        { id: 172, subject: "COMP", q: { hi: "PowerPoint में वर्तमान स्लाइड से स्लाइड शो:", en: "Start slide show from current slide in PPT:", bn: "বর্তমান স্লাইড থেকে স্লাইড শো:" }, options: { hi: ["F5", "Shift + F5", "Ctrl + F5", "Alt + F5"], en: ["F5", "Shift + F5", "Ctrl + F5", "Alt + F5"], bn: ["F5", "Shift + F5", "Ctrl + F5", "Alt + F5"] }, ans: 1, exp: { hi: ["F5: शुरू से; Shift + F5: वर्तमान स्लाइड से।"], en: ["F5: from start; Shift + F5: current slide."], bn: ["Shift + F5।"] } },
+        { id: 173, subject: "COMP", q: { hi: "PowerPoint में Transition और Animation में अंतर:", en: "Difference between Transition & Animation:", bn: "Transition ও Animation-এর পার্থক্য:" }, options: { hi: ["दोनों समान", "उल्टा", "केवल ध्वनि", "ट्रांज़िशन स्लाइड बदलने पर; एनिमेशन स्लाइड के ऑब्जेक्ट पर"], en: ["Same", "Reversed", "Sound only", "Transition between slides; Animation on objects"], bn: ["একই", "উল্টো", "শব্দ", "Transition স্লাইডের মাঝে; Animation অবজেক্টে"] }, ans: 3, exp: { hi: ["Animation 4 प्रकार: Entrance, Emphasis, Exit, Motion Paths।"], en: ["Transitions apply between slides; Animations to objects."], bn: ["স্লাইড পরিবর্তনে ট্রানজিশন।"] } },
+        { id: 174, subject: "COMP", q: { hi: "सभी स्लाइडों को थंबनेल में दिखाकर क्रम बदलने का व्यू:", en: "PPT view showing slides as thumbnails for reordering:", bn: "থাম্বনেইলে স্লাইড সাজানোর ভিউ:" }, options: { hi: ["नॉर्मल व्यू", "नोट्स पेज", "स्लाइड सॉर्टर व्यू", "रीडिंग व्यू"], en: ["Normal view", "Notes Page", "Slide Sorter view", "Reading view"], bn: ["নরমাল", "নোটস", "স্লাইড সর্টার ভিউ", "রিডিং"] }, ans: 2, exp: { hi: ["स्लाइड सॉर्टर व्यू में ड्रैग कर क्रम बदलते हैं।"], en: ["Best view for dragging/reordering slides."], bn: ["ক্রম বদলের জন্য সেরা ভিউ।"] } },
+        { id: 175, subject: "COMP", q: { hi: "PowerPoint में नई स्लाइड जोड़ने की शॉर्टकट कुंजी:", en: "Shortcut to add a new slide in PPT:", bn: "নতুন স্লাইডের শর্টকাট:" }, options: { hi: ["Ctrl + M", "Ctrl + N", "Ctrl + S", "Ctrl + D"], en: ["Ctrl + M", "Ctrl + N", "Ctrl + S", "Ctrl + D"], bn: ["Ctrl + M", "Ctrl + N", "Ctrl + S", "Ctrl + D"] }, ans: 0, exp: { hi: ["Ctrl + M: नई स्लाइड; Ctrl + N: नई फाइल।"], en: ["Ctrl + M: new slide; Ctrl + N: new presentation."], bn: ["Ctrl + M।"] } },
+        { id: 176, subject: "COMP", q: { hi: "Office 2007+ फाइल एक्सटेंशन का गलत युग्म:", en: "INCORRECT Office 2007+ file extension pair:", bn: "ভুল ফাইল এক্সটেনশন জোড়া:" }, options: { hi: ["Word - .docx", "Excel - .xlsx", "Excel मैक्रो - .xlsm", "PowerPoint टेम्पलेट - .ppsx"], en: ["Word - .docx", "Excel - .xlsx", "Excel macro - .xlsm", "PPT template - .ppsx"], bn: ["Word - .docx", "Excel - .xlsx", "Macro - .xlsm", "PPT template - .ppsx"] }, ans: 3, exp: { hi: ["PowerPoint टेम्पलेट .potx होता है; .ppsx स्लाइड शो फाइल है।"], en: ["Template is .potx; .ppsx is PowerPoint Show."], bn: ["টেমপ্লেট হলো .potx।"] } },
+        { id: 177, subject: "COMP", q: { hi: "गलत शॉर्टकट युग्म चुनिए:", en: "INCORRECT shortcut pair:", bn: "ভুল শর্টকাট জোড়া:" }, options: { hi: ["Ctrl + K - हाइपरलिंक", "Ctrl + H - Replace", "F12 - Save As", "Ctrl + P - पेस्ट"], en: ["Ctrl + K - hyperlink", "Ctrl + H - Replace", "F12 - Save As", "Ctrl + P - Paste"], bn: ["Ctrl+K", "Ctrl+H", "F12", "Ctrl + P - পেস্ট"] }, ans: 3, exp: { hi: ["Ctrl + P = Print; Ctrl + V = Paste।"], en: ["Ctrl + P is Print; Paste is Ctrl + V."], bn: ["Ctrl + P হলো প্রিন্ট।"] } },
+        { id: 178, subject: "COMP", q: { hi: "सीधे 'टास्क मैनेजर' खोलने की शॉर्टकट कुंजी:", en: "Shortcut directly opening Task Manager:", bn: "সরাসরি টাস্ক ম্যানেজার খোলার শর্টকাট:" }, options: { hi: ["Ctrl + Shift + Esc", "Ctrl + Alt + Tab", "Alt + Shift + Del", "Win + T"], en: ["Ctrl + Shift + Esc", "Ctrl + Alt + Tab", "Alt + Shift + Del", "Win + T"], bn: ["Ctrl + Shift + Esc", "Ctrl+Alt+Tab", "Alt+Shift+Del", "Win+T"] }, ans: 0, exp: { hi: ["Ctrl + Shift + Esc सीधे Task Manager खोलता है।"], en: ["Directly launches Task Manager in Windows."], bn: ["সরাসরি টাস্ক ম্যানেজার খোলে।"] } },
+        { id: 179, subject: "COMP", q: { hi: "Windows में Win + L और Win + D का कार्य:", en: "Win + L and Win + D in Windows:", bn: "Win + L এবং Win + D-এর কাজ:" }, options: { hi: ["लॉग-ऑफ और डाउनलोड", "कंप्यूटर लॉक और डेस्कटॉप दिखाना/छिपाना", "भाषा और ड्राइव", "लिंक और दस्तावेज़"], en: ["Log off & Downloads", "Lock PC & show/hide desktop", "Language & Drive", "Link & Document"], bn: ["লগ-অফ", "লক ও ডেস্কটপ দেখানো/লুকানো", "ভাষা", "লিঙ্ক"] }, ans: 1, exp: { hi: ["Win + L: Lock; Win + D: Show/Hide Desktop।"], en: ["Win + L locks PC; Win + D toggles Desktop."], bn: ["Win + L লক; Win + D ডেস্কটপ।"] } },
+
+        // ==================== MODERN HISTORY: Q180–Q200 ====================
+        { id: 180, subject: "HIS", q: { hi: "'उलगुलान' (महान हलचल) किस जनजातीय विद्रोह से संबंधित है?", en: "'Ulgulan' is associated with which tribal revolt?", bn: "'উলগুলান' কোন উপজাতি বিদ্রোহের সাথে যুক্ত?" }, options: { hi: ["संथाल - सिद्धू-कान्हू", "कोल - बुद्धो भगत", "रम्पा - अल्लूरी राजू", "मुंडा विद्रोह - बिरसा मुंडा"], en: ["Santhal - Sidhu-Kanhu", "Kol - Buddho Bhagat", "Rampa - Alluri", "Munda revolt - Birsa Munda"], bn: ["সাঁওতাল", "কোল", "রম্পা", "মুণ্ডা বিদ্রোহ - বিরসা মুণ্ডা"] }, ans: 3, exp: { hi: ["मुंडा विद्रोह (1899–1900), बिरसा मुंडा ('धरती आबा')।", "15 नवंबर: जनजातीय गौरव दिवस।"], en: ["Munda revolt (1899–1900) led by Birsa Munda."], bn: ["বিরসা মুণ্ডার নেতৃত্বে (১৮৯৯–১৯০০)।"] } },
+        { id: 181, subject: "HIS", q: { hi: "संथाल विद्रोह (1855–56) के बारे में गलत कथन:", en: "NOT correct about Santhal Rebellion (1855–56):", bn: "সাঁওতাল বিদ্রোহ সম্পর্কে ভুল বিবৃতি:" }, options: { hi: ["नेतृत्व सिद्धू-कान्हू", "शोषण के विरुद्ध", "केंद्र दामन-ए-कोह", "परिणामस्वरूप CNT अधिनियम 1908 बना"], en: ["Led by Sidhu & Kanhu", "Against exploitation", "Damin-i-koh", "Resulted in CNT Act 1908"], bn: ["সিধু-কানহু", "শোষণের বিরুদ্ধে", "দামিন-ই-কোহ", "CNT আইন ১৯০৮"] }, ans: 3, exp: { hi: ["CNT अधिनियम 1908 मुंडा विद्रोह का परिणाम था; संथाल का परिणाम संथाल परगना था।"], en: ["CNT Act 1908 was the result of the Munda revolt."], bn: ["CNT আইন মুণ্ডা বিদ্রোহের ফল।"] } },
+        { id: 182, subject: "HIS", q: { hi: "जनजातीय विद्रोहों का सही कालक्रम: (1) संथाल (2) कोल (3) मुंडा (4) रम्पा", en: "Chronological order: (1) Santhal (2) Kol (3) Munda (4) Rampa", bn: "কালানুক্রম: (১) সাঁওতাল (২) কোল (৩) মুণ্ডা (৪) রম্পা" }, options: { hi: ["2, 1, 3, 4", "1, 2, 3, 4", "2, 1, 4, 3", "1, 2, 4, 3"], en: ["2, 1, 3, 4", "1, 2, 3, 4", "2, 1, 4, 3", "1, 2, 4, 3"], bn: ["২, ১, ৩, ৪", "১, ২, ৩, ৪", "২, ১, ৪, ৩", "১, ২, ৪, ৩"] }, ans: 0, exp: { hi: ["कोल (1831–32) → संथाल (1855–56) → मुंडा (1899–1900) → रम्पा (1922–24)।"], en: ["Kol (1831) → Santhal (1855) → Munda (1899) → Rampa (1922)."], bn: ["কোল ১৮৩১ → সাঁওতাল ১৮৫৫ → মুণ্ডা ১৮৯৯ → রম্পা ১৯২২।"] } },
+        { id: 183, subject: "HIS", q: { hi: "'नील दर्पण' नाटक किसने लिखा?", en: "Who wrote the play 'Neel Darpan'?", bn: "'নীলদর্পণ' নাটকটি কে লিখেছেন?" }, options: { hi: ["बंकिमचंद्र चट्टोपाध्याय", "दीनबंधु मित्र", "माइकल मधुसूदन दत्त", "हरिश्चंद्र मुखर्जी"], en: ["Bankim Chandra", "Dinabandhu Mitra", "Michael Madhusudan Dutt", "Harish Chandra Mukherjee"], bn: ["বঙ্কিমচন্দ্র", "দীনবন্ধু মিত্র", "মাইকেল মধুসূদন", "হরিশ্চন্দ্র"] }, ans: 1, exp: { hi: ["दीनबंधु मित्र (1860); अंग्रेजी अनुवाद माइकल मधुसूदन दत्त ने किया।"], en: ["Written by Dinabandhu Mitra (1860); translated by M.M. Dutt."], bn: ["দীনবন্ধু মিত্র রচনা করেন (১৮৬০)।"] } },
+        { id: 184, subject: "HIS", q: { hi: "चंपारण सत्याग्रह (1917): (1) तिनकठिया प्रथा (2) राजकुमार शुक्ल (3) पहली भूख हड़ताल। सही चुनिए:", en: "Champaran (1917): (1) Tinkathia (2) Rajkumar Shukla (3) First hunger strike. Correct?", bn: "চম্পারণ (১৯১৭): (১) তিনকাঠিয়া (২) রাজকুমার শুক্লা (৩) প্রথম অনশন। সঠিক?" }, options: { hi: ["केवल 1 और 3", "केवल 2 और 3", "केवल 1 और 2", "1, 2 और 3"], en: ["Only 1 & 3", "Only 2 & 3", "Only 1 & 2", "1, 2 & 3"], bn: ["১ ও ৩", "২ ও ৩", "১ ও ২", "১, ২ ও ৩"] }, ans: 2, exp: { hi: ["पहली भूख हड़ताल अहमदाबाद मिल हड़ताल (1918) थी।"], en: ["First hunger strike was Ahmedabad Mill Strike (1918)."], bn: ["প্রথম অনশন ছিল আহমেদাবাদে (১৯১৮)।"] } },
+        { id: 185, subject: "HIS", q: { hi: "बारडोली सत्याग्रह (1928) के बाद पटेल को 'सरदार' की उपाधि किसने दी?", en: "Who gave Patel the title 'Sardar' after Bardoli (1928)?", bn: "বারদোলির পর প্যাটেলকে 'সর্দার' উপাধি কে দেন?" }, options: { hi: ["बारडोली की महिलाओं ने", "महात्मा गांधी ने", "नेहरू ने", "सुभाषचंद्र बोस ने"], en: ["Women of Bardoli", "Mahatma Gandhi", "Nehru", "Subhas Bose"], bn: ["বারদোলির মহিলারা", "গান্ধীজি", "নেহরু", "সুভাষ বোস"] }, ans: 0, exp: { hi: ["लगान वृद्धि के विरुद्ध सफलता पर बारडोली की महिलाओं ने।"], en: ["Conferred by the women of Bardoli."], bn: ["বারদোলির মহিলারা এই উপাধি দেন।"] } },
+        { id: 186, subject: "HIS", q: { hi: "तेभागा आंदोलन (1946–47) की मुख्य माँग:", en: "Main demand of Tebhaga movement (1946–47):", bn: "তেভাগা আন্দোলনের মূল দাবি:" }, options: { hi: ["नील बंद करना", "लगान माफ", "बटाईदारों को फसल का 2/3 भाग", "निज़ाम शासन समाप्त"], en: ["End indigo", "No revenue", "2/3 share of crop for sharecroppers", "End Nizam rule"], bn: ["নীল বন্ধ", "খাজনা মওকুফ", "বর্গাদারদের ফসলের ২/৩ ভাগ", "নিজাম শাসন শেষ"] }, ans: 2, exp: { hi: ["बंगाल प्रांतीय किसान सभा द्वारा नेतृत्व (फ्लाउड आयोग सिफारिश)।"], en: ["Sharecroppers demanded 2/3 of the produce in Bengal."], bn: ["ফ্লাউড কমিশনের সুপারিশে।"] } },
+        { id: 187, subject: "HIS", q: { hi: "अखिल भारतीय किसान सभा (1936) के प्रथम अध्यक्ष व स्थान:", en: "AIKS (1936): First President & place:", bn: "সর্বভারতীয় কিষাণ সভা (১৯৩৬)-র প্রথম সভাপতি ও স্থান:" }, options: { hi: ["1936 लखनऊ - स्वामी सहजानंद सरस्वती", "1920 प्रतापगढ़", "1928 बारडोली", "1936 फैजपुर"], en: ["1936 Lucknow - Swami Sahajanand Saraswati", "1920 Pratapgarh", "1928 Bardoli", "1936 Faizpur"], bn: ["১৯৩৬ লখনউ - স্বামী সহজানন্দ সরস্বতী", "১৯২০ প্রতাপগড়", "১৯২৮ বারদোলি", "১৯৩৬ ফৈজপুর"] }, ans: 0, exp: { hi: ["11 अप्रैल 1936, लखनऊ; महासचिव एन.जी. रंगा।"], en: ["Founded 11 April 1936 at Lucknow; Gen Sec N.G. Ranga."], bn: ["লখনউতে প্রতিষ্ঠিত; সাধারণ সম্পাদক এন.জি. রঙ্গ।"] } },
+        { id: 188, subject: "HIS", q: { hi: "1857 के केंद्र और नेता का गलत युग्म:", en: "INCORRECT 1857 centre-leader pair:", bn: "১৮৫৭ সালের ভুল জোড়া:" }, options: { hi: ["कानपुर - नाना साहब", "लखनऊ - बेगम हज़रत महल", "बरेली - खान बहादुर खान", "जगदीशपुर - मौलवी अहमदुल्ला"], en: ["Kanpur - Nana Saheb", "Lucknow - Begum Hazrat Mahal", "Bareilly - Khan Bahadur", "Jagdishpur - Maulvi Ahmadullah"], bn: ["কানপুর - নানা সাহেব", "লখনউ - হজরত মহল", "বেরেলি - খান বাহাদুর", "জগদীশপুর - মৌলভি আহমদুল্লাহ"] }, ans: 3, exp: { hi: ["जगदीशपुर (बिहार): कुंवर सिंह; मौलवी अहमदुल्ला: फैजाबाद।"], en: ["Jagdishpur (Bihar) was led by Kunwar Singh."], bn: ["জগদীশপুরের নেতা ছিলেন কুনওয়ার সিং।"] } },
+        { id: 189, subject: "HIS", q: { hi: "1857 विद्रोह दबाने वाले ब्रिटिश अधिकारियों का सही युग्म:", en: "Correct pair of British officers suppressing 1857:", bn: "১৮৫৭ দমনকারী ব্রিটিশ অফিসারের সঠিক জোড়া:" }, options: { hi: ["झाँसी - कैंपबेल", "दिल्ली - ह्यूरोज़", "झाँसी - ह्यूरोज़; दिल्ली - जॉन निकोलसन व हडसन", "लखनऊ - नील"], en: ["Jhansi - Campbell", "Delhi - Hugh Rose", "Jhansi - Hugh Rose; Delhi - Nicholson & Hodson", "Lucknow - Neill"], bn: ["ঝাঁসি - ক্যাম্পবেল", "দিল্লি - হিউ রোজ", "ঝাঁসি - হিউ রোজ; দিল্লি - নিকলসন ও হডসন", "লখনউ - নিল"] }, ans: 2, exp: { hi: ["कानपुर व लखनऊ: कॉलिन कैंपबेल।"], en: ["Kanpur & Lucknow were recaptured by Colin Campbell."], bn: ["ঝাঁসিতে হিউ রোজ; দিল্লিতে নিকলসন ও হডসন।"] } },
+        { id: 190, subject: "HIS", q: { hi: "1857 के बारे में सही कथन:", en: "Correct statement about the Revolt of 1857:", bn: "১৮৫৭ সম্পর্কে সঠিক বিবৃতি:" }, options: { hi: ["29 मार्च मेरठ", "गवर्नर-जनरल डलहौजी", "वी.डी. सावरकर ने 'भारत का प्रथम स्वतंत्रता संग्राम' कहा", "पंजाब प्रमुख केंद्र"], en: ["29 Mar Meerut", "GG Dalhousie", "V.D. Savarkar called it 'First War of Indian Independence'", "Punjab major centre"], bn: ["২৯ মার্চ মিরাট", "ডালহৌসি", "ভি.ডি. সাভারকর 'প্রথম স্বাধীনতা সংগ্রাম' বলেছেন", "পাঞ্জাব প্রধান"] }, ans: 2, exp: { hi: ["पुस्तक: The Indian War of Independence, 1857 (1909)।"], en: ["Book written in 1909; GG at the time was Lord Canning."], bn: ["তৎকালীন গভর্নর-জেনারেল ছিলেন লর্ড ক্যানিং।"] } },
+        { id: 191, subject: "HIS", q: { hi: "'न तो प्रथम था, न राष्ट्रीय था और न ही स्वतंत्रता संग्राम' — कथन किसका है?", en: "Who said 'neither first, nor national, nor a war of independence'?", bn: "এই উক্তিটি কার?" }, options: { hi: ["आर.सी. मजूमदार", "एस.एन. सेन", "अशोक मेहता", "जॉन लॉरेंस"], en: ["R.C. Majumdar", "S.N. Sen", "Ashok Mehta", "John Lawrence"], bn: ["আর.সি. মজুমদার", "এস.এন. সেন", "অশোক মেহতা", "জন লরেন্স"] }, ans: 0, exp: { hi: ["आर.सी. मजूमदार की प्रसिद्ध टिप्पणी।"], en: ["Famous quote by historian R.C. Majumdar."], bn: ["ঐতিহাসিক আর.সি. মজুমদারের উক্তি।"] } },
+        { id: 192, subject: "HIS", q: { hi: "1857 के बाद ब्रिटिश प्रशासन में गलत कथन:", en: "INCORRECT post-1857 change:", bn: "১৮৫৭-পরবর্তী ভুল তথ্য:" }, options: { hi: ["शासन क्राउन को", "भारत सचिव पद", "व्यपगत का सिद्धांत और कठोर हुआ", "वायसराय उपाधि"], en: ["Company to Crown", "Secretary of State", "Doctrine of Lapse enforced more strictly", "Viceroy title"], bn: ["ক্রাউনের শাসন", "ভারত সচিব", "স্বত্ববিলোপ নীতি আরও কঠোর", "ভাইসরয় উপাধি"] }, ans: 2, exp: { hi: ["1858 की घोषणा से व्यपगत सिद्धांत (Doctrine of Lapse) समाप्त हुआ।"], en: ["Queen's Proclamation (1858) ended Doctrine of Lapse."], bn: ["স্বত্ববিলোপ নীতি বাতিল করা হয়েছিল।"] } },
+        { id: 193, subject: "HIS", q: { hi: "बहादुर शाह ज़फर को कहाँ निर्वासित किया गया?", en: "Where was Bahadur Shah Zafar exiled?", bn: "বাহাদুর শাহ জাফরকে কোথায় নির্বাসিত করা হয়?" }, options: { hi: ["अंडमान", "मांडले", "रंगून", "सीलोन"], en: ["Andaman", "Mandalay", "Rangoon", "Ceylon"], bn: ["আন্দামান", "মান্দালয়", "রেঙ্গুন", "সিলন"] }, ans: 2, exp: { hi: ["रंगून (यांगून, म्यांमार); 1862 में वहीं मृत्यु।"], en: ["Exiled to Rangoon (Myanmar); died in 1862."], bn: ["রেঙ্গুনে নির্বাসিত; ১৮৬২ সালে মৃত্যু।"] } },
+        { id: 194, subject: "HIS", q: { hi: "राजा राममोहन राय के बारे में गलत कथन:", en: "NOT correct about Raja Ram Mohan Roy:", bn: "রামমোহন রায় সম্পর্কে ভুল বিবৃতি:" }, options: { hi: ["1828 ब्रह्म समाज", "अकबर द्वितीय ने 'राजा' उपाधि दी", "ब्रिस्टल में मृत्यु", "उन्होंने 'सत्यार्थ प्रकाश' लिखा"], en: ["Brahmo Samaj 1828", "Akbar II gave title Raja", "Died at Bristol", "Wrote 'Satyarth Prakash'"], bn: ["ব্রাহ্মসমাজ ১৮২৮", "আকবর-২ উপাধি", "ব্রিস্টলে মৃত্যু", "'সত্যার্থ প্রকাশ' লিখেছেন"] }, ans: 3, exp: { hi: ["'सत्यार्थ प्रकाश' स्वामी दयानंद सरस्वती ने लिखा।"], en: ["Satyarth Prakash was written by Swami Dayanand Saraswati."], bn: ["'সত্যার্থ প্রকাশ' স্বামী দয়ানন্দের লেখা।"] } },
+        { id: 195, subject: "HIS", q: { hi: "आर्य समाज के संबंध में सही कथन:", en: "Correct statement about Arya Samaj:", bn: "আর্য সমাজ সম্পর্কে সঠিক:" }, options: { hi: ["1875 बंबई, दयानंद सरस्वती, 'वेदों की ओर लौटो'", "1828 कलकत्ता", "मूर्ति-पूजा समर्थन", "मुख्यालय सदैव बंबई"], en: ["1875 Bombay, Dayanand Saraswati, 'Back to the Vedas'", "1828 Calcutta", "Supported idols", "Always Bombay HQ"], bn: ["১৮৭৫ বোম্বে, দয়ানন্দ সরস্বতী, 'বেদের দিকে ফেরো'", "১৮২৮ কলকাতা", "মূর্তিপূজা", "বোম্বে"] }, ans: 0, exp: { hi: ["10 अप्रैल 1875 बंबई; बाद में मुख्यालय लाहौर (1877)।"], en: ["Founded 10 April 1875; HQ later shifted to Lahore."], bn: ["১৮৭৫ সালে বোম্বেতে প্রতিষ্ঠিত।"] } },
+        { id: 196, subject: "HIS", q: { hi: "स्वामी विवेकानंद: (1) 1893 शिकागो (2) 1897 रामकृष्ण मिशन (3) राष्ट्रीय युवा दिवस। सही चुनिए:", en: "Vivekananda: (1) Chicago 1893 (2) RK Mission 1897 (3) National Youth Day. Correct?", bn: "বিবেকানন্দ: (১) শিকাগো ১৮৯৩ (২) রামকৃষ্ণ মিশন ১৮৯৭ (৩) জাতীয় যুব দিবস। সঠিক?" }, options: { hi: ["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "1, 2 और 3"], en: ["Only 1 & 2", "Only 2 & 3", "Only 1 & 3", "1, 2 & 3"], bn: ["১ ও ২", "২ ও ৩", "১ ও ৩", "১, ২ ও ৩"] }, ans: 3, exp: { hi: ["तीनों कथन सही हैं; जन्म 12 जनवरी 1863।"], en: ["All three statements are correct."], bn: ["তিনটি বিবৃতিই সঠিক।"] } },
+        { id: 197, subject: "HIS", q: { hi: "ज्योतिबा फुले के संबंध में गलत युग्म:", en: "NOT correct about Jyotiba Phule:", bn: "জ্যোতিবা ফুলে সম্পর্কে ভুল জোড়া:" }, options: { hi: ["सत्यशोधक समाज 1873", "पुस्तक गुलामगिरी", "पुणे स्कूल 1848", "बहिष्कृत हितकारिणी सभा"], en: ["Satyashodhak Samaj 1873", "Book Gulamgiri", "Pune girls school 1848", "Bahishkrit Hitakarini Sabha"], bn: ["সত্যশোধক সমাজ", "গোলামগিরি", "পুনে স্কুল", "বহিষ্কৃত হিতকারিণী সভা"] }, ans: 3, exp: { hi: ["बहिष्कृत हितकारिणी सभा (1924) डॉ. बी.आर. अंबेडकर।"], en: ["Bahishkrit Hitakarini Sabha was founded by Dr. Ambedkar."], bn: ["এটি ড. আম্বেদকর প্রতিষ্ঠা করেন।"] } },
+        { id: 198, subject: "HIS", q: { hi: "हिंदू विधवा पुनर्विवाह अधिनियम 1856 में प्रमुख भूमिका:", en: "Key reformer for Hindu Widows' Remarriage Act, 1856:", bn: "বিধবা বিবাহ আইন ১৮৫৬-এ প্রধান ভূমিকা:" }, options: { hi: ["राजा राममोहन राय", "ईश्वरचंद्र विद्यासागर", "केशवचंद्र सेन", "दयानंद सरस्वती"], en: ["Raja Ram Mohan Roy", "Ishwar Chandra Vidyasagar", "Keshab Chandra Sen", "Dayanand Saraswati"], bn: ["রামমোহন", "ঈশ্বরচন্দ্র বিদ্যাসাগর", "কেশবচন্দ্র", "দয়ানন্দ"] }, ans: 1, exp: { hi: ["26 जुलाई 1856 को अधिनियम पारित हुआ।"], en: ["Passed on 26 July 1856 due to Vidyasagar's efforts."], bn: ["ঈশ্বরচন্দ্র বিদ্যাসাগরের প্রচেষ্টায়।"] } },
+        { id: 199, subject: "HIS", q: { hi: "संगठन और संस्थापक का सही युग्म:", en: "Correct organisation-founder pair:", bn: "সঠিক সংস্থা-প্রতিষ্ঠাতা জোড়া:" }, options: { hi: ["प्रार्थना समाज - केशवचंद्र सेन", "थियोसोफिकल - एनी बेसेंट", "SNDP योगम - श्री नारायण गुरु", "आत्मसम्मान - अन्नादुरै"], en: ["Prarthana Samaj - Sen", "Theosophical - Besant", "SNDP Yogam - Sree Narayana Guru", "Self-Respect - Annadurai"], bn: ["প্রার্থনা সমাজ", "থিওসফিক্যাল", "SNDP যোগম - শ্রী নারায়ণ গুরু", "আত্মসম্মান"] }, ans: 2, exp: { hi: ["SNDP योगम (1903): 'एक जाति, एक धर्म, एक ईश्वर'।"], en: ["Founded in 1903 in Kerala by Sree Narayana Guru."], bn: ["১৯০৩ সালে কেরলে প্রতিষ্ঠিত।"] } },
+        { id: 200, subject: "HIS", q: { hi: "सर सैयद अहमद खान ने 1875 में किसकी स्थापना की?", en: "What did Sir Syed Ahmad Khan establish in 1875?", bn: "১৮৭৫ সালে স্যার সৈয়দ আহমদ খান কী প্রতিষ্ঠা করেন?" }, options: { hi: ["दारुल उलूम देवबंद", "जामिया मिलिया", "मोहम्मडन एंग्लो-ओरिएंटल कॉलेज", "नदवतुल उलमा"], en: ["Darul Uloom Deoband", "Jamia Millia", "Muhammadan Anglo-Oriental College", "Nadwatul Ulama"], bn: ["দেওবন্দ", "জামিয়া", "মহামেডান অ্যাংলো-ওরিয়েন্টাল কলেজ", "নাদওয়াতুল"] }, ans: 2, exp: { hi: ["1920 में यही अलीगढ़ मुस्लिम विश्वविद्यालय (AMU) बना।"], en: ["Became Aligarh Muslim University (AMU) in 1920."], bn: ["১৯২০ সালে এটি AMU-তে রূপান্তরিত হয়।"] } }
+      ];
+
+      // ===================== STATE =====================
+      var state = {
+        view: "cover",
+        studentName: "",
+        quizName: "SSC MATH • NTPC Analysis Top MCQs (Part 2)",
+        mode: "practice",
+        lang: "hi",
+        activeSubject: "ALL",
+        currentIndex: 0,
+        answers: {},
+        marked: {},
+        timeLeft: EXAM_DURATION_SEC,
+        elapsedSec: 0,
+        submitted: false,
+        reviewMode: false
+      };
+
+      var timerId = null;
+      var lastScoreText = "";
+
+      function $(id) { return document.getElementById(id); }
+
+      var coverView = $("cover-view");
+      var quizView = $("quiz-view");
+      var resultView = $("result-view");
+      var studentNameInput = $("student-name");
+      var quizNameInput = $("quiz-name");
+      var nameError = $("name-error");
+      var resumeCard = $("resume-card");
+      var resumeMeta = $("resume-meta");
+      var coverQCount = $("cover-q-count");
+      var modePracticeBtn = $("mode-practice-btn");
+      var modeExamBtn = $("mode-exam-btn");
+      var timerDisplay = $("timer-display");
+      var navProgress = $("nav-progress");
+      var progressBar = $("progress-bar");
+      var subjectBar = $("subject-bar");
+      var navSubjectBar = $("nav-subject-bar");
+      var qNumBadge = $("q-num-badge");
+      var qSecBadge = $("q-sec-badge");
+      var qMarkChip = $("q-mark-chip");
+      var qText = $("q-text");
+      var optionsContainer = $("options-container");
+      var explanationBox = $("explanation-box");
+      var expTitle = $("exp-title");
+      var expList = $("exp-list");
+      var btnPrev = $("btn-prev");
+      var btnClear = $("btn-clear");
+      var btnMark = $("btn-mark");
+      var btnNext = $("btn-next");
+      var btnReviewBack = $("btn-review-back");
+      var navModal = $("nav-modal");
+      var navGrid = $("nav-grid");
+      var btnNavSubmit = $("btn-nav-submit");
+      var confirmModal = $("confirm-modal");
+      var confirmDesc = $("confirm-desc");
+      var toast = $("toast");
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.remove("hidden");
+        setTimeout(function () { toast.classList.add("hidden"); }, 2600);
+      }
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      function loadState() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) { return null; }
+      }
+
+      function formatTime(sec) {
+        var s = Math.max(0, Math.floor(sec));
+        var m = Math.floor(s / 60);
+        var r = s % 60;
+        return (m < 10 ? "0" : "") + m + ":" + (r < 10 ? "0" : "") + r;
+      }
+
+      function getFilteredIndices(subject) {
+        var res = [];
+        for (var i = 0; i < QUESTIONS.length; i++) {
+          if (!subject || subject === "ALL" || QUESTIONS[i].subject === subject) {
+            res.push(i);
+          }
+        }
+        return res;
+      }
+
+      function updateModeUI(mode) {
+        state.mode = mode;
+        modePracticeBtn.classList.toggle("active", mode === "practice");
+        modeExamBtn.classList.toggle("active", mode === "exam");
+      }
+
+      function updateLangUI() {
+        var btns = document.querySelectorAll(".lang-btn");
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].classList.toggle("active", btns[i].getAttribute("data-lang") === state.lang);
+        }
+      }
+
+      function stopTimer() {
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+      }
+
+      function updateTimerText() {
+        timerDisplay.textContent = state.mode === "exam" ? formatTime(state.timeLeft) : formatTime(state.elapsedSec);
+      }
+
+      function startTimer() {
+        stopTimer();
+        if (state.submitted || state.reviewMode) return;
+        updateTimerText();
+        timerId = setInterval(function () {
+          if (state.mode === "exam") {
+            if (state.timeLeft > 0) {
+              state.timeLeft--;
+              updateTimerText();
+              if (state.timeLeft % 5 === 0) saveState();
+            } else {
+              stopTimer();
+              finalizeQuiz();
+            }
+          } else {
+            state.elapsedSec++;
+            updateTimerText();
+            if (state.elapsedSec % 10 === 0) saveState();
+          }
+        }, 1000);
+      }
+
+      function showView(name) {
+        state.view = name;
+        coverView.classList.toggle("hidden", name !== "cover");
+        quizView.classList.toggle("hidden", name !== "quiz");
+        resultView.classList.toggle("hidden", name !== "result");
+        if (name === "quiz") {
+          updateLangUI();
+          renderSubjectBars();
+          renderQuestion();
+          startTimer();
+        } else {
+          stopTimer();
+        }
+        saveState();
+      }
+
+      function renderSubjectBars() {
+        function build(container, inNav) {
+          container.innerHTML = "";
+          SUBJECT_TABS.forEach(function (tab) {
+            var count = getFilteredIndices(tab).length;
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "subject-tab" + (state.activeSubject === tab ? " active" : "");
+
+            var label = document.createElement("span");
+            label.textContent = SUBJECT_LABELS[tab][state.lang] || tab;
+
+            var badge = document.createElement("span");
+            badge.className = "tab-badge";
+            badge.textContent = String(count);
+
+            btn.appendChild(label);
+            btn.appendChild(badge);
+            btn.addEventListener("click", function () {
+              state.activeSubject = tab;
+              var filtered = getFilteredIndices(tab);
+              if (filtered.length > 0 && filtered.indexOf(state.currentIndex) === -1) {
+                state.currentIndex = filtered[0];
+              }
+              saveState();
+              renderSubjectBars();
+              renderQuestion();
+              if (inNav) openNavigator();
+            });
+            container.appendChild(btn);
+          });
+        }
+        build(subjectBar, false);
+        build(navSubjectBar, true);
+      }
+
+      function renderQuestion() {
+        var lang = state.lang;
+        var t = UI_TEXT[lang];
+        var filtered = getFilteredIndices(state.activeSubject);
+
+        btnReviewBack.textContent = t.scoreCard;
+        btnReviewBack.classList.toggle("hidden", !state.reviewMode);
+        btnNavSubmit.textContent = t.navSubmit;
+
+        if (filtered.indexOf(state.currentIndex) === -1) {
+          state.currentIndex = filtered[0] || 0;
+        }
+
+        var idx = state.currentIndex;
+        var pos = filtered.indexOf(idx);
+        var item = QUESTIONS[idx];
+        var userAns = state.answers[idx];
+        var hasAnswered = userAns !== undefined;
+        var isMarked = !!state.marked[idx];
+        var showFeedback = state.reviewMode || state.submitted || (state.mode === "practice" && hasAnswered);
+
+        navProgress.textContent = (pos + 1) + "/" + filtered.length;
+        progressBar.style.width = Math.round(((pos + 1) / filtered.length) * 100) + "%";
+
+        qNumBadge.textContent = "Q" + item.id;
+        qSecBadge.textContent = SUBJECT_LABELS[item.subject][lang] || item.subject;
+        qMarkChip.textContent = t.markedChip;
+        qMarkChip.classList.toggle("hidden", !isMarked);
+        qText.textContent = item.q[lang] || item.q.en;
+
+        optionsContainer.innerHTML = "";
+        var letters = ["A", "B", "C", "D"];
+        var opts = item.options[lang] || item.options.en;
+        opts.forEach(function (optText, optIdx) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-btn";
+
+          var isCorrect = optIdx === item.ans;
+          var isSelected = userAns === optIdx;
+
+          if (showFeedback) {
+            if (isCorrect) btn.classList.add("correct");
+            else if (isSelected) btn.classList.add("selected");
+            else btn.classList.add("dimmed");
+          } else if (isSelected) {
+            btn.classList.add("selected");
+          }
+
+          var keySpan = document.createElement("span");
+          keySpan.className = "opt-key";
+          keySpan.textContent = (showFeedback && isCorrect) ? "✓" : letters[optIdx];
+
+          var textSpan = document.createElement("span");
+          textSpan.className = "opt-text";
+          textSpan.textContent = optText;
+
+          btn.appendChild(keySpan);
+          btn.appendChild(textSpan);
+
+          if (!state.reviewMode && !state.submitted) {
+            btn.addEventListener("click", function () {
+              state.answers[idx] = optIdx;
+              saveState();
+              renderQuestion();
+            });
+          }
+          optionsContainer.appendChild(btn);
+        });
+
+        if (showFeedback) {
+          expTitle.textContent = t.expTitle;
+          expList.innerHTML = "";
+          var lines = item.exp[lang] || item.exp.en || [];
+          lines.forEach(function (line) {
+            var li = document.createElement("li");
+            var bullet = document.createElement("span");
+            bullet.className = "exp-bullet";
+            bullet.textContent = "▸";
+            var text = document.createElement("span");
+            text.textContent = line;
+            li.appendChild(bullet);
+            li.appendChild(text);
+            expList.appendChild(li);
+          });
+          explanationBox.classList.remove("hidden");
+        } else {
+          explanationBox.classList.add("hidden");
+        }
+
+        btnPrev.textContent = t.prev;
+        btnClear.textContent = t.clear;
+        btnMark.textContent = isMarked ? t.unmark : t.mark;
+        btnPrev.disabled = pos <= 0;
+        btnClear.disabled = !hasAnswered || state.reviewMode || state.submitted;
+        btnMark.disabled = state.reviewMode || state.submitted;
+        btnNext.disabled = false;
+
+        var isLast = pos === filtered.length - 1;
+        btnNext.textContent = state.reviewMode ? (isLast ? t.scoreCard : t.next) : (isLast ? t.submit : t.next);
+      }
+
+      function openNavigator() {
+        renderSubjectBars();
+        navGrid.innerHTML = "";
+        var filtered = getFilteredIndices(state.activeSubject);
+        filtered.forEach(function (idx) {
+          var cell = document.createElement("button");
+          cell.type = "button";
+          cell.className = "nav-cell";
+          cell.textContent = String(QUESTIONS[idx].id);
+          if (state.marked[idx]) cell.classList.add("marked");
+          else if (state.answers[idx] !== undefined) cell.classList.add("answered");
+          if (idx === state.currentIndex) cell.classList.add("current");
+
+          cell.addEventListener("click", function () {
+            state.currentIndex = idx;
+            navModal.classList.add("hidden");
+            saveState();
+            renderQuestion();
+          });
+          navGrid.appendChild(cell);
+        });
+        btnNavSubmit.classList.toggle("hidden", state.reviewMode || state.submitted);
+        navModal.classList.remove("hidden");
+      }
+
+      function copyToClipboard(text) {
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast("Scorecard copied! Opening WhatsApp...");
+        } catch (e) {
+          showToast("Ready to share with Pramod Sir!");
+        }
+      }
+
+      function finalizeQuiz() {
+        stopTimer();
+        state.submitted = true;
+        state.reviewMode = false;
+
+        var total = QUESTIONS.length;
+        var correct = 0;
+        var attempted = 0;
+        for (var i = 0; i < total; i++) {
+          if (state.answers[i] !== undefined) {
+            attempted++;
+            if (state.answers[i] === QUESTIONS[i].ans) correct++;
+          }
+        }
+        var unattempted = total - attempted;
+        var markedCount = Object.keys(state.marked).length;
+        var percent = Math.round((correct / total) * 100);
+        var accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+        var timeTaken = state.mode === "exam" ? Math.max(0, EXAM_DURATION_SEC - state.timeLeft) : state.elapsedSec;
+
+        $("res-quiz-name").textContent = state.quizName;
+        $("res-student-name").textContent = state.studentName;
+        $("res-mode-badge").textContent = state.mode === "exam" ? "Exam Mode (45 min)" : "Practice Mode";
+        $("res-score").textContent = correct + "/" + total;
+        $("res-percent").textContent = percent + "%";
+        $("res-accuracy").textContent = accuracy + "%";
+        $("res-correct").textContent = String(correct);
+        $("res-attempted").textContent = String(attempted);
+        $("res-unattempted").textContent = String(unattempted);
+        $("res-marked").textContent = String(markedCount);
+        $("res-time").textContent = formatTime(timeTaken);
+
+        lastScoreText = [
+          "*SSC MATH CLASSES*",
+          "\"Where Logic Meets Selection\"",
+          "Quiz: " + state.quizName,
+          "Student: " + state.studentName,
+          "Mode: " + (state.mode === "exam" ? "Exam Mode" : "Practice Mode"),
+          "Score: " + correct + "/" + total + " (" + percent + "%)",
+          "Accuracy: " + accuracy + "%",
+          "Attempted: " + attempted + " | Unattempted: " + unattempted + " | Marked: " + markedCount,
+          "Time Taken: " + formatTime(timeTaken),
+          "Admin: Pramod Bhagat (9737235162)"
+        ].join("\n");
+
+        showView("result");
+      }
+
+      // ===================== EVENT LISTENERS =====================
+      modePracticeBtn.addEventListener("click", function () { updateModeUI("practice"); });
+      modeExamBtn.addEventListener("click", function () { updateModeUI("exam"); });
+
+      var langBtns = document.querySelectorAll(".lang-btn");
+      for (var i = 0; i < langBtns.length; i++) {
+        langBtns[i].addEventListener("click", function () {
+          state.lang = this.getAttribute("data-lang");
+          saveState();
+          updateLangUI();
+          renderSubjectBars();
+          renderQuestion();
+        });
+      }
+
+      btnPrev.addEventListener("click", function () {
+        var filtered = getFilteredIndices(state.activeSubject);
+        var pos = filtered.indexOf(state.currentIndex);
+        if (pos > 0) {
+          state.currentIndex = filtered[pos - 1];
+          saveState();
+          renderQuestion();
+        }
+      });
+
+      btnClear.addEventListener("click", function () {
+        delete state.answers[state.currentIndex];
+        saveState();
+        renderQuestion();
+      });
+
+      btnMark.addEventListener("click", function () {
+        if (state.marked[state.currentIndex]) delete state.marked[state.currentIndex];
+        else state.marked[state.currentIndex] = true;
+        saveState();
+        renderQuestion();
+      });
+
+      btnNext.addEventListener("click", function () {
+        var filtered = getFilteredIndices(state.activeSubject);
+        var pos = filtered.indexOf(state.currentIndex);
+        if (pos >= 0 && pos < filtered.length - 1) {
+          state.currentIndex = filtered[pos + 1];
+          saveState();
+          renderQuestion();
+        } else if (state.reviewMode) {
+          showView("result");
+        } else {
+          confirmDesc.textContent = "You have attempted " + Object.keys(state.answers).length + " out of " + QUESTIONS.length + " questions. Submit now to see your Score Card and line-to-line solutions.";
+          confirmModal.classList.remove("hidden");
+        }
+      });
+
+      btnReviewBack.addEventListener("click", function () { showView("result"); });
+      $("btn-nav-open").addEventListener("click", openNavigator);
+      $("btn-nav-close").addEventListener("click", function () { navModal.classList.add("hidden"); });
+      btnNavSubmit.addEventListener("click", function () {
+        navModal.classList.add("hidden");
+        confirmDesc.textContent = "You have attempted " + Object.keys(state.answers).length + " out of " + QUESTIONS.length + " questions. Submit now to see your Score Card and line-to-line solutions.";
+        confirmModal.classList.remove("hidden");
+      });
+
+      $("confirm-cancel").addEventListener("click", function () { confirmModal.classList.add("hidden"); });
+      $("confirm-ok").addEventListener("click", function () {
+        confirmModal.classList.add("hidden");
+        finalizeQuiz();
+      });
+
+      $("btn-share-sir").addEventListener("click", function () {
+        copyToClipboard(lastScoreText);
+        window.open("https://wa.me/919737235162?text=" + encodeURIComponent(lastScoreText), "_blank", "noopener,noreferrer");
+      });
+
+      $("btn-review-all").addEventListener("click", function () {
+        state.reviewMode = true;
+        state.activeSubject = "ALL";
+        state.currentIndex = 0;
+        showView("quiz");
+      });
+
+      $("btn-retake").addEventListener("click", function () {
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        state.answers = {};
+        state.marked = {};
+        state.currentIndex = 0;
+        state.activeSubject = "ALL";
+        state.timeLeft = EXAM_DURATION_SEC;
+        state.elapsedSec = 0;
+        state.submitted = false;
+        state.reviewMode = false;
+        resumeCard.classList.add("hidden");
+        showView("cover");
+      });
+
+      $("btn-start").addEventListener("click", function () {
+        var name = studentNameInput.value.trim();
+        if (!name) {
+          nameError.classList.remove("hidden");
+          studentNameInput.focus();
+          return;
+        }
+        nameError.classList.add("hidden");
+        state.studentName = name;
+        state.quizName = quizNameInput.value.trim() || "SSC MATH • NTPC Analysis Top MCQs (Part 2)";
+        state.answers = {};
+        state.marked = {};
+        state.activeSubject = "ALL";
+        state.currentIndex = 0;
+        state.timeLeft = EXAM_DURATION_SEC;
+        state.elapsedSec = 0;
+        state.submitted = false;
+        state.reviewMode = false;
+        showView("quiz");
+      });
+
+      $("btn-resume").addEventListener("click", function () {
+        var saved = loadState();
+        if (saved) {
+          state = saved;
+          if (state.submitted) finalizeQuiz();
+          else showView("quiz");
+        }
+      });
+
+      // ===================== INIT =====================
+      coverQCount.textContent = QUESTIONS.length + " MCQs";
+      var saved = loadState();
+      if (saved && saved.studentName) {
+        studentNameInput.value = saved.studentName;
+        quizNameInput.value = saved.quizName || quizNameInput.value;
+        updateModeUI(saved.mode || "practice");
+        resumeCard.classList.remove("hidden");
+        resumeMeta.textContent = saved.studentName + " • " + Object.keys(saved.answers || {}).length + "/" + QUESTIONS.length + " attempted";
+      }
+    })();
+  </script>
+</body>
+</html>
