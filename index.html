@@ -58,6 +58,60 @@
   </style>
 </head>
 <body>
+  <!-- VIDYAGRAM STYLE OPENING ANIMATION -->
+<style>
+  .splash-screen {
+    position: fixed; inset: 0;
+    background: radial-gradient(circle at center, #1e3a8a 0%, #0f172a 100%);
+    z-index: 9999; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; color: white;
+    animation: fadeOutSplash 0.5s ease 2.1s forwards;
+    pointer-events: none;
+  }
+  .splash-logo {
+    width: 110px; height: 110px; background: #ffffff; border-radius: 50%; padding: 4px;
+    box-shadow: 0 0 35px rgba(250, 204, 21, 0.7);
+    animation: popZoom 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  }
+  .splash-title {
+    margin-top: 16px; font-family: 'Arial Black', Impact, sans-serif; font-size: 28px; font-weight: 900;
+    color: #facc15; letter-spacing: 1.5px; text-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    opacity: 0; animation: slideUpFade 0.6s ease 0.4s forwards; text-align: center;
+  }
+  .splash-tag {
+    margin-top: 6px; font-size: 12px; font-weight: 800; color: #93c5fd;
+    letter-spacing: 1.2px; text-transform: uppercase;
+    opacity: 0; animation: slideUpFade 0.6s ease 0.6s forwards;
+  }
+  .loader-bar {
+    width: 160px; height: 4px; background: rgba(255,255,255,0.2);
+    border-radius: 10px; margin-top: 22px; overflow: hidden;
+    opacity: 0; animation: slideUpFade 0.5s ease 0.7s forwards;
+  }
+  .loader-fill {
+    height: 100%; width: 0%; background: linear-gradient(90deg, #facc15, #4ade80);
+    border-radius: 10px; animation: loadProgress 1.3s ease 0.7s forwards;
+  }
+  @keyframes popZoom { 0% { transform: scale(0.2) rotate(-25deg); opacity: 0; } 100% { transform: scale(1) rotate(0deg); opacity: 1; } }
+  @keyframes slideUpFade { 0% { transform: translateY(16px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
+  @keyframes loadProgress { 0% { width: 0%; } 100% { width: 100%; } }
+  @keyframes fadeOutSplash { 0% { opacity: 1; visibility: visible; } 100% { opacity: 0; visibility: hidden; } }
+</style>
+
+<div class="splash-screen">
+  <div class="splash-logo">
+    <svg viewBox="0 0 100 100" style="width:100%;height:100%;">
+      <circle cx="50" cy="50" r="46" fill="none" stroke="#d4af37" stroke-width="5"/>
+      <circle cx="50" cy="50" r="39" fill="none" stroke="#1e293b" stroke-width="2"/>
+      <text x="50" y="53" text-anchor="middle" font-family="Arial Black, sans-serif" font-weight="900" font-size="27" fill="#b45309">SSC</text>
+      <text x="50" y="73" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="13" fill="#0f172a">MATH</text>
+    </svg>
+  </div>
+  <div class="splash-title">SSC MATH CLASSES</div>
+  <div class="splash-tag">Where Logic Meets Selection</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
   <div class="app-box">
     <!-- HEADER -->
     <div class="header">
