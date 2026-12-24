@@ -1,29 +1,55 @@
 (function () {
-  function openRightPanel() {
-    if (window.innerWidth >= 900) {
-      document.body.classList.add('tb-open-mode');
+  const NAV_SEL = '#navModal, .nav-modal, [id*="navModal"], [id*="navigator"], [class*="navigator"]';
+
+  function getNav() {
+    return document.querySelector(NAV_SEL);
+  }
+
+  function syncBodyState() {
+    const nav = getNav();
+    const isVisible = nav && getComputedStyle(nav).display !== 'none' && !nav.classList.contains('hidden');
+    if (window.innerWidth >= 900 && isVisible) {
+      document.body.classList.add('tb-nav-open');
     } else {
-      document.body.classList.remove('tb-open-mode');
+      document.body.classList.remove('tb-nav-open');
     }
   }
-  function toggleNav() {
-    const nav = document.querySelector('#navModal, .nav-modal, [id*="navModal"], [id*="navigator"]');
+
+  function togglePalette() {
+    const topBtn = Array.from(document.querySelectorAll('button')).find(b => /\/\s*30|navigator|palette/i.test(b.textContent));
+    const nav = getNav();
+
+    if (topBtn && !nav) {
+      topBtn.click();
+      setTimeout(syncBodyState, 50);
+      return;
+    }
+
     if (nav) {
-      const hidden = getComputedStyle(nav).display === 'none';
-      nav.style.display = hidden ? 'flex' : 'none';
-      nav.classList.toggle('open', hidden);
+      const currentlyHidden = getComputedStyle(nav).display === 'none' || nav.classList.contains('hidden');
+      nav.classList.toggle('hidden', !currentlyHidden);
+      nav.style.display = currentlyHidden ? 'flex' : 'none';
+      if (window.innerWidth >= 900) {
+        document.body.classList.toggle('tb-nav-open', currentlyHidden);
+      }
     }
-    document.body.classList.toggle('tb-open-mode');
   }
+
   function addBtn() {
     if (document.getElementById('tbFloatToggle')) return;
     const b = document.createElement('button');
     b.id = 'tbFloatToggle';
     b.type = 'button';
     b.textContent = '☰ Palette';
-    b.onclick = toggleNav;
+    b.onclick = togglePalette;
     document.body.appendChild(b);
   }
+
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('#tbFloatToggle')) return;
+    setTimeout(syncBodyState, 80);
+  });
+
   document.addEventListener('keydown', (e) => {
     if (['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
     const k = e.key.toLowerCase();
@@ -33,6 +59,17 @@
     if (k === 'm') clickText(/चिह्नित|mark/i);
     if (k === 'c') clickText(/हटाएँ|clear/i);
   });
-  window.addEventListener('load', () => { openRightPanel(); addBtn(); });
-  window.addEventListener('resize', openRightPanel);
+
+  function init() {
+    addBtn();
+    syncBodyState();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+  window.addEventListener('load', init);
+  window.addEventListener('resize', syncBodyState);
 })();
