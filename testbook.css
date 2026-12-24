@@ -1,64 +1,60 @@
-/* SSC MATH CLASSES - Clean Right-Side Testbook Palette */
-:root {
-  --tb-panel: #0f172a;
-  --tb-gold: #facc15;
-}
-
-/* Desktop: Right-Side Docked Panel (No center floating box) */
+/* Desktop: Jab modal khula ho tab right side dock, warna normal full width */
 @media (min-width: 900px) {
-  body.tb-open-mode {
-    padding-right: 320px !important;
+  body.tb-nav-open {
+    padding-right: 340px !important;
     overflow-x: hidden;
   }
 
-  body.tb-open-mode #navModal,
-  body.tb-open-mode .nav-modal,
-  body.tb-open-mode [id*="navModal"],
-  body.tb-open-mode [id*="navigator"],
-  body.tb-open-mode .modal-dialog,
-  body.tb-open-mode .modal-content {
+  body.tb-nav-open #navModal,
+  body.tb-nav-open .nav-modal,
+  body.tb-nav-open [id*="navModal"],
+  body.tb-nav-open [id*="navigator"],
+  body.tb-nav-open [class*="navigator"],
+  body.tb-nav-open .modal-dialog,
+  body.tb-nav-open .modal-content {
+    display: flex !important;
+    flex-direction: column !important;
     position: fixed !important;
     top: 0 !important;
     right: 0 !important;
     left: auto !important;
     bottom: 0 !important;
-    width: 320px !important;
-    max-width: 320px !important;
+    width: 340px !important;
+    max-width: 340px !important;
     height: 100dvh !important;
     margin: 0 !important;
     border-radius: 0 !important;
-    border-left: 2px solid var(--tb-gold) !important;
-    background: var(--tb-panel) !important;
+    border-left: 2px solid #facc15 !important;
+    background: #0f172a !important;
     transform: none !important;
     z-index: 9999 !important;
   }
 
-  body.tb-open-mode .modal-backdrop,
-  body.tb-open-mode [id*="navBackdrop"] {
+  body.tb-nav-open .modal-backdrop,
+  body.tb-nav-open [id*="navBackdrop"] {
     display: none !important;
   }
 }
 
-/* Mobile: Right Slide-in Drawer */
-@media (max-width: 899px) {
-  body.tb-open-mode {
-    padding-right: 0 !important;
-  }
-}
-
-/* Floating Palette Button */
+/* Mobile: Floating button ko bottom bar se upar safe jagah rakho */
 #tbFloatToggle {
   position: fixed;
-  right: 14px;
-  bottom: 22px;
+  right: 12px;
+  bottom: 84px;
   z-index: 10000;
   background: linear-gradient(135deg, #4f46e5, #312e81);
   color: #fff;
-  border: 2px solid var(--tb-gold);
+  border: 2px solid #facc15;
   border-radius: 999px;
-  padding: 10px 15px;
-  font-size: 13px;
+  padding: 8px 13px;
+  font-size: 12.5px;
   font-weight: 800;
   cursor: pointer;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+@media (min-width: 900px) {
+  #tbFloatToggle {
+    bottom: 20px;
+  }
 }
