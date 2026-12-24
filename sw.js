@@ -1,5 +1,5 @@
 
-const CACHE_NAME = 'ssc-math-quiz-v33';
+const CACHE_NAME = 'ssc-math-quiz-v34';
 
 self.addEventListener('install', (e) => { self.skipWaiting(); });
 
@@ -143,7 +143,8 @@ const AUTO_UI_FIX = `
       <input type="checkbox" id="tb-agree-chk" onchange="document.getElementById('tb-start-btn').classList.toggle('ready', this.checked)" />
       मैंने सभी निर्देश पढ़ लिए हैं और परीक्षा शुरू करने के लिए तैयार हूँ।
     </label>
-    <button id="tb-start-btn" onclick="startCBTTest()">I am ready to begin →</button>
+    <button id="tb-start-btn" onclick="document.getElementById('tb-inst-screen').style.display='none'; window.testStarted=true; window.qSec=0;">I am ready to begin →</button>
+
   </div>
 </div>
 <div id="tb-calc-box">
