@@ -1,0 +1,2124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Group D Part-9 — SSC MATH CLASSES</title>
+  <style>
+    :root {
+      --bg-deep: #070d1a;
+      --bg-card: #0f172a;
+      --bg-elevated: #162036;
+      --border: #24324d;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --emerald: #10b981;
+      --emerald-light: #34d399;
+      --emerald-bg: rgba(16, 185, 129, 0.14);
+      --indigo: #6366f1;
+      --indigo-bg: rgba(99, 102, 241, 0.16);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.16);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100dvh;
+      width: 100%;
+      overflow: hidden;
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", "Noto Sans Bengali", Arial, sans-serif;
+    }
+
+    .app-shell {
+      height: 100dvh;
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(160deg, #091022 0%, #0f172a 55%, #07121e 100%);
+      padding-top: var(--safe-top);
+      padding-bottom: var(--safe-bottom);
+      padding-left: var(--safe-left);
+      padding-right: var(--safe-right);
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.55);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hidden { display: none !important; }
+
+    .scroll-area {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 16px;
+    }
+
+    .scroll-area::-webkit-scrollbar,
+    .tabs-bar::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    .scroll-area::-webkit-scrollbar-thumb,
+    .tabs-bar::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.35);
+      border-radius: 999px;
+    }
+
+    /* ================= COVER VIEW ================= */
+    .cover-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+      padding: 24px 18px;
+    }
+
+    .cover-center {
+      width: 100%;
+      max-width: 480px;
+      margin: auto;
+    }
+
+    .brand-block {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .brand-logo {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 12px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #34d399, #059669);
+      color: #052e16;
+      font-size: 24px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .brand-tagline {
+      margin: 6px 0 0;
+      color: #fbbf24;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .brand-admin {
+      margin: 6px 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .resume-card {
+      background: var(--emerald-bg);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .cover-card {
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .field-group { margin-bottom: 14px; }
+
+    .field-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #070d1a;
+      border: 1px solid #334155;
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .text-input:focus {
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+    }
+
+    .error-msg {
+      color: #fb7185;
+      font-size: 12px;
+      margin-top: 5px;
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .mode-btn {
+      text-align: left;
+      padding: 12px;
+      border-radius: 14px;
+      border: 2px solid #2b3b5a;
+      background: #070d1a;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .mode-btn.active {
+      border-color: var(--emerald);
+      background: var(--emerald-bg);
+    }
+
+    .mode-btn-title {
+      font-size: 14px;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .mode-btn-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.35;
+      display: block;
+    }
+
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      background: linear-gradient(135deg, #10b981, #0d9488);
+      color: #052e16;
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.28);
+      margin-top: 6px;
+      transition: transform 0.12s;
+    }
+
+    .btn-primary:active { transform: scale(0.98); }
+
+    .btn-sm {
+      border: none;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      background: var(--emerald);
+      color: #052e16;
+      white-space: nowrap;
+    }
+
+    .cover-meta {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .cover-footer {
+      text-align: center;
+      padding-top: 14px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .cover-footer a {
+      color: #fbbf24;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    /* ================= QUIZ VIEW ================= */
+    .quiz-header {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      background: rgba(15, 23, 42, 0.96);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .lang-group {
+      display: inline-flex;
+      background: #070d1a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: var(--emerald);
+      color: #052e16;
+    }
+
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 10px;
+      background: var(--indigo-bg);
+      border: 1px solid rgba(99, 102, 241, 0.45);
+      color: #c7d2fe;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-trigger {
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #f8fafc;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .review-back-btn {
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      background: var(--amber-bg);
+      color: #fcd34d;
+      border-radius: 10px;
+      padding: 6px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .progress-track {
+      flex-shrink: 0;
+      height: 4px;
+      width: 100%;
+      background: #0b1220;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 3%;
+      background: linear-gradient(90deg, #10b981, #2dd4bf);
+      transition: width 0.25s ease;
+    }
+
+    .tabs-bar {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      background: rgba(15, 23, 42, 0.85);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+    }
+
+    .subject-tab {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: #070d1a;
+      color: #cbd5e1;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .subject-tab.active {
+      background: var(--emerald);
+      border-color: var(--emerald-light);
+      color: #052e16;
+    }
+
+    .tab-badge {
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 800;
+      background: #1e293b;
+      color: #e2e8f0;
+    }
+
+    .subject-tab.active .tab-badge {
+      background: rgba(5, 46, 22, 0.2);
+      color: #052e16;
+    }
+
+    .q-card {
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+    }
+
+    .empty-state h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      color: #fff;
+    }
+
+    .empty-state p {
+      margin: 0 0 16px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .pill-q {
+      background: var(--indigo-bg);
+      color: #c7d2fe;
+      border: 1px solid rgba(99, 102, 241, 0.35);
+    }
+
+    .pill-sec {
+      background: #1e293b;
+      color: #cbd5e1;
+    }
+
+    .pill-pdf {
+      background: rgba(148, 163, 184, 0.14);
+      color: #94a3b8;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .pill-mark {
+      background: var(--amber-bg);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+
+    .q-title {
+      margin: 0 0 16px;
+      font-size: 15.5px;
+      line-height: 1.58;
+      font-weight: 600;
+      color: #ffffff;
+      white-space: pre-line;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #070d1a;
+      color: #e2e8f0;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .opt-btn:hover { border-color: #475569; }
+
+    .opt-btn.selected {
+      border-color: #818cf8;
+      background: var(--indigo-bg);
+      color: #ffffff;
+    }
+
+    .opt-btn.correct {
+      border-color: var(--emerald);
+      background: var(--emerald-bg);
+      color: #ecfdf5;
+    }
+
+    .opt-btn.dimmed { opacity: 0.65; }
+
+    .opt-key {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #e2e8f0;
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .opt-btn.selected .opt-key {
+      background: var(--indigo);
+      border-color: #818cf8;
+      color: #fff;
+    }
+
+    .opt-btn.correct .opt-key {
+      background: var(--emerald);
+      border-color: var(--emerald-light);
+      color: #052e16;
+    }
+
+    .opt-text {
+      font-size: 14px;
+      line-height: 1.45;
+      padding-top: 2px;
+    }
+
+    .exp-box {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--emerald-bg);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+    }
+
+    .exp-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--emerald-light);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+
+    .exp-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: var(--emerald);
+      color: #052e16;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .exp-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .exp-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: #e2e8f0;
+    }
+
+    .exp-bullet {
+      color: var(--emerald-light);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .quiz-footer {
+      flex-shrink: 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      padding: 10px 12px;
+      background: rgba(15, 23, 42, 0.98);
+      border-top: 1px solid var(--border);
+    }
+
+    .foot-btn {
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #f8fafc;
+      border-radius: 11px;
+      padding: 11px 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .foot-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .foot-btn.mark {
+      background: var(--amber-bg);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fcd34d;
+    }
+
+    .foot-btn.next {
+      background: var(--emerald);
+      border-color: var(--emerald-light);
+      color: #052e16;
+      font-weight: 800;
+    }
+
+    /* ================= RESULT VIEW ================= */
+    .result-card {
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .score-ring {
+      width: 112px;
+      height: 112px;
+      margin: 16px auto;
+      border-radius: 999px;
+      background: #070d1a;
+      border: 5px solid var(--emerald);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.25);
+    }
+
+    .score-big {
+      font-size: 22px;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .score-sub {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--emerald-light);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      text-align: left;
+      margin-top: 14px;
+    }
+
+    .stat-box {
+      background: #070d1a;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+
+    .stat-label {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .stat-val {
+      font-size: 17px;
+      font-weight: 800;
+      margin-top: 2px;
+      color: #fff;
+    }
+
+    .actions-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-bottom: 20px;
+    }
+
+    .action-btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 13px 14px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-wa-group { background: #16a34a; color: #ffffff; }
+    .btn-wa-sir { background: #0d9488; color: #ffffff; }
+    .btn-review { background: #4f46e5; color: #ffffff; }
+
+    .action-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-help {
+      background: #0f172a;
+      border: 1px solid #334155;
+      color: #fbbf24;
+    }
+
+    .btn-retake {
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #f8fafc;
+    }
+
+    .toast-msg {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #10b981;
+      color: #052e16;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      z-index: 90;
+    }
+
+    /* ================= MODALS ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(7, 13, 26, 0.84);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .modal-backdrop.center {
+      align-items: center;
+      padding: 16px;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 480px;
+      max-height: 82dvh;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 22px 22px 0 0;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 360px;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 20px;
+      padding: 18px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-close {
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: #1e293b;
+      color: #e2e8f0;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 0;
+      font-size: 11px;
+      color: #cbd5e1;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      padding: 12px 0;
+      overflow-y: auto;
+    }
+
+    .nav-cell {
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #e2e8f0;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .nav-cell.answered {
+      background: var(--emerald);
+      border-color: var(--emerald-light);
+      color: #052e16;
+    }
+
+    .nav-cell.marked {
+      background: var(--amber);
+      border-color: #fbbf24;
+      color: #451a03;
+    }
+
+    .nav-cell.current {
+      outline: 2px solid #818cf8;
+      outline-offset: 2px;
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop { align-items: center; padding: 16px; }
+      .modal-sheet { border-radius: 22px; }
+      .stats-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div id="app" class="app-shell">
+
+    <!-- ===================== COVER PAGE (NO LANGUAGE SELECTOR) ===================== -->
+    <section id="cover-view" class="cover-wrap">
+      <div class="cover-center">
+        <div class="brand-block">
+          <div class="brand-logo">SM</div>
+          <h1 class="brand-title">SSC MATH CLASSES</h1>
+          <p class="brand-tagline">"Where Logic Meets Selection"</p>
+          <p class="brand-admin">Admin: <strong style="color:#e2e8f0;">Pramod Bhagat</strong></p>
+        </div>
+
+        <div id="resume-card" class="resume-card hidden">
+          <div>
+            <div style="font-size:11px;font-weight:800;color:#34d399;text-transform:uppercase;">Saved Session Found</div>
+            <div id="resume-meta" style="font-size:13px;color:#e2e8f0;margin-top:2px;"></div>
+          </div>
+          <button id="btn-resume" type="button" class="btn-sm">Resume</button>
+        </div>
+
+        <div class="cover-card">
+          <div class="field-group">
+            <label for="student-name" class="field-label">Student Name *</label>
+            <input id="student-name" type="text" class="text-input" placeholder="Enter your full name" autocomplete="name" />
+            <div id="name-error" class="error-msg hidden">Please enter your name to start the quiz.</div>
+          </div>
+
+          <div class="field-group">
+            <label for="quiz-name" class="field-label">Quiz Name</label>
+            <input id="quiz-name" type="text" class="text-input" value="Group D Part-9" />
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">Select Mode</span>
+            <div class="mode-grid">
+              <button type="button" id="mode-practice-btn" class="mode-btn active">
+                <span class="mode-btn-title">Practice Mode</span>
+                <span class="mode-btn-sub">Instant green highlight &amp; right-answer facts.</span>
+              </button>
+              <button type="button" id="mode-exam-btn" class="mode-btn">
+                <span class="mode-btn-title">Exam Mode (30 min)</span>
+                <span class="mode-btn-sub">30:00 countdown timer &amp; final score card.</span>
+              </button>
+            </div>
+          </div>
+
+          <button id="btn-start" type="button" class="btn-primary">Start Quiz</button>
+
+          <div class="cover-meta">
+            <span id="cover-q-count">30 MCQs</span> • Coding, Letters &amp; Word Ops (Part 3) • HI / EN / BN Inside
+          </div>
+        </div>
+      </div>
+
+      <div class="cover-footer">
+        Need Help? <a href="tel:7984383952">7984383952</a>
+      </div>
+    </section>
+
+    <!-- ===================== QUIZ VIEW ===================== -->
+    <section id="quiz-view" class="hidden" style="display:flex;flex-direction:column;flex:1;min-height:0;">
+      <header class="quiz-header">
+        <div class="lang-group" role="group" aria-label="Language Switcher">
+          <button type="button" data-lang="hi" class="lang-btn active">HI</button>
+          <button type="button" data-lang="en" class="lang-btn">EN</button>
+          <button type="button" data-lang="bn" class="lang-btn">BN</button>
+        </div>
+
+        <div class="timer-pill">
+          <span>⏱</span>
+          <span id="timer-display">30:00</span>
+        </div>
+
+        <div class="header-right">
+          <button id="btn-review-back" type="button" class="review-back-btn hidden">Score Card</button>
+          <button id="btn-nav-open" type="button" class="nav-trigger">☰ <span id="nav-progress">1/30</span></button>
+        </div>
+      </header>
+
+      <div class="progress-track">
+        <div id="progress-bar" class="progress-fill"></div>
+      </div>
+
+      <div id="subject-bar" class="tabs-bar"></div>
+
+      <main class="scroll-area">
+        <div id="empty-subject-card" class="q-card empty-state hidden">
+          <h3>Coming Soon</h3>
+          <p>Questions for this section are scheduled for upcoming parts of the Group D Reasoning series.</p>
+          <button id="btn-back-all" type="button" class="btn-sm">Switch back to ALL</button>
+        </div>
+
+        <div id="question-card" class="q-card">
+          <div class="q-meta">
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+              <span id="q-num-badge" class="pill pill-q">Q1</span>
+              <span id="q-sec-badge" class="pill pill-sec">WORD OPS</span>
+              <span id="q-pdf-badge" class="pill pill-pdf">PDF Q.160</span>
+            </div>
+            <span id="q-mark-chip" class="pill pill-mark hidden">★ Marked</span>
+          </div>
+
+          <h2 id="q-text" class="q-title"></h2>
+          <div id="options-container" class="options-list"></div>
+
+          <div id="explanation-box" class="exp-box hidden">
+            <div class="exp-header">
+              <span class="exp-check">✓</span>
+              <span id="exp-title">Explanation / Key Facts</span>
+            </div>
+            <ul id="exp-list" class="exp-list"></ul>
+          </div>
+        </div>
+      </main>
+
+      <footer class="quiz-footer">
+        <button id="btn-prev" type="button" class="foot-btn">Prev</button>
+        <button id="btn-clear" type="button" class="foot-btn">Clear</button>
+        <button id="btn-mark" type="button" class="foot-btn mark">Mark</button>
+        <button id="btn-next" type="button" class="foot-btn next">Next</button>
+      </footer>
+    </section>
+
+    <!-- ===================== SCORE CARD VIEW ===================== -->
+    <section id="result-view" class="scroll-area hidden">
+      <div class="result-card">
+        <div style="font-size:12px;font-weight:800;color:#34d399;letter-spacing:0.1em;text-transform:uppercase;">SSC MATH CLASSES</div>
+        <div style="font-size:12px;color:#fbbf24;margin-top:2px;">"Where Logic Meets Selection"</div>
+        <div style="font-size:11px;color:#94a3b8;margin-top:2px;">Admin: Pramod Bhagat</div>
+
+        <h2 id="res-quiz-name" style="font-size:17px;color:#fff;margin:14px 0 4px;"></h2>
+        <div style="font-size:13.5px;color:#cbd5e1;">Student: <strong id="res-student-name" style="color:#6ee7b7;"></strong></div>
+        <div id="res-mode-badge" class="pill pill-q" style="margin-top:8px;">Practice Mode</div>
+
+        <div class="score-ring">
+          <div id="res-score" class="score-big">0/30</div>
+          <div id="res-percent" class="score-sub">0%</div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-label">Accuracy</div>
+            <div id="res-accuracy" class="stat-val" style="color:#34d399;">0%</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Correct</div>
+            <div id="res-correct" class="stat-val" style="color:#34d399;">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Attempted</div>
+            <div id="res-attempted" class="stat-val">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Unattempted</div>
+            <div id="res-unattempted" class="stat-val" style="color:#cbd5e1;">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Marked</div>
+            <div id="res-marked" class="stat-val" style="color:#fbbf24;">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Time Taken</div>
+            <div id="res-time" class="stat-val" style="color:#a5b4fc;">00:00</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions-stack">
+        <a href="https://chat.whatsapp.com/HU2MsXYR2cJLchQi8q7B8x" target="_blank" rel="noopener noreferrer" class="action-btn btn-wa-group">
+          Share to WhatsApp Group
+        </a>
+        <button id="btn-share-sir" type="button" class="action-btn btn-wa-sir">
+          Copy Scorecard &amp; Message Pramod Sir (9737235162)
+        </button>
+        <button id="btn-review-all" type="button" class="action-btn btn-review">
+          Review Solutions
+        </button>
+        <div class="action-row-2">
+          <a href="tel:7984383952" class="action-btn btn-help">Help: 7984383952</a>
+          <button id="btn-retake" type="button" class="action-btn btn-retake">Retake Quiz</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== QUESTION NAVIGATOR MODAL ===================== -->
+    <div id="nav-modal" class="modal-backdrop hidden">
+      <div class="modal-sheet">
+        <div class="modal-head">
+          <strong style="font-size:15px;color:#fff;">Question Navigator</strong>
+          <button id="btn-nav-close" type="button" class="modal-close">✕</button>
+        </div>
+
+        <div class="legend">
+          <span><i class="legend-dot" style="background:#10b981;"></i>Answered</span>
+          <span><i class="legend-dot" style="background:#f59e0b;"></i>Marked</span>
+          <span><i class="legend-dot" style="background:#1e293b;border:1px solid #475569;"></i>Unattempted</span>
+          <span><i class="legend-dot" style="background:#1e293b;border:2px solid #818cf8;"></i>Current</span>
+        </div>
+
+        <div id="nav-subject-bar" class="tabs-bar" style="padding:8px 0;background:transparent;"></div>
+        <div id="nav-empty-msg" class="empty-state hidden" style="padding:18px 8px;">
+          <p style="margin:0 0 10px;">Coming Soon</p>
+          <button id="btn-nav-all" type="button" class="btn-sm">Switch back to ALL</button>
+        </div>
+        <div id="nav-grid" class="nav-grid"></div>
+        <button id="btn-nav-submit" type="button" class="btn-primary" style="margin-top:8px;">Submit Quiz</button>
+      </div>
+    </div>
+
+    <!-- ===================== CONFIRM MODAL ===================== -->
+    <div id="confirm-modal" class="modal-backdrop center hidden">
+      <div class="modal-dialog">
+        <h3 style="margin:0 0 8px;color:#fff;font-size:18px;">Submit Quiz?</h3>
+        <p id="confirm-desc" style="margin:0 0 16px;color:#cbd5e1;font-size:13.5px;line-height:1.5;"></p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <button id="confirm-cancel" type="button" class="foot-btn">Cancel</button>
+          <button id="confirm-ok" type="button" class="foot-btn next">Submit</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast-msg hidden">Scorecard copied!</div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var STORAGE_KEY = "ssc_math_groupd_part9_v1";
+      var EXAM_DURATION_SEC = 30 * 60;
+      var SUBJECT_TABS = ["ALL", "WORD OPS", "LETTER ANALOGY", "ALPHABET ORDER"];
+      var SUBJECT_LABELS = {
+        ALL: { en: "ALL", hi: "सभी", bn: "সব" },
+        "WORD OPS": { en: "WORD OPS", hi: "शब्द संक्रिया", bn: "শব্দ প্রক্রিয়া" },
+        "LETTER ANALOGY": { en: "LETTER ANALOGY", hi: "अक्षर सादृश्यता", bn: "অক্ষর সাদৃশ্য" },
+        "ALPHABET ORDER": { en: "ALPHABET ORDER", hi: "वर्णमाला क्रम", bn: "বর্ণানুক্রম" }
+      };
+
+      var UI_TEXT = {
+        en: {
+          prev: "Prev", clear: "Clear", mark: "Mark", unmark: "Unmark",
+          next: "Next", submit: "Submit", scoreCard: "Score Card",
+          expTitle: "Explanation / Key Facts", navSubmit: "Submit Quiz", markedChip: "★ Marked"
+        },
+        hi: {
+          prev: "पिछला", clear: "हटाएँ", mark: "चिह्नित", unmark: "चिह्न हटाएँ",
+          next: "अगला", submit: "जमा करें", scoreCard: "स्कोर कार्ड",
+          expTitle: "व्याख्या / महत्वपूर्ण तथ्य", navSubmit: "क्विज़ जमा करें", markedChip: "★ चिह्नित"
+        },
+        bn: {
+          prev: "পূর্ববর্তী", clear: "মুছুন", mark: "চিহ্নিত", unmark: "চিহ্ন সরান",
+          next: "পরবর্তী", submit: "জমা দিন", scoreCard: "স্কোর কার্ড",
+          expTitle: "ব্যাখ্যা / গুরুত্বপূর্ণ তথ্য", navSubmit: "কুইজ জমা দিন", markedChip: "★ চিহ্নিত"
+        }
+      };
+
+      function makeQ(id, pdfQ, subject, hiQ, enQ, bnQ, hiOpts, enOpts, bnOpts, ans, hiExp, enExp, bnExp) {
+        return {
+          id: id,
+          pdfQ: pdfQ,
+          subject: subject,
+          q: { hi: hiQ, en: enQ, bn: bnQ },
+          options: { hi: hiOpts, en: enOpts, bn: bnOpts },
+          ans: ans,
+          exp: { hi: hiExp, en: enExp, bn: bnExp }
+        };
+      }
+
+      var QUESTIONS = [
+        // 1. PDF Q.160 (WORD OPS)
+        makeQ(1, "Q.160", "WORD OPS",
+          "यह प्रश्न दिए गए शब्दों पर आधारित है:\nRED  BUS  HOP  FIT\nप्रत्येक शब्द में, प्रत्येक स्वर को अंग्रेजी वर्णमाला क्रम में उसके ठीक बाद आने वाले अक्षर (+1) से और प्रत्येक व्यंजन को उसके ठीक पहले आने वाले अक्षर (−1) से बदल दिया जाता है। इस प्रकार बने कितने अक्षर-समूहों में कोई स्वर नहीं आएगा?",
+          "Refer to the given words:\nRED  BUS  HOP  FIT\nIn each word, replace every vowel with the next letter (+1) and every consonant with the previous letter (−1). How many resulting letter-clusters will have NO vowel?",
+          "নিম্নলিখিত শব্দগুলোর উপর ভিত্তি করে:\nRED  BUS  HOP  FIT\nপ্রতিটি স্বরবর্ণকে পরের অক্ষর (+1) এবং ব্যঞ্জনবর্ণকে আগের অক্ষর (−1) দিয়ে পরিবর্তন করলে কয়টি শব্দগুচ্ছে কোনো স্বরবর্ণ থাকবে না?",
+          ["एक", "दो", "चार", "एक भी नहीं"],
+          ["One", "Two", "Four", "None"],
+          ["এক", "দুই", "চার", "একটিও নয়"],
+          0,
+          ["RED → QFC (कोई स्वर नहीं)।", "BUS → AVR (A स्वर), HOP → GPO (O स्वर), FIT → EJS (E स्वर)।", "अतः केवल 1 (एक) अक्षर-समूह में कोई स्वर नहीं है।"],
+          ["RED → QFC (no vowel).", "BUS → AVR (A), HOP → GPO (O), FIT → EJS (E).", "Only 1 letter-cluster has no vowel."],
+          ["RED → QFC (স্বরবর্ণ নেই)।", "BUS → AVR (A), HOP → GPO (O), FIT → EJS (E)। মোট ১টি।"]
+        ),
+        // 2. PDF Q.161 (WORD OPS)
+        makeQ(2, "Q.161", "WORD OPS",
+          "यह प्रश्न दिए गए शब्दों पर आधारित है:\nLIP  MAT  CAN  LAD\nप्रत्येक शब्द में, प्रत्येक स्वर को ठीक बाद वाले अक्षर (+1) से और प्रत्येक व्यंजन को ठीक पहले वाले अक्षर (−1) से बदल दिया जाए, तो इस प्रकार बने कितने अक्षर-समूहों में कोई स्वर नहीं आएगा?",
+          "Refer to the given words:\nLIP  MAT  CAN  LAD\nReplace every vowel with the next letter (+1) and every consonant with the previous letter (−1). How many resulting letter-clusters will have NO vowel?",
+          "শব্দগুলো: LIP  MAT  CAN  LAD\nপ্রতিটি স্বরবর্ণকে (+1) এবং ব্যঞ্জনবর্ণকে (−1) দিয়ে পরিবর্তন করলে কয়টি শব্দগুচ্ছে কোনো স্বরবর্ণ থাকবে না?",
+          ["4", "2", "1", "3"],
+          ["4", "2", "1", "3"],
+          ["৪", "২", "১", "৩"],
+          3,
+          ["LIP → KJO (O स्वर)।", "MAT → LBS (कोई स्वर नहीं), CAN → BBM (कोई स्वर नहीं), LAD → KBC (कोई स्वर नहीं)।", "अतः कुल 3 अक्षर-समूहों में कोई स्वर नहीं है।"],
+          ["LIP → KJO (has O).", "MAT → LBS, CAN → BBM, LAD → KBC (no vowels).", "Total = 3 clusters."],
+          ["LIP → KJO (O আছে)।", "LBS, BBM, KBC-তে কোনো স্বরবর্ণ নেই → মোট ৩টি।"]
+        ),
+        // 3. PDF Q.163 (WORD OPS)
+        makeQ(3, "Q.163", "WORD OPS",
+          "यह प्रश्न दिए गए शब्दों पर आधारित है:\nFUN  TOP  MIX  LED\nयदि प्रत्येक शब्द में, प्रत्येक स्वर को ठीक बाद वाले अक्षर (+1) से और प्रत्येक व्यंजन को ठीक पहले वाले अक्षर (−1) से बदल दिया जाता है, तो कितने अक्षर-समूहों में कोई स्वर नहीं होगा?",
+          "Refer to the given words:\nFUN  TOP  MIX  LED\nReplace every vowel with the next letter (+1) and every consonant with the previous letter (−1). How many resulting letter-clusters will have NO vowel?",
+          "শব্দগুলো: FUN  TOP  MIX  LED\nপ্রতিটি স্বরবর্ণকে (+1) এবং ব্যঞ্জনবর্ণকে (−1) দিয়ে পরিবর্তন করলে কয়টি শব্দগুচ্ছে কোনো স্বরবর্ণ থাকবে না?",
+          ["एक भी नहीं", "एक", "तीन", "दो"],
+          ["None", "One", "Three", "Two"],
+          ["একটিও নয়", "এক", "তিন", "দুই"],
+          3,
+          ["FUN → EVM (E स्वर), TOP → SPO (O स्वर)।", "MIX → LJW (कोई स्वर नहीं), LED → KFC (कोई स्वर नहीं)।", "कुल 2 (दो) अक्षर-समूहों में कोई स्वर नहीं होगा।"],
+          ["FUN → EVM (E), TOP → SPO (O).", "MIX → LJW (none), LED → KFC (none).", "Total = 2 clusters."],
+          ["MIX → LJW এবং LED → KFC-তে কোনো স্বরবর্ণ নেই → মোট ২টি।"]
+        ),
+        // 4. PDF Q.165 (ALPHABET ORDER)
+        makeQ(4, "Q.165", "ALPHABET ORDER",
+          "शब्द ANALYST के प्रत्येक अक्षर को अंग्रेजी वर्णमाला क्रम में व्यवस्थित किया जाता है। इस प्रकार बने नए अक्षर-समूह में बाएँ से तीसरे अक्षर और दाएँ से दूसरे अक्षर के बीच अंग्रेजी वर्णमाला क्रम में कितने अक्षर हैं?",
+          "Each letter of the word ANALYST is arranged in English alphabetical order. How many letters lie in the English alphabet between the 3rd letter from the left and the 2nd letter from the right?",
+          "ANALYST শব্দের প্রতিটি অক্ষরকে ইংরেজি বর্ণানুক্রমে সাজালে বাম থেকে ৩য় অক্ষর ও ডান থেকে ২য় অক্ষরের মাঝে ইংরেজি বর্ণমালায় কয়টি অক্ষর আছে?",
+          ["8", "7", "6", "4"],
+          ["8", "7", "6", "4"],
+          ["৮", "৭", "৬", "৪"],
+          1,
+          ["वर्णमाला क्रम: A A L N S T Y।", "बाएँ से तीसरा अक्षर = L (12); दाएँ से दूसरा अक्षर = T (20)।", "बीच के अक्षर = 20 − 12 − 1 = 7 (M, N, O, P, Q, R, S)।"],
+          ["Sorted: AALNSTY.", "3rd from left = L (12); 2nd from right = T (20).", "Between = 20 − 12 − 1 = 7."],
+          ["সাজালে: AALNSTY। L (12) ও T (20)-এর মাঝে = ২০ − ১২ − ১ = ৭টি।"]
+        ),
+        // 5. PDF Q.170 (ALPHABET ORDER)
+        makeQ(5, "Q.170", "ALPHABET ORDER",
+          "यह प्रश्न निम्नलिखित शब्दों पर आधारित है:\n(बाएँ) ION  EBB  PET  GET (दाएँ)\nदाएँ से तीसरे शब्द के तीसरे अक्षर और बाएँ से पहले शब्द के पहले अक्षर के बीच अंग्रेजी वर्णमाला क्रम में कितने अक्षर हैं?",
+          "Refer to the words:\n(Left) ION  EBB  PET  GET (Right)\nHow many letters lie in the English alphabet between the 3rd letter of the 3rd word from the right and the 1st letter of the 1st word from the left?",
+          "শব্দগুলো: (বাম) ION  EBB  PET  GET (ডান)\nডান থেকে ৩য় শব্দের ৩য় অক্ষর ও বাম থেকে ১ম শব্দের ১ম অক্ষরের মাঝে ইংরেজি বর্ণমালায় কয়টি অক্ষর আছে?",
+          ["6", "7", "8", "5"],
+          ["6", "7", "8", "5"],
+          ["৬", "৭", "৮", "৫"],
+          0,
+          ["दाएँ से तीसरा शब्द = EBB ⇒ तीसरा अक्षर = B (2)।", "बाएँ से पहला शब्द = ION ⇒ पहला अक्षर = I (9)।", "बीच के अक्षर = 9 − 2 − 1 = 6 (C, D, E, F, G, H)।"],
+          ["3rd word from right: EBB → 3rd letter B (2).", "1st word from left: ION → 1st letter I (9).", "Between = 9 − 2 − 1 = 6."],
+          ["B (2) ও I (9)-এর মাঝে = ৯ − ২ − ১ = ৬টি।"]
+        ),
+        // 6. PDF Q.171 (LETTER ANALOGY)
+        makeQ(6, "Q.171", "LETTER ANALOGY",
+          "# और % को किस अक्षर-समूह द्वारा प्रतिस्थापित किया जाना चाहिए ताकि :: के दोनों ओर समान पैटर्न हो?\n# : BIQ :: BIQ : %",
+          "Which letter-clusters should replace # and % so that the pattern on both sides of :: is the same?\n# : BIQ :: BIQ : %",
+          "::-এর দুই পাশে একই প্যাটার্ন রাখতে # ও %-এর স্থানে কোন অক্ষর-গুচ্ছ বসবে?\n# : BIQ :: BIQ : %",
+          ["# = TAI, % = JTY", "# = TAI, % = JQY", "# = TAI, % = JQL", "# = TOI, % = JQY"],
+          ["# = TAI, % = JTY", "# = TAI, % = JQY", "# = TAI, % = JQL", "# = TOI, % = JQY"],
+          ["# = TAI, % = JTY", "# = TAI, % = JQY", "# = TAI, % = JQL", "# = TOI, % = JQY"],
+          1,
+          ["पैटर्न: (+8, +8, +8) चक्रीय (mod 26)।", "TAI → T(+8)=B, A(+8)=I, I(+8)=Q ⇒ BIQ।", "BIQ → B(+8)=J, I(+8)=Q, Q(+8)=Y ⇒ JQY।"],
+          ["Pattern: (+8, +8, +8) cyclic.", "TAI → BIQ and BIQ → JQY."],
+          ["নিয়ম: (+৮, +৮, +৮) চক্রাকার।", "TAI → BIQ এবং BIQ → JQY।"]
+        ),
+        // 7. PDF Q.172 (WORD OPS)
+        makeQ(7, "Q.172", "WORD OPS",
+          "यह प्रश्न निम्नलिखित शब्दों पर आधारित है:\nBUN  PET  COG  DAI\nयदि प्रत्येक शब्द में, प्रत्येक अक्षर को अंग्रेजी वर्णमाला क्रम में उसके ठीक बाद वाले अक्षर (+1) से बदल दिया जाए, तो कितने शब्दों में कोई स्वर नहीं होगा?",
+          "Refer to the words:\nBUN  PET  COG  DAI\nIf every letter is replaced by the next letter (+1) in the English alphabet, how many resulting words will have NO vowel?",
+          "শব্দগুলো: BUN  PET  COG  DAI\nপ্রতিটি অক্ষরকে ইংরেজি বর্ণমালার ঠিক পরের অক্ষর (+1) দিয়ে পরিবর্তন করলে কয়টি শব্দে কোনো স্বরবর্ণ থাকবে না?",
+          ["तीन", "दो", "एक भी नहीं", "एक"],
+          ["Three", "Two", "None", "One"],
+          ["তিন", "দুই", "একটিও নয়", "এক"],
+          3,
+          ["BUN → CVO (O स्वर), PET → QFU (U स्वर), DAI → EBJ (E स्वर)।", "केवल COG → DPH में कोई स्वर नहीं है।", "अतः सही उत्तर 1 (एक) है।"],
+          ["BUN→CVO (O), PET→QFU (U), DAI→EBJ (E).", "Only COG→DPH has no vowel. Answer: One."],
+          ["শুধুমাত্র COG → DPH-এ কোনো স্বরবর্ণ নেই → মোট ১টি।"]
+        ),
+        // 8. PDF Q.173 (LETTER ANALOGY)
+        makeQ(8, "Q.173", "LETTER ANALOGY",
+          "# और % को किस अक्षर-समूह द्वारा प्रतिस्थापित किया जाना चाहिए ताकि :: के दोनों ओर समान पैटर्न हो?\n# : TSZ :: JGD : %",
+          "Which letter-clusters should replace # and % so that the pattern on both sides of :: is the same?\n# : TSZ :: JGD : %",
+          "::-এর দুই পাশে একই প্যাটার্ন রাখতে # ও %-এর স্থানে কোন অক্ষর-গুচ্ছ বসবে?\n# : TSZ :: JGD : %",
+          ["# = RUX, % = MEF", "# = RUX, % = LEE", "# = RUX, % = LEF", "# = RUY, % = LEF"],
+          ["# = RUX, % = MEF", "# = RUX, % = LEE", "# = RUX, % = LEF", "# = RUY, % = LEF"],
+          ["# = RUX, % = MEF", "# = RUX, % = LEE", "# = RUX, % = LEF", "# = RUY, % = LEF"],
+          2,
+          ["पैटर्न: (+2, −2, +2)।", "RUX → R(+2)=T, U(−2)=S, X(+2)=Z ⇒ TSZ।", "JGD → J(+2)=L, G(−2)=E, D(+2)=F ⇒ LEF।"],
+          ["Pattern: (+2, −2, +2).", "RUX → TSZ and JGD → LEF."],
+          ["নিয়ম: (+২, −২, +২)।", "RUX → TSZ এবং JGD → LEF।"]
+        ),
+        // 9. PDF Q.175 (WORD OPS)
+        makeQ(9, "Q.175", "WORD OPS",
+          "यह प्रश्न दिए गए शब्दों पर आधारित है:\nOPE  HER  KID  SKY\nप्रत्येक शब्द में, प्रत्येक स्वर को ठीक बाद वाले अक्षर (+1) से और प्रत्येक व्यंजन को ठीक पहले वाले अक्षर (−1) से बदल दिया जाता है। कितने अक्षर-समूहों में कोई स्वर नहीं आएगा?",
+          "Refer to the words:\nOPE  HER  KID  SKY\nReplace every vowel with the next letter (+1) and every consonant with the previous letter (−1). How many clusters will have NO vowel?",
+          "শব্দগুলো: OPE  HER  KID  SKY\nপ্রতিটি স্বরবর্ণকে (+1) এবং ব্যঞ্জনবর্ণকে (−1) দিয়ে পরিবর্তন করলে কয়টি শব্দগুচ্ছে কোনো স্বরবর্ণ থাকবে না?",
+          ["दो", "तीन", "एक", "चार"],
+          ["Two", "Three", "One", "Four"],
+          ["দুই", "তিন", "এক", "চার"],
+          1,
+          ["OPE → POF (O स्वर)।", "HER → GFQ, KID → JJC, SKY → RJX (कोई स्वर नहीं)।", "अतः कुल 3 (तीन) अक्षर-समूहों में कोई स्वर नहीं आएगा।"],
+          ["OPE → POF (has O).", "HER → GFQ, KID → JJC, SKY → RJX (no vowels). Total = 3."],
+          ["GFQ, JJC, RJX-এ কোনো স্বরবর্ণ নেই → মোট ৩টি।"]
+        ),
+        // 10. PDF Q.177 (WORD OPS)
+        makeQ(10, "Q.177", "WORD OPS",
+          "यह प्रश्न निम्नलिखित शब्दों पर आधारित है:\n(बाएँ) TSO  MUD  FAN  KID (दाएँ)\nप्रत्येक शब्द में, प्रत्येक स्वर को ठीक बाद वाले अक्षर (+1) से और प्रत्येक व्यंजन को ठीक पहले वाले अक्षर (−1) से बदल दिया जाता है। कितने अक्षर-समूहों में कोई स्वर नहीं होगा?",
+          "Refer to the words:\n(Left) TSO  MUD  FAN  KID (Right)\nReplace every vowel with the next letter (+1) and every consonant with the previous letter (−1). How many clusters will have NO vowel?",
+          "শব্দগুলো: (বাম) TSO  MUD  FAN  KID (ডান)\nপ্রতিটি স্বরবর্ণকে (+1) এবং ব্যঞ্জনবর্ণকে (−1) দিয়ে পরিবর্তন করলে কয়টি শব্দগুচ্ছে কোনো স্বরবর্ণ থাকবে না?",
+          ["चार", "तीन", "एक", "दो"],
+          ["Four", "Three", "One", "Two"],
+          ["চার", "তিন", "এক", "দুই"],
+          1,
+          ["FAN → EBM (E स्वर)।", "TSO → SRP, MUD → LVC, KID → JJC (कोई स्वर नहीं)।", "अतः कुल 3 (तीन) अक्षर-समूहों में कोई स्वर नहीं होगा।"],
+          ["FAN → EBM (has E).", "TSO → SRP, MUD → LVC, KID → JJC (no vowels). Total = 3."],
+          ["SRP, LVC, JJC-তে কোনো স্বরবর্ণ নেই → মোট ৩টি।"]
+        ),
+        // 11. PDF Q.179 (WORD OPS)
+        makeQ(11, "Q.179", "WORD OPS",
+          "यह प्रश्न दिए गए शब्दों पर आधारित है:\nRUN  FAR  TON  OLD\nप्रत्येक शब्द में, प्रत्येक स्वर को ठीक बाद आने वाले अक्षर (+1) से और प्रत्येक व्यंजन को ठीक पहले आने वाले अक्षर (−1) से बदल दिया जाता है। कितने अक्षर-समूहों में कोई स्वर नहीं होगा?",
+          "Refer to the words:\nRUN  FAR  TON  OLD\nReplace every vowel with the next letter (+1) and every consonant with the previous letter (−1). How many clusters will have NO vowel?",
+          "শব্দগুলো: RUN  FAR  TON  OLD\nপ্রতিটি স্বরবর্ণকে (+1) এবং ব্যঞ্জনবর্ণকে (−1) দিয়ে পরিবর্তন করলে কয়টি শব্দগুচ্ছে কোনো স্বরবর্ণ থাকবে না?",
+          ["एक", "दो", "एक भी नहीं", "तीन"],
+          ["One", "Two", "None", "Three"],
+          ["এক", "দুই", "একটিও নয়", "তিন"],
+          3,
+          ["FAR → EBQ (E स्वर)।", "RUN → QVM, TON → SPM, OLD → PKC (कोई स्वर नहीं)।", "कुल 3 (तीन) अक्षर-समूहों में कोई स्वर नहीं होगा।"],
+          ["FAR → EBQ (has E).", "RUN → QVM, TON → SPM, OLD → PKC (no vowels). Total = 3."],
+          ["QVM, SPM, PKC-তে কোনো স্বরবর্ণ নেই → মোট ৩টি।"]
+        ),
+        // 12. PDF Q.181 (ALPHABET ORDER)
+        makeQ(12, "Q.181", "ALPHABET ORDER",
+          "शब्द INJURED के प्रत्येक अक्षर को अंग्रेजी वर्णमाला क्रम में व्यवस्थित किया गया है। इस प्रकार बने नए अक्षर-समूह में बाईं ओर से चौथे अक्षर और दाईं ओर से दूसरे अक्षर के बीच अंग्रेजी वर्णमाला क्रम में कितने अक्षर हैं?",
+          "Each letter of the word INJURED is arranged in English alphabetical order. How many letters lie in the English alphabet between the 4th letter from the left and the 2nd letter from the right?",
+          "INJURED শব্দের প্রতিটি অক্ষরকে ইংরেজি বর্ণানুক্রমে সাজালে বাম থেকে ৪র্থ অক্ষর ও ডান থেকে ২য় অক্ষরের মাঝে ইংরেজি বর্ণমালায় কয়টি অক্ষর আছে?",
+          ["8", "6", "7", "10"],
+          ["8", "6", "7", "10"],
+          ["৮", "৬", "৭", "১০"],
+          2,
+          ["वर्णमाला क्रम: D E I J N R U।", "बाएँ से चौथा अक्षर = J (10); दाएँ से दूसरा अक्षर = R (18)।", "बीच के अक्षर = 18 − 10 − 1 = 7।"],
+          ["Sorted: DEIJNRU.", "4th from left = J (10); 2nd from right = R (18).", "Between = 18 − 10 − 1 = 7."],
+          ["সাজালে: DEIJNRU। J (10) ও R (18)-এর মাঝে = ১৮ − ১০ − ১ = ৭টি।"]
+        ),
+        // 13. PDF Q.183 (ALPHABET ORDER)
+        makeQ(13, "Q.183", "ALPHABET ORDER",
+          "यदि शब्द EUCHRAD के प्रत्येक अक्षर को अंग्रेजी वर्णमाला क्रम में उसके ठीक बाद वाले अक्षर (+1) से बदल दिया जाए और फिर सभी अक्षरों को वर्णमाला क्रम में व्यवस्थित किया जाए, तो दाएँ से चौथे स्थान पर कौन-सा अक्षर होगा?",
+          "Replace each letter of EUCHRAD with the next letter (+1), then arrange all letters alphabetically. Which letter will be 4th from the right?",
+          "EUCHRAD শব্দের প্রতিটি অক্ষরকে ঠিক পরের অক্ষর (+1) দিয়ে পরিবর্তন করে বর্ণানুক্রমে সাজালে ডান থেকে ৪র্থ স্থানে কোন অক্ষর থাকবে?",
+          ["E", "I", "F", "D"],
+          ["E", "I", "F", "D"],
+          ["E", "I", "F", "D"],
+          2,
+          ["+1 परिवर्तन: F V D I S B E।", "वर्णमाला क्रम: B D E F I S V।", "दाएँ से चौथा अक्षर = F।"],
+          ["+1 shift: FVDISBE.", "Sorted: BDEFISV → 4th from right is F."],
+          ["সাজালে: BDEFISV → ডান থেকে ৪র্থ অক্ষর হলো F।"]
+        ),
+        // 14. PDF Q.185 (LETTER ANALOGY)
+        makeQ(14, "Q.185", "LETTER ANALOGY",
+          "# और % को किस अक्षर-समूह द्वारा प्रतिस्थापित किया जाना चाहिए ताकि :: के दोनों ओर समान पैटर्न हो?\nGOT : # :: % : SFM",
+          "Which letter-clusters should replace # and % so that the pattern on both sides of :: is the same?\nGOT : # :: % : SFM",
+          "::-এর দুই পাশে একই প্যাটার্ন রাখতে # ও %-এর স্থানে কোন অক্ষর-গুচ্ছ বসবে?\nGOT : # :: % : SFM",
+          ["# = KPS, % = PGJ", "# = GRW, % = PGJ", "# = JPW, % = PCJ", "# = JRW, % = PCJ"],
+          ["# = KPS, % = PGJ", "# = GRW, % = PGJ", "# = JPW, % = PCJ", "# = JRW, % = PCJ"],
+          ["# = KPS, % = PGJ", "# = GRW, % = PGJ", "# = JPW, % = PCJ", "# = JRW, % = PCJ"],
+          3,
+          ["पैटर्न: (+3, +3, +3)।", "GOT → G(+3)=J, O(+3)=R, T(+3)=W ⇒ JRW।", "PCJ → P(+3)=S, C(+3)=F, J(+3)=M ⇒ SFM।"],
+          ["Pattern: (+3, +3, +3).", "GOT → JRW and PCJ → SFM."],
+          ["নিয়ম: (+৩, +৩, +৩)।", "GOT → JRW এবং PCJ → SFM।"]
+        ),
+        // 15. PDF Q.188 (WORD OPS)
+        makeQ(15, "Q.188", "WORD OPS",
+          "यह प्रश्न निम्नलिखित शब्दों पर आधारित है:\n(बाएँ) SKY  ITS  NOT  LTD (दाएँ)\nप्रत्येक शब्द में, प्रत्येक स्वर को ठीक बाद वाले अक्षर (+1) से और प्रत्येक व्यंजन को ठीक पहले वाले अक्षर (−1) से बदल दिया जाता है। कितने अक्षर-समूहों में कोई स्वर नहीं होगा?",
+          "Refer to the words:\n(Left) SKY  ITS  NOT  LTD (Right)\nReplace every vowel with the next letter (+1) and every consonant with the previous letter (−1). How many clusters will have NO vowel?",
+          "শব্দগুলো: (বাম) SKY  ITS  NOT  LTD (ডান)\nপ্রতিটি স্বরবর্ণকে (+1) এবং ব্যঞ্জনবর্ণকে (−1) দিয়ে পরিবর্তন করলে কয়টি শব্দগুচ্ছে কোনো স্বরবর্ণ থাকবে না?",
+          ["चार", "दो", "तीन", "एक"],
+          ["Four", "Two", "Three", "One"],
+          ["চার", "দুই", "তিন", "এক"],
+          0,
+          ["SKY → RJX, ITS → JSR, NOT → MPS, LTD → KSC।", "चारों अक्षर-समूहों में कोई स्वर नहीं है। उत्तर: चार।"],
+          ["SKY→RJX, ITS→JSR, NOT→MPS, LTD→KSC.", "All 4 clusters have no vowel."],
+          ["সব ৪টি গুচ্ছেই কোনো স্বরবর্ণ নেই → মোট ৪টি।"]
+        ),
+        // 16. PDF Q.190 (ALPHABET ORDER)
+        makeQ(16, "Q.190", "ALPHABET ORDER",
+          "यह प्रश्न दिए गए शब्दों पर आधारित है:\nJAM  COT  GEL  EYE\nदाएँ से दूसरे शब्द के तीसरे अक्षर और बाएँ से दूसरे शब्द के दूसरे अक्षर के बीच अंग्रेजी वर्णमाला क्रम में कितने अक्षर हैं?",
+          "Refer to the words:\nJAM  COT  GEL  EYE\nHow many letters lie in the English alphabet between the 3rd letter of the 2nd word from the right and the 2nd letter of the 2nd word from the left?",
+          "শব্দগুলো: JAM  COT  GEL  EYE\nডান থেকে ২য় শব্দের ৩য় অক্ষর ও বাম থেকে ২য় শব্দের ২য় অক্ষরের মাঝে ইংরেজি বর্ণমালায় কয়টি অক্ষর আছে?",
+          ["तीन", "दो", "चार", "पाँच"],
+          ["Three", "Two", "Four", "Five"],
+          ["তিন", "দুই", "চার", "পাঁচ"],
+          1,
+          ["दाएँ से दूसरा शब्द = GEL ⇒ तीसरा अक्षर = L (12)।", "बाएँ से दूसरा शब्द = COT ⇒ दूसरा अक्षर = O (15)।", "बीच के अक्षर = 15 − 12 − 1 = 2 (M, N)।"],
+          ["2nd word from right: GEL → 3rd letter L (12).", "2nd word from left: COT → 2nd letter O (15).", "Between = 15 − 12 − 1 = 2 (M, N)."],
+          ["L (12) ও O (15)-এর মাঝে = ১৫ − ১২ − ১ = ২টি (M, N)।"]
+        ),
+        // 17. PDF Q.193 (WORD OPS)
+        makeQ(17, "Q.193", "WORD OPS",
+          "यह प्रश्न दिए गए शब्दों पर आधारित है:\nPER  KGS  NUS  DAM\nप्रत्येक शब्द में, प्रत्येक स्वर को ठीक बाद वाले अक्षर (+1) से और प्रत्येक व्यंजन को ठीक पहले वाले अक्षर (−1) से बदल दिया जाता है। कितने अक्षर-समूहों में कोई स्वर नहीं आएगा?",
+          "Refer to the words:\nPER  KGS  NUS  DAM\nReplace every vowel with the next letter (+1) and every consonant with the previous letter (−1). How many clusters will have NO vowel?",
+          "শব্দগুলো: PER  KGS  NUS  DAM\nপ্রতিটি স্বরবর্ণকে (+1) এবং ব্যঞ্জনবর্ণকে (−1) দিয়ে পরিবর্তন করলে কয়টি শব্দগুচ্ছে কোনো স্বরবর্ণ থাকবে না?",
+          ["तीन", "चार", "दो", "एक"],
+          ["Three", "Four", "Two", "One"],
+          ["তিন", "চার", "দুই", "এক"],
+          0,
+          ["PER → OFQ (O स्वर)।", "KGS → JFR, NUS → MVR, DAM → CBL (कोई स्वर नहीं)।", "अतः कुल 3 (तीन) अक्षर-समूहों में कोई स्वर नहीं है।"],
+          ["PER → OFQ (has O).", "KGS → JFR, NUS → MVR, DAM → CBL (no vowels). Total = 3."],
+          ["JFR, MVR, CBL-এ কোনো স্বরবর্ণ নেই → মোট ৩টি।"]
+        ),
+        // 18. PDF Q.194 (WORD OPS)
+        makeQ(18, "Q.194", "WORD OPS",
+          "यह प्रश्न निम्नलिखित शब्दों पर आधारित है:\nSYE  GEM  TAP  KIT\nप्रत्येक शब्द में, प्रत्येक स्वर को अंग्रेजी वर्णमाला क्रम में उसके पूर्ववर्ती दूसरे अक्षर (−2) से और प्रत्येक व्यंजन को ठीक बाद वाले अक्षर (+1) से प्रतिस्थापित किया जाता है। कितने अक्षर-समूहों में कोई स्वर नहीं आएगा?",
+          "Refer to the words:\nSYE  GEM  TAP  KIT\nReplace every vowel with the 2nd preceding letter (−2) and every consonant with the next letter (+1). How many resulting clusters will have NO vowel?",
+          "শব্দগুলো: SYE  GEM  TAP  KIT\nপ্রতিটি স্বরবর্ণকে ২ ধাপ আগের অক্ষর (−2) এবং ব্যঞ্জনবর্ণকে ঠিক পরের অক্ষর (+1) দিয়ে পরিবর্তন করলে কয়টি শব্দগুচ্ছে কোনো স্বরবর্ণ থাকবে না?",
+          ["तीन", "चार", "एक", "दो"],
+          ["Three", "Four", "One", "Two"],
+          ["তিন", "চার", "এক", "দুই"],
+          3,
+          ["SYE → TZC (कोई स्वर नहीं), GEM → HCN (कोई स्वर नहीं)।", "TAP → UYQ (U स्वर), KIT → LGU (U स्वर)।", "कुल 2 (दो) अक्षर-समूहों में कोई स्वर नहीं आएगा।"],
+          ["SYE→TZC (none), GEM→HCN (none).", "TAP→UYQ (has U), KIT→LGU (has U). Total = 2."],
+          ["TZC এবং HCN-এ কোনো স্বরবর্ণ নেই → মোট ২টি।"]
+        ),
+        // 19. PDF Q.195 (LETTER ANALOGY)
+        makeQ(19, "Q.195", "LETTER ANALOGY",
+          "# और % को किस अक्षर-समूह द्वारा प्रतिस्थापित किया जाना चाहिए ताकि :: के दोनों ओर समान पैटर्न हो?\n# : VRO :: CYV : %",
+          "Which letter-clusters should replace # and % so that the pattern on both sides of :: is the same?\n# : VRO :: CYV : %",
+          "::-এর দুই পাশে একই প্যাটার্ন রাখতে # ও %-এর স্থানে কোন অক্ষর-গুচ্ছ বসবে?\n# : VRO :: CYV : %",
+          ["# = FBY, % = SNM", "# = FBY, % = SOL", "# = FBX, % = RNK", "# = FDA, % = SOL"],
+          ["# = FBY, % = SNM", "# = FBY, % = SOL", "# = FBX, % = RNK", "# = FDA, % = SOL"],
+          ["# = FBY, % = SNM", "# = FBY, % = SOL", "# = FBX, % = RNK", "# = FDA, % = SOL"],
+          1,
+          ["पैटर्न: (+16, +16, +16) चक्रीय (या −10, −10, −10)।", "FBY → VRO और CYV → SOL।"],
+          ["Pattern: (+16 / −10 cyclic) on each letter.", "FBY → VRO and CYV → SOL."],
+          ["নিয়ম: (+১৬ / −১০ চক্রাকার)।", "FBY → VRO এবং CYV → SOL।"]
+        ),
+        // 20. PDF Q.196 (WORD OPS)
+        makeQ(20, "Q.196", "WORD OPS",
+          "शब्द MAGNIFIERS के प्रत्येक स्वर को ठीक बाद वाले अक्षर (+1) से और प्रत्येक व्यंजन को ठीक पहले वाले दूसरे अक्षर (−2) से बदल दिया जाता है। इस प्रकार बने अक्षर-समूह में कौन-सा अक्षर ठीक दो बार आएगा?",
+          "In the word MAGNIFIERS, replace each vowel with the next letter (+1) and each consonant with the 2nd preceding letter (−2). Which letter appears exactly twice?",
+          "MAGNIFIERS শব্দের প্রতিটি স্বরবর্ণকে (+1) এবং ব্যঞ্জনবর্ণকে (−2) দিয়ে পরিবর্তন করলে কোন অক্ষরটি ঠিক দুইবার আসবে?",
+          ["L", "D", "F", "J"],
+          ["L", "D", "F", "J"],
+          ["L", "D", "F", "J"],
+          3,
+          ["परिवर्तन: M→K, A→B, G→E, N→L, I→J, F→D, I→J, E→F, R→P, S→Q।", "नया समूह: K B E L J D J F P Q ⇒ J ठीक दो बार आता है।"],
+          ["Transform: KBELJDJFPQ.", "Only J appears exactly twice."],
+          ["পরিবর্তিত রূপ: KBELJDJFPQ → J ঠিক দুইবার আছে।"]
+        ),
+        // 21. PDF Q.197 (LETTER ANALOGY)
+        makeQ(21, "Q.197", "LETTER ANALOGY",
+          "# और % को किस अक्षर-समूह द्वारा प्रतिस्थापित किया जाना चाहिए ताकि :: के दोनों ओर समान पैटर्न हो?\n# : III :: MNO : %",
+          "Which letter-clusters should replace # and % so that the pattern on both sides of :: is the same?\n# : III :: MNO : %",
+          "::-এর দুই পাশে একই প্যাটার্ন রাখতে # ও %-এর স্থানে কোন অক্ষর-গুচ্ছ বসবে?\n# : III :: MNO : %",
+          ["# = FGH, % = PPS", "# = FGH, % = PPQ", "# = FGH, % = PPP", "# = FGH, % = PPR"],
+          ["# = FGH, % = PPS", "# = FGH, % = PPQ", "# = FGH, % = PPP", "# = FGH, % = PPR"],
+          ["# = FGH, % = PPS", "# = FGH, % = PPQ", "# = FGH, % = PPP", "# = FGH, % = PPR"],
+          2,
+          ["पैटर्न: (+3, +2, +1)।", "FGH → F(+3)=I, G(+2)=I, H(+1)=I ⇒ III।", "MNO → M(+3)=P, N(+2)=P, O(+1)=P ⇒ PPP।"],
+          ["Pattern: (+3, +2, +1).", "FGH → III and MNO → PPP."],
+          ["নিয়ম: (+৩, +২, +১)।", "FGH → III এবং MNO → PPP।"]
+        ),
+        // 22. PDF Q.198 (ALPHABET ORDER)
+        makeQ(22, "Q.198", "ALPHABET ORDER",
+          "यह प्रश्न निम्नलिखित शब्दों पर आधारित है:\n(बाएँ) JOG  VOW  GYM  DEW (दाएँ)\nदाएँ से पहले शब्द के दूसरे अक्षर और बाएँ से पहले शब्द के दूसरे अक्षर के बीच अंग्रेजी वर्णमाला क्रम के अनुसार कितने अक्षर हैं?",
+          "Refer to the words:\n(Left) JOG  VOW  GYM  DEW (Right)\nHow many letters lie in the English alphabet between the 2nd letter of the 1st word from the right and the 2nd letter of the 1st word from the left?",
+          "শব্দগুলো: (বাম) JOG  VOW  GYM  DEW (ডান)\nডান থেকে ১ম শব্দের ২য় অক্ষর ও বাম থেকে ১ম শব্দের ২য় অক্ষরের মাঝে ইংরেজি বর্ণমালায় কয়টি অক্ষর আছে?",
+          ["8", "9", "10", "12"],
+          ["8", "9", "10", "12"],
+          ["৮", "৯", "১০", "১২"],
+          1,
+          ["दाएँ से पहला शब्द = DEW ⇒ दूसरा अक्षर = E (5)।", "बाएँ से पहला शब्द = JOG ⇒ दूसरा अक्षर = O (15)।", "बीच के अक्षर = 15 − 5 − 1 = 9।"],
+          ["2nd letter of DEW = E (5); 2nd letter of JOG = O (15).", "Between = 15 − 5 − 1 = 9."],
+          ["E (5) ও O (15)-এর মাঝে = ১৫ − ৫ − ১ = ৯টি।"]
+        ),
+        // 23. PDF Q.200 (ALPHABET ORDER)
+        makeQ(23, "Q.200", "ALPHABET ORDER",
+          "यह प्रश्न दिए गए शब्दों पर आधारित है:\nLOG  ZAG  IVY  DON\nदाएँ से दूसरे शब्द के दूसरे अक्षर और बाएँ से दूसरे शब्द के पहले अक्षर के बीच अंग्रेजी वर्णमाला क्रम में कितने अक्षर हैं?",
+          "Refer to the words:\nLOG  ZAG  IVY  DON\nHow many letters lie in the English alphabet between the 2nd letter of the 2nd word from the right and the 1st letter of the 2nd word from the left?",
+          "শব্দগুলো: LOG  ZAG  IVY  DON\nডান থেকে ২য় শব্দের ২য় অক্ষর ও বাম থেকে ২য় শব্দের ১ম অক্ষরের মাঝে ইংরেজি বর্ণমালায় কয়টি অক্ষর আছে?",
+          ["2", "5", "3", "4"],
+          ["2", "5", "3", "4"],
+          ["২", "৫", "৩", "৪"],
+          2,
+          ["दाएँ से दूसरा शब्द = IVY ⇒ दूसरा अक्षर = V (22)।", "बाएँ से दूसरा शब्द = ZAG ⇒ पहला अक्षर = Z (26)।", "बीच के अक्षर = 26 − 22 − 1 = 3 (W, X, Y)।"],
+          ["2nd letter of IVY = V (22); 1st letter of ZAG = Z (26).", "Between = 26 − 22 − 1 = 3 (W, X, Y)."],
+          ["V (22) ও Z (26)-এর মাঝে = ২৬ − ২২ − ১ = ৩টি (W, X, Y)।"]
+        ),
+        // 24. PDF Q.202 (WORD OPS)
+        makeQ(24, "Q.202", "WORD OPS",
+          "यह प्रश्न दिए गए शब्दों पर आधारित है:\nTRY  MAT  CAN  JUG\nयदि प्रत्येक शब्द में, प्रत्येक अक्षर को अंग्रेजी वर्णमाला क्रम में उसके ठीक बाद आने वाले दूसरे अक्षर (+2) से बदल दिया जाए, तो कितने शब्दों में एक से अधिक स्वर होंगे?",
+          "Refer to the words:\nTRY  MAT  CAN  JUG\nIf every letter is replaced by the 2nd letter after it (+2), how many resulting words will have more than one vowel?",
+          "শব্দগুলো: TRY  MAT  CAN  JUG\nপ্রতিটি অক্ষরকে ২ ধাপ পরের অক্ষর (+2) দিয়ে পরিবর্তন করলে কয়টি শব্দে একের বেশি স্বরবর্ণ থাকবে?",
+          ["तीन", "दो", "एक", "एक भी नहीं"],
+          ["Three", "Two", "One", "None"],
+          ["তিন", "দুই", "এক", "একটিও নয়"],
+          3,
+          ["TRY → VTA (1 स्वर: A), MAT → OCV (1 स्वर: O)।", "CAN → ECP (1 स्वर: E), JUG → LWI (1 स्वर: I)।", "किसी भी शब्द में एक से अधिक स्वर नहीं हैं ⇒ एक भी नहीं।"],
+          ["TRY→VTA (1), MAT→OCV (1), CAN→ECP (1), JUG→LWI (1).", "None have more than one vowel."],
+          ["কোনো শব্দেই একের বেশি স্বরবর্ণ নেই → একটিও নয়।"]
+        ),
+        // 25. PDF Q.205 (LETTER ANALOGY)
+        makeQ(25, "Q.205", "LETTER ANALOGY",
+          "# और % को किस अक्षर-समूह द्वारा प्रतिस्थापित किया जाना चाहिए ताकि :: के दोनों ओर समान पैटर्न हो?\nSBM : # :: % : GOD",
+          "Which letter-clusters should replace # and % so that the pattern on both sides of :: is the same?\nSBM : # :: % : GOD",
+          "::-এর দুই পাশে একই প্যাটার্ন রাখতে # ও %-এর স্থানে কোন অক্ষর-গুচ্ছ বসবে?\nSBM : # :: % : GOD",
+          ["# = RAL, % = HPE", "# = RAL, % = HPD", "# = SBN, % = HPE", "# = SAL, % = HPE"],
+          ["# = RAL, % = HPE", "# = RAL, % = HPD", "# = SBN, % = HPE", "# = SAL, % = HPE"],
+          ["# = RAL, % = HPE", "# = RAL, % = HPD", "# = SBN, % = HPE", "# = SAL, % = HPE"],
+          0,
+          ["पैटर्न: (−1, −1, −1)।", "SBM → RAL और HPE → GOD।"],
+          ["Pattern: (−1, −1, −1).", "SBM → RAL and HPE → GOD."],
+          ["নিয়ম: (−১, −১, −১)।", "SBM → RAL এবং HPE → GOD।"]
+        ),
+        // 26. PDF Q.207 (WORD OPS)
+        makeQ(26, "Q.207", "WORD OPS",
+          "यह प्रश्न दिए गए शब्दों पर आधारित है:\nSON  WIL  TEN  JUN\nप्रत्येक शब्द में, प्रत्येक स्वर को ठीक बाद वाले अक्षर (+1) से और प्रत्येक व्यंजन को ठीक पहले वाले अक्षर (−1) से बदल दिया जाता है। कितने अक्षर-समूहों में कोई स्वर नहीं आएगा?",
+          "Refer to the words:\nSON  WIL  TEN  JUN\nReplace every vowel with the next letter (+1) and every consonant with the previous letter (−1). How many clusters will have NO vowel?",
+          "শব্দগুলো: SON  WIL  TEN  JUN\nপ্রতিটি স্বরবর্ণকে (+1) এবং ব্যঞ্জনবর্ণকে (−1) দিয়ে পরিবর্তন করলে কয়টি শব্দগুচ্ছে কোনো স্বরবর্ণ থাকবে না?",
+          ["चार", "तीन", "दो", "एक"],
+          ["Four", "Three", "Two", "One"],
+          ["চার", "তিন", "দুই", "এক"],
+          1,
+          ["JUN → IVM (I स्वर)।", "SON → RPM, WIL → VJK, TEN → SFM (कोई स्वर नहीं)।", "अतः कुल 3 (तीन) अक्षर-समूहों में कोई स्वर नहीं होगा।"],
+          ["JUN → IVM (has I).", "SON → RPM, WIL → VJK, TEN → SFM (no vowels). Total = 3."],
+          ["RPM, VJK, SFM-এ কোনো স্বরবর্ণ নেই → মোট ৩টি।"]
+        ),
+        // 27. PDF Q.209 (WORD OPS)
+        makeQ(27, "Q.209", "WORD OPS",
+          "यह प्रश्न निम्नलिखित शब्दों पर आधारित है:\nRUG  DOF  AMP  DIM\nप्रत्येक शब्द में, प्रत्येक स्वर को ठीक बाद वाले अक्षर (+1) से और प्रत्येक व्यंजन को ठीक पहले वाले अक्षर (−1) से प्रतिस्थापित किया जाता है। कितने अक्षर-समूहों में कोई स्वर नहीं दिखाई देगा?",
+          "Refer to the words:\nRUG  DOF  AMP  DIM\nReplace every vowel with the next letter (+1) and every consonant with the previous letter (−1). How many clusters will have NO vowel?",
+          "শব্দগুলো: RUG  DOF  AMP  DIM\nপ্রতিটি স্বরবর্ণকে (+1) এবং ব্যঞ্জনবর্ণকে (−1) দিয়ে পরিবর্তন করলে কয়টি শব্দগুচ্ছে কোনো স্বরবর্ণ থাকবে না?",
+          ["दो", "तीन", "एक", "चार"],
+          ["Two", "Three", "One", "Four"],
+          ["দুই", "তিন", "এক", "চার"],
+          0,
+          ["DOF → CPE (E स्वर), AMP → BNO (O स्वर)।", "RUG → QVF (कोई स्वर नहीं), DIM → CJL (कोई स्वर नहीं)।", "कुल 2 (दो) अक्षर-समूहों में कोई स्वर नहीं है।"],
+          ["DOF→CPE (E), AMP→BNO (O).", "RUG→QVF (none), DIM→CJL (none). Total = 2."],
+          ["QVF এবং CJL-এ কোনো স্বরবর্ণ নেই → মোট ২টি।"]
+        ),
+        // 28. PDF Q.210 (ALPHABET ORDER)
+        makeQ(28, "Q.210", "ALPHABET ORDER",
+          "शब्द ATTRACT के प्रत्येक अक्षर को अंग्रेजी वर्णमाला क्रम में व्यवस्थित किया जाता है। इस प्रकार बने नए अक्षर-समूह में बाएँ से तीसरे अक्षर और दाएँ से दूसरे अक्षर के बीच अंग्रेजी वर्णमाला क्रम में कितने अक्षर हैं?",
+          "Each letter of the word ATTRACT is arranged in English alphabetical order. How many letters lie in the English alphabet between the 3rd letter from the left and the 2nd letter from the right?",
+          "ATTRACT শব্দের প্রতিটি অক্ষরকে ইংরেজি বর্ণানুক্রমে সাজালে বাম থেকে ৩য় অক্ষর ও ডান থেকে ২য় অক্ষরের মাঝে ইংরেজি বর্ণমালায় কয়টি অক্ষর আছে?",
+          ["16", "17", "19", "15"],
+          ["16", "17", "19", "15"],
+          ["১৬", "১৭", "১৯", "১৫"],
+          0,
+          ["वर्णमाला क्रम: A A C R R T T।", "बाएँ से तीसरा अक्षर = C (3); दाएँ से दूसरा अक्षर = T (20)।", "बीच के अक्षर = 20 − 3 − 1 = 16।"],
+          ["Sorted: AACRRTT.", "3rd from left = C (3); 2nd from right = T (20).", "Between = 20 − 3 − 1 = 16."],
+          ["সাজালে: AACRRTT। C (3) ও T (20)-এর মাঝে = ২০ − ৩ − ১ = ১৬টি।"]
+        ),
+        // 29. PDF Q.211 (WORD OPS)
+        makeQ(29, "Q.211", "WORD OPS",
+          "यह प्रश्न दिए गए शब्दों पर आधारित है:\nFED  BAT  RIB  TOP\nप्रत्येक शब्द में, प्रत्येक स्वर को ठीक बाद आने वाले अक्षर (+1) से और प्रत्येक व्यंजन को ठीक पहले आने वाले अक्षर (−1) से बदल दिया जाता है। कितने अक्षर-समूहों में कोई स्वर नहीं होगा?",
+          "Refer to the words:\nFED  BAT  RIB  TOP\nReplace every vowel with the next letter (+1) and every consonant with the previous letter (−1). How many clusters will have NO vowel?",
+          "শব্দগুলো: FED  BAT  RIB  TOP\nপ্রতিটি স্বরবর্ণকে (+1) এবং ব্যঞ্জনবর্ণকে (−1) দিয়ে পরিবর্তন করলে কয়টি শব্দগুচ্ছে কোনো স্বরবর্ণ থাকবে না?",
+          ["एक", "एक भी नहीं", "दो", "चार"],
+          ["One", "None", "Two", "Four"],
+          ["এক", "একটিও নয়", "দুই", "চার"],
+          1,
+          ["FED → EFC (E स्वर), BAT → ABS (A स्वर), RIB → QJA (A स्वर), TOP → SPO (O स्वर)।", "सभी 4 समूहों में स्वर उपस्थित हैं ⇒ एक भी नहीं।"],
+          ["FED→EFC (E), BAT→ABS (A), RIB→QJA (A), TOP→SPO (O).", "All 4 have a vowel → None."],
+          ["সবকটি গুচ্ছেই স্বরবর্ণ আছে → একটিও নয়।"]
+        ),
+        // 30. PDF Q.212 (ALPHABET ORDER)
+        makeQ(30, "Q.212", "ALPHABET ORDER",
+          "यह प्रश्न निम्नलिखित शब्दों पर आधारित है:\n(बाएँ) SET  LAP  MUD  DIG (दाएँ)\nदाईं ओर से दूसरे शब्द के दूसरे अक्षर और बाईं ओर से दूसरे शब्द के तीसरे अक्षर के बीच अंग्रेजी वर्णमाला क्रम में कितने अक्षर हैं?",
+          "Refer to the words:\n(Left) SET  LAP  MUD  DIG (Right)\nHow many letters lie in the English alphabet between the 2nd letter of the 2nd word from the right and the 3rd letter of the 2nd word from the left?",
+          "শব্দগুলো: (বাম) SET  LAP  MUD  DIG (ডান)\nডান থেকে ২য় শব্দের ২য় অক্ষর ও বাম থেকে ২য় শব্দের ৩য় অক্ষরের মাঝে ইংরেজি বর্ণমালায় কয়টি অক্ষর আছে?",
+          ["3", "5", "6", "4"],
+          ["3", "5", "6", "4"],
+          ["৩", "৫", "৬", "৪"],
+          3,
+          ["दाएँ से दूसरा शब्द = MUD ⇒ दूसरा अक्षर = U (21)।", "बाएँ से दूसरा शब्द = LAP ⇒ तीसरा अक्षर = P (16)।", "बीच के अक्षर = 21 − 16 − 1 = 4 (Q, R, S, T)।"],
+          ["2nd letter of MUD = U (21); 3rd letter of LAP = P (16).", "Between = 21 − 16 − 1 = 4 (Q, R, S, T)."],
+          ["U (21) ও P (16)-এর মাঝে = ২১ − ১৬ − ১ = ৪টি (Q, R, S, T)।"]
+        )
+      ];
+
+      // ===================== STATE =====================
+      var state = {
+        view: "cover",
+        studentName: "",
+        quizName: "Group D Part-9",
+        mode: "practice",
+        lang: "hi",
+        activeSubject: "ALL",
+        currentIndex: 0,
+        answers: {},
+        marked: {},
+        timeLeft: EXAM_DURATION_SEC,
+        elapsedSec: 0,
+        submitted: false,
+        reviewMode: false
+      };
+
+      var timerId = null;
+      var lastScoreText = "";
+
+      function $(id) { return document.getElementById(id); }
+
+      var coverView = $("cover-view");
+      var quizView = $("quiz-view");
+      var resultView = $("result-view");
+      var studentNameInput = $("student-name");
+      var quizNameInput = $("quiz-name");
+      var nameError = $("name-error");
+      var resumeCard = $("resume-card");
+      var resumeMeta = $("resume-meta");
+      var coverQCount = $("cover-q-count");
+      var modePracticeBtn = $("mode-practice-btn");
+      var modeExamBtn = $("mode-exam-btn");
+      var timerDisplay = $("timer-display");
+      var navProgress = $("nav-progress");
+      var progressBar = $("progress-bar");
+      var subjectBar = $("subject-bar");
+      var navSubjectBar = $("nav-subject-bar");
+      var navEmptyMsg = $("nav-empty-msg");
+      var emptySubjectCard = $("empty-subject-card");
+      var questionCard = $("question-card");
+      var qNumBadge = $("q-num-badge");
+      var qSecBadge = $("q-sec-badge");
+      var qPdfBadge = $("q-pdf-badge");
+      var qMarkChip = $("q-mark-chip");
+      var qText = $("q-text");
+      var optionsContainer = $("options-container");
+      var explanationBox = $("explanation-box");
+      var expTitle = $("exp-title");
+      var expList = $("exp-list");
+      var btnPrev = $("btn-prev");
+      var btnClear = $("btn-clear");
+      var btnMark = $("btn-mark");
+      var btnNext = $("btn-next");
+      var btnReviewBack = $("btn-review-back");
+      var navModal = $("nav-modal");
+      var navGrid = $("nav-grid");
+      var btnNavSubmit = $("btn-nav-submit");
+      var confirmModal = $("confirm-modal");
+      var confirmDesc = $("confirm-desc");
+      var toast = $("toast");
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.remove("hidden");
+        setTimeout(function () { toast.classList.add("hidden"); }, 2600);
+      }
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      function loadState() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) { return null; }
+      }
+
+      function formatTime(sec) {
+        var s = Math.max(0, Math.floor(sec));
+        var m = Math.floor(s / 60);
+        var r = s % 60;
+        return (m < 10 ? "0" : "") + m + ":" + (r < 10 ? "0" : "") + r;
+      }
+
+      function getFilteredIndices(subject) {
+        var res = [];
+        for (var i = 0; i < QUESTIONS.length; i++) {
+          if (!subject || subject === "ALL" || QUESTIONS[i].subject === subject) {
+            res.push(i);
+          }
+        }
+        return res;
+      }
+
+      function updateModeUI(mode) {
+        state.mode = mode;
+        modePracticeBtn.classList.toggle("active", mode === "practice");
+        modeExamBtn.classList.toggle("active", mode === "exam");
+      }
+
+      function updateLangUI() {
+        var btns = document.querySelectorAll(".lang-btn");
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].classList.toggle("active", btns[i].getAttribute("data-lang") === state.lang);
+        }
+      }
+
+      function stopTimer() {
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+      }
+
+      function updateTimerText() {
+        timerDisplay.textContent = state.mode === "exam" ? formatTime(state.timeLeft) : formatTime(state.elapsedSec);
+      }
+
+      function startTimer() {
+        stopTimer();
+        if (state.submitted || state.reviewMode) return;
+        updateTimerText();
+        timerId = setInterval(function () {
+          if (state.mode === "exam") {
+            if (state.timeLeft > 0) {
+              state.timeLeft--;
+              updateTimerText();
+              if (state.timeLeft % 5 === 0) saveState();
+            } else {
+              stopTimer();
+              finalizeQuiz();
+            }
+          } else {
+            state.elapsedSec++;
+            updateTimerText();
+            if (state.elapsedSec % 10 === 0) saveState();
+          }
+        }, 1000);
+      }
+
+      function showView(name) {
+        state.view = name;
+        coverView.classList.toggle("hidden", name !== "cover");
+        quizView.classList.toggle("hidden", name !== "quiz");
+        resultView.classList.toggle("hidden", name !== "result");
+        if (name === "quiz") {
+          updateLangUI();
+          renderSubjectBars();
+          renderQuestion();
+          startTimer();
+        } else {
+          stopTimer();
+        }
+        saveState();
+      }
+
+      function renderSubjectBars() {
+        function build(container, inNav) {
+          container.innerHTML = "";
+          SUBJECT_TABS.forEach(function (tab) {
+            var count = getFilteredIndices(tab).length;
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "subject-tab" + (state.activeSubject === tab ? " active" : "");
+
+            var label = document.createElement("span");
+            label.textContent = SUBJECT_LABELS[tab][state.lang] || tab;
+
+            var badge = document.createElement("span");
+            badge.className = "tab-badge";
+            badge.textContent = String(count);
+
+            btn.appendChild(label);
+            btn.appendChild(badge);
+            btn.addEventListener("click", function () {
+              state.activeSubject = tab;
+              var filtered = getFilteredIndices(tab);
+              if (filtered.length > 0 && filtered.indexOf(state.currentIndex) === -1) {
+                state.currentIndex = filtered[0];
+              }
+              saveState();
+              renderSubjectBars();
+              renderQuestion();
+              if (inNav) openNavigator();
+            });
+            container.appendChild(btn);
+          });
+        }
+        build(subjectBar, false);
+        build(navSubjectBar, true);
+      }
+
+      function renderQuestion() {
+        var lang = state.lang;
+        var t = UI_TEXT[lang];
+        var filtered = getFilteredIndices(state.activeSubject);
+
+        btnReviewBack.textContent = t.scoreCard;
+        btnReviewBack.classList.toggle("hidden", !state.reviewMode);
+        btnNavSubmit.textContent = t.navSubmit;
+
+        if (filtered.length === 0) {
+          emptySubjectCard.classList.remove("hidden");
+          questionCard.classList.add("hidden");
+          navProgress.textContent = "0/0";
+          progressBar.style.width = "0%";
+          btnPrev.disabled = true;
+          btnClear.disabled = true;
+          btnMark.disabled = true;
+          btnNext.disabled = true;
+          return;
+        }
+
+        emptySubjectCard.classList.add("hidden");
+        questionCard.classList.remove("hidden");
+
+        if (filtered.indexOf(state.currentIndex) === -1) {
+          state.currentIndex = filtered[0];
+        }
+
+        var idx = state.currentIndex;
+        var pos = filtered.indexOf(idx);
+        var item = QUESTIONS[idx];
+        var userAns = state.answers[idx];
+        var hasAnswered = userAns !== undefined;
+        var isMarked = !!state.marked[idx];
+        var showFeedback = state.reviewMode || state.submitted || (state.mode === "practice" && hasAnswered);
+
+        navProgress.textContent = (pos + 1) + "/" + filtered.length;
+        progressBar.style.width = Math.round(((pos + 1) / filtered.length) * 100) + "%";
+
+        qNumBadge.textContent = "Q" + item.id;
+        qSecBadge.textContent = SUBJECT_LABELS[item.subject][lang] || item.subject;
+        qPdfBadge.textContent = "PDF " + item.pdfQ;
+        qMarkChip.textContent = t.markedChip;
+        qMarkChip.classList.toggle("hidden", !isMarked);
+        qText.textContent = item.q[lang] || item.q.en;
+
+        optionsContainer.innerHTML = "";
+        var letters = ["A", "B", "C", "D"];
+        var opts = item.options[lang] || item.options.en;
+        opts.forEach(function (optText, optIdx) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-btn";
+
+          var isCorrect = optIdx === item.ans;
+          var isSelected = userAns === optIdx;
+
+          if (showFeedback) {
+            if (isCorrect) btn.classList.add("correct");
+            else if (isSelected) btn.classList.add("selected");
+            else btn.classList.add("dimmed");
+          } else if (isSelected) {
+            btn.classList.add("selected");
+          }
+
+          var keySpan = document.createElement("span");
+          keySpan.className = "opt-key";
+          keySpan.textContent = (showFeedback && isCorrect) ? "✓" : letters[optIdx];
+
+          var textSpan = document.createElement("span");
+          textSpan.className = "opt-text";
+          textSpan.textContent = optText;
+
+          btn.appendChild(keySpan);
+          btn.appendChild(textSpan);
+
+          if (!state.reviewMode && !state.submitted) {
+            btn.addEventListener("click", function () {
+              state.answers[idx] = optIdx;
+              saveState();
+              renderQuestion();
+            });
+          }
+          optionsContainer.appendChild(btn);
+        });
+
+        if (showFeedback) {
+          expTitle.textContent = t.expTitle;
+          expList.innerHTML = "";
+          var lines = item.exp[lang] || item.exp.en || [];
+          lines.forEach(function (line) {
+            var li = document.createElement("li");
+            var bullet = document.createElement("span");
+            bullet.className = "exp-bullet";
+            bullet.textContent = "▸";
+            var text = document.createElement("span");
+            text.textContent = line;
+            li.appendChild(bullet);
+            li.appendChild(text);
+            expList.appendChild(li);
+          });
+          explanationBox.classList.remove("hidden");
+        } else {
+          explanationBox.classList.add("hidden");
+        }
+
+        btnPrev.textContent = t.prev;
+        btnClear.textContent = t.clear;
+        btnMark.textContent = isMarked ? t.unmark : t.mark;
+        btnPrev.disabled = pos <= 0;
+        btnClear.disabled = !hasAnswered || state.reviewMode || state.submitted;
+        btnMark.disabled = state.reviewMode || state.submitted;
+        btnNext.disabled = false;
+
+        var isLast = pos === filtered.length - 1;
+        btnNext.textContent = state.reviewMode ? (isLast ? t.scoreCard : t.next) : (isLast ? t.submit : t.next);
+      }
+
+      function openNavigator() {
+        renderSubjectBars();
+        navGrid.innerHTML = "";
+        var filtered = getFilteredIndices(state.activeSubject);
+        if (filtered.length === 0) {
+          navEmptyMsg.classList.remove("hidden");
+          navGrid.classList.add("hidden");
+        } else {
+          navEmptyMsg.classList.add("hidden");
+          navGrid.classList.remove("hidden");
+          filtered.forEach(function (idx) {
+            var cell = document.createElement("button");
+            cell.type = "button";
+            cell.className = "nav-cell";
+            cell.textContent = String(QUESTIONS[idx].id);
+            if (state.marked[idx]) cell.classList.add("marked");
+            else if (state.answers[idx] !== undefined) cell.classList.add("answered");
+            if (idx === state.currentIndex) cell.classList.add("current");
+
+            cell.addEventListener("click", function () {
+              state.currentIndex = idx;
+              navModal.classList.add("hidden");
+              saveState();
+              renderQuestion();
+            });
+            navGrid.appendChild(cell);
+          });
+        }
+        btnNavSubmit.classList.toggle("hidden", state.reviewMode || state.submitted);
+        navModal.classList.remove("hidden");
+      }
+
+      function switchToAll() {
+        state.activeSubject = "ALL";
+        saveState();
+        renderSubjectBars();
+        renderQuestion();
+      }
+
+      function copyToClipboard(text) {
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast("Scorecard copied! Opening WhatsApp...");
+        } catch (e) {
+          showToast("Ready to share with Pramod Sir!");
+        }
+      }
+
+      function finalizeQuiz() {
+        stopTimer();
+        state.submitted = true;
+        state.reviewMode = false;
+
+        var total = QUESTIONS.length;
+        var correct = 0;
+        var attempted = 0;
+        for (var i = 0; i < total; i++) {
+          if (state.answers[i] !== undefined) {
+            attempted++;
+            if (state.answers[i] === QUESTIONS[i].ans) correct++;
+          }
+        }
+        var unattempted = total - attempted;
+        var markedCount = Object.keys(state.marked).length;
+        var percent = Math.round((correct / total) * 100);
+        var accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+        var timeTaken = state.mode === "exam" ? Math.max(0, EXAM_DURATION_SEC - state.timeLeft) : state.elapsedSec;
+
+        $("res-quiz-name").textContent = state.quizName;
+        $("res-student-name").textContent = state.studentName;
+        $("res-mode-badge").textContent = state.mode === "exam" ? "Exam Mode (30 min)" : "Practice Mode";
+        $("res-score").textContent = correct + "/" + total;
+        $("res-percent").textContent = percent + "%";
+        $("res-accuracy").textContent = accuracy + "%";
+        $("res-correct").textContent = String(correct);
+        $("res-attempted").textContent = String(attempted);
+        $("res-unattempted").textContent = String(unattempted);
+        $("res-marked").textContent = String(markedCount);
+        $("res-time").textContent = formatTime(timeTaken);
+
+        lastScoreText = [
+          "*SSC MATH CLASSES*",
+          "\"Where Logic Meets Selection\"",
+          "Quiz: " + state.quizName,
+          "Student: " + state.studentName,
+          "Mode: " + (state.mode === "exam" ? "Exam Mode" : "Practice Mode"),
+          "Score: " + correct + "/" + total + " (" + percent + "%)",
+          "Accuracy: " + accuracy + "%",
+          "Attempted: " + attempted + " | Unattempted: " + unattempted + " | Marked: " + markedCount,
+          "Time Taken: " + formatTime(timeTaken),
+          "Admin: Pramod Bhagat (9737235162)"
+        ].join("\n");
+
+        showView("result");
+      }
+
+      // ===================== EVENT LISTENERS =====================
+      modePracticeBtn.addEventListener("click", function () { updateModeUI("practice"); });
+      modeExamBtn.addEventListener("click", function () { updateModeUI("exam"); });
+
+      var langBtns = document.querySelectorAll(".lang-btn");
+      for (var i = 0; i < langBtns.length; i++) {
+        langBtns[i].addEventListener("click", function () {
+          state.lang = this.getAttribute("data-lang");
+          saveState();
+          updateLangUI();
+          renderSubjectBars();
+          renderQuestion();
+        });
+      }
+
+      $("btn-back-all").addEventListener("click", switchToAll);
+      $("btn-nav-all").addEventListener("click", function () {
+        switchToAll();
+        openNavigator();
+      });
+
+      btnPrev.addEventListener("click", function () {
+        var filtered = getFilteredIndices(state.activeSubject);
+        var pos = filtered.indexOf(state.currentIndex);
+        if (pos > 0) {
+          state.currentIndex = filtered[pos - 1];
+          saveState();
+          renderQuestion();
+        }
+      });
+
+      btnClear.addEventListener("click", function () {
+        delete state.answers[state.currentIndex];
+        saveState();
+        renderQuestion();
+      });
+
+      btnMark.addEventListener("click", function () {
+        if (state.marked[state.currentIndex]) delete state.marked[state.currentIndex];
+        else state.marked[state.currentIndex] = true;
+        saveState();
+        renderQuestion();
+      });
+
+      btnNext.addEventListener("click", function () {
+        var filtered = getFilteredIndices(state.activeSubject);
+        var pos = filtered.indexOf(state.currentIndex);
+        if (pos >= 0 && pos < filtered.length - 1) {
+          state.currentIndex = filtered[pos + 1];
+          saveState();
+          renderQuestion();
+        } else if (state.reviewMode) {
+          showView("result");
+        } else {
+          confirmDesc.textContent = "You have attempted " + Object.keys(state.answers).length + " out of " + QUESTIONS.length + " questions. Submit now to see your Score Card and line-to-line solutions.";
+          confirmModal.classList.remove("hidden");
+        }
+      });
+
+      btnReviewBack.addEventListener("click", function () { showView("result"); });
+      $("btn-nav-open").addEventListener("click", openNavigator);
+      $("btn-nav-close").addEventListener("click", function () { navModal.classList.add("hidden"); });
+      btnNavSubmit.addEventListener("click", function () {
+        navModal.classList.add("hidden");
+        confirmDesc.textContent = "You have attempted " + Object.keys(state.answers).length + " out of " + QUESTIONS.length + " questions. Submit now to see your Score Card and line-to-line solutions.";
+        confirmModal.classList.remove("hidden");
+      });
+
+      $("confirm-cancel").addEventListener("click", function () { confirmModal.classList.add("hidden"); });
+      $("confirm-ok").addEventListener("click", function () {
+        confirmModal.classList.add("hidden");
+        finalizeQuiz();
+      });
+
+      $("btn-share-sir").addEventListener("click", function () {
+        copyToClipboard(lastScoreText);
+        window.open("https://wa.me/919737235162?text=" + encodeURIComponent(lastScoreText), "_blank", "noopener,noreferrer");
+      });
+
+      $("btn-review-all").addEventListener("click", function () {
+        state.reviewMode = true;
+        state.activeSubject = "ALL";
+        state.currentIndex = 0;
+        showView("quiz");
+      });
+
+      $("btn-retake").addEventListener("click", function () {
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        state.answers = {};
+        state.marked = {};
+        state.currentIndex = 0;
+        state.activeSubject = "ALL";
+        state.timeLeft = EXAM_DURATION_SEC;
+        state.elapsedSec = 0;
+        state.submitted = false;
+        state.reviewMode = false;
+        resumeCard.classList.add("hidden");
+        showView("cover");
+      });
+
+      $("btn-start").addEventListener("click", function () {
+        var name = studentNameInput.value.trim();
+        if (!name) {
+          nameError.classList.remove("hidden");
+          studentNameInput.focus();
+          return;
+        }
+        nameError.classList.add("hidden");
+        state.studentName = name;
+        state.quizName = quizNameInput.value.trim() || "Group D Part-9";
+        state.answers = {};
+        state.marked = {};
+        state.activeSubject = "ALL";
+        state.currentIndex = 0;
+        state.timeLeft = EXAM_DURATION_SEC;
+        state.elapsedSec = 0;
+        state.submitted = false;
+        state.reviewMode = false;
+        showView("quiz");
+      });
+
+      $("btn-resume").addEventListener("click", function () {
+        var saved = loadState();
+        if (saved) {
+          state = saved;
+          if (state.submitted) finalizeQuiz();
+          else showView("quiz");
+        }
+      });
+
+      // ===================== INIT =====================
+      coverQCount.textContent = QUESTIONS.length + " MCQs";
+      var saved = loadState();
+      if (saved && saved.studentName) {
+        studentNameInput.value = saved.studentName;
+        quizNameInput.value = saved.quizName || quizNameInput.value;
+        updateModeUI(saved.mode || "practice");
+        resumeCard.classList.remove("hidden");
+        resumeMeta.textContent = saved.studentName + " • " + Object.keys(saved.answers || {}).length + "/" + QUESTIONS.length + " attempted";
+      }
+    })();
+  </script>
+</body>
+</html>

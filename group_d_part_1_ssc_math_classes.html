@@ -1,0 +1,2145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Group D Part-1 — SSC MATH CLASSES</title>
+  <style>
+    :root {
+      --bg-deep: #070d1a;
+      --bg-card: #0f172a;
+      --bg-elevated: #162036;
+      --border: #24324d;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --emerald: #10b981;
+      --emerald-light: #34d399;
+      --emerald-bg: rgba(16, 185, 129, 0.14);
+      --indigo: #6366f1;
+      --indigo-bg: rgba(99, 102, 241, 0.16);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.16);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100dvh;
+      width: 100%;
+      overflow: hidden;
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", "Noto Sans Bengali", Arial, sans-serif;
+    }
+
+    .app-shell {
+      height: 100dvh;
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(160deg, #091022 0%, #0f172a 55%, #07121e 100%);
+      padding-top: var(--safe-top);
+      padding-bottom: var(--safe-bottom);
+      padding-left: var(--safe-left);
+      padding-right: var(--safe-right);
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.55);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hidden { display: none !important; }
+
+    .scroll-area {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 16px;
+    }
+
+    .scroll-area::-webkit-scrollbar,
+    .tabs-bar::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    .scroll-area::-webkit-scrollbar-thumb,
+    .tabs-bar::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.35);
+      border-radius: 999px;
+    }
+
+    /* ================= COVER VIEW ================= */
+    .cover-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+      padding: 24px 18px;
+    }
+
+    .cover-center {
+      width: 100%;
+      max-width: 480px;
+      margin: auto;
+    }
+
+    .brand-block {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .brand-logo {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 12px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #34d399, #059669);
+      color: #052e16;
+      font-size: 24px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .brand-tagline {
+      margin: 6px 0 0;
+      color: #fbbf24;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .brand-admin {
+      margin: 6px 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .resume-card {
+      background: var(--emerald-bg);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .cover-card {
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .field-group { margin-bottom: 14px; }
+
+    .field-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #070d1a;
+      border: 1px solid #334155;
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .text-input:focus {
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+    }
+
+    .error-msg {
+      color: #fb7185;
+      font-size: 12px;
+      margin-top: 5px;
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .mode-btn {
+      text-align: left;
+      padding: 12px;
+      border-radius: 14px;
+      border: 2px solid #2b3b5a;
+      background: #070d1a;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .mode-btn.active {
+      border-color: var(--emerald);
+      background: var(--emerald-bg);
+    }
+
+    .mode-btn-title {
+      font-size: 14px;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .mode-btn-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.35;
+      display: block;
+    }
+
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      background: linear-gradient(135deg, #10b981, #0d9488);
+      color: #052e16;
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.28);
+      margin-top: 6px;
+      transition: transform 0.12s;
+    }
+
+    .btn-primary:active { transform: scale(0.98); }
+
+    .btn-sm {
+      border: none;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      background: var(--emerald);
+      color: #052e16;
+      white-space: nowrap;
+    }
+
+    .cover-meta {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .cover-footer {
+      text-align: center;
+      padding-top: 14px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .cover-footer a {
+      color: #fbbf24;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    /* ================= QUIZ VIEW ================= */
+    .quiz-header {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      background: rgba(15, 23, 42, 0.96);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .lang-group {
+      display: inline-flex;
+      background: #070d1a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: var(--emerald);
+      color: #052e16;
+    }
+
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 10px;
+      background: var(--indigo-bg);
+      border: 1px solid rgba(99, 102, 241, 0.45);
+      color: #c7d2fe;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-trigger {
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #f8fafc;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .review-back-btn {
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      background: var(--amber-bg);
+      color: #fcd34d;
+      border-radius: 10px;
+      padding: 6px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .progress-track {
+      flex-shrink: 0;
+      height: 4px;
+      width: 100%;
+      background: #0b1220;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 3%;
+      background: linear-gradient(90deg, #10b981, #2dd4bf);
+      transition: width 0.25s ease;
+    }
+
+    .tabs-bar {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      background: rgba(15, 23, 42, 0.85);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+    }
+
+    .subject-tab {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: #070d1a;
+      color: #cbd5e1;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .subject-tab.active {
+      background: var(--emerald);
+      border-color: var(--emerald-light);
+      color: #052e16;
+    }
+
+    .tab-badge {
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 800;
+      background: #1e293b;
+      color: #e2e8f0;
+    }
+
+    .subject-tab.active .tab-badge {
+      background: rgba(5, 46, 22, 0.2);
+      color: #052e16;
+    }
+
+    .q-card {
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+    }
+
+    .empty-state h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      color: #fff;
+    }
+
+    .empty-state p {
+      margin: 0 0 16px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .pill-q {
+      background: var(--indigo-bg);
+      color: #c7d2fe;
+      border: 1px solid rgba(99, 102, 241, 0.35);
+    }
+
+    .pill-sec {
+      background: #1e293b;
+      color: #cbd5e1;
+    }
+
+    .pill-pdf {
+      background: rgba(148, 163, 184, 0.14);
+      color: #94a3b8;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .pill-mark {
+      background: var(--amber-bg);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+
+    .q-title {
+      margin: 0 0 16px;
+      font-size: 15.5px;
+      line-height: 1.58;
+      font-weight: 600;
+      color: #ffffff;
+      white-space: pre-line;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #070d1a;
+      color: #e2e8f0;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .opt-btn:hover { border-color: #475569; }
+
+    .opt-btn.selected {
+      border-color: #818cf8;
+      background: var(--indigo-bg);
+      color: #ffffff;
+    }
+
+    .opt-btn.correct {
+      border-color: var(--emerald);
+      background: var(--emerald-bg);
+      color: #ecfdf5;
+    }
+
+    .opt-btn.dimmed { opacity: 0.65; }
+
+    .opt-key {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #e2e8f0;
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .opt-btn.selected .opt-key {
+      background: var(--indigo);
+      border-color: #818cf8;
+      color: #fff;
+    }
+
+    .opt-btn.correct .opt-key {
+      background: var(--emerald);
+      border-color: var(--emerald-light);
+      color: #052e16;
+    }
+
+    .opt-text {
+      font-size: 14px;
+      line-height: 1.45;
+      padding-top: 2px;
+    }
+
+    .exp-box {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--emerald-bg);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+    }
+
+    .exp-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--emerald-light);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+
+    .exp-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: var(--emerald);
+      color: #052e16;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .exp-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .exp-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: #e2e8f0;
+    }
+
+    .exp-bullet {
+      color: var(--emerald-light);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .quiz-footer {
+      flex-shrink: 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      padding: 10px 12px;
+      background: rgba(15, 23, 42, 0.98);
+      border-top: 1px solid var(--border);
+    }
+
+    .foot-btn {
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #f8fafc;
+      border-radius: 11px;
+      padding: 11px 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .foot-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .foot-btn.mark {
+      background: var(--amber-bg);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fcd34d;
+    }
+
+    .foot-btn.next {
+      background: var(--emerald);
+      border-color: var(--emerald-light);
+      color: #052e16;
+      font-weight: 800;
+    }
+
+    /* ================= RESULT VIEW ================= */
+    .result-card {
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .score-ring {
+      width: 112px;
+      height: 112px;
+      margin: 16px auto;
+      border-radius: 999px;
+      background: #070d1a;
+      border: 5px solid var(--emerald);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.25);
+    }
+
+    .score-big {
+      font-size: 22px;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .score-sub {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--emerald-light);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      text-align: left;
+      margin-top: 14px;
+    }
+
+    .stat-box {
+      background: #070d1a;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+
+    .stat-label {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .stat-val {
+      font-size: 17px;
+      font-weight: 800;
+      margin-top: 2px;
+      color: #fff;
+    }
+
+    .actions-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-bottom: 20px;
+    }
+
+    .action-btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 13px 14px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-wa-group { background: #16a34a; color: #ffffff; }
+    .btn-wa-sir { background: #0d9488; color: #ffffff; }
+    .btn-review { background: #4f46e5; color: #ffffff; }
+
+    .action-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-help {
+      background: #0f172a;
+      border: 1px solid #334155;
+      color: #fbbf24;
+    }
+
+    .btn-retake {
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #f8fafc;
+    }
+
+    .toast-msg {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #10b981;
+      color: #052e16;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      z-index: 90;
+    }
+
+    /* ================= MODALS ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(7, 13, 26, 0.84);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .modal-backdrop.center {
+      align-items: center;
+      padding: 16px;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 480px;
+      max-height: 82dvh;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 22px 22px 0 0;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 360px;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 20px;
+      padding: 18px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-close {
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: #1e293b;
+      color: #e2e8f0;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 0;
+      font-size: 11px;
+      color: #cbd5e1;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      padding: 12px 0;
+      overflow-y: auto;
+    }
+
+    .nav-cell {
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #e2e8f0;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .nav-cell.answered {
+      background: var(--emerald);
+      border-color: var(--emerald-light);
+      color: #052e16;
+    }
+
+    .nav-cell.marked {
+      background: var(--amber);
+      border-color: #fbbf24;
+      color: #451a03;
+    }
+
+    .nav-cell.current {
+      outline: 2px solid #818cf8;
+      outline-offset: 2px;
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop { align-items: center; padding: 16px; }
+      .modal-sheet { border-radius: 22px; }
+      .stats-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div id="app" class="app-shell">
+
+    <!-- ===================== COVER PAGE (NO LANGUAGE SELECTOR) ===================== -->
+    <section id="cover-view" class="cover-wrap">
+      <div class="cover-center">
+        <div class="brand-block">
+          <div class="brand-logo">SM</div>
+          <h1 class="brand-title">SSC MATH CLASSES</h1>
+          <p class="brand-tagline">"Where Logic Meets Selection"</p>
+          <p class="brand-admin">Admin: <strong style="color:#e2e8f0;">Pramod Bhagat</strong></p>
+        </div>
+
+        <div id="resume-card" class="resume-card hidden">
+          <div>
+            <div style="font-size:11px;font-weight:800;color:#34d399;text-transform:uppercase;">Saved Session Found</div>
+            <div id="resume-meta" style="font-size:13px;color:#e2e8f0;margin-top:2px;"></div>
+          </div>
+          <button id="btn-resume" type="button" class="btn-sm">Resume</button>
+        </div>
+
+        <div class="cover-card">
+          <div class="field-group">
+            <label for="student-name" class="field-label">Student Name *</label>
+            <input id="student-name" type="text" class="text-input" placeholder="Enter your full name" autocomplete="name" />
+            <div id="name-error" class="error-msg hidden">Please enter your name to start the quiz.</div>
+          </div>
+
+          <div class="field-group">
+            <label for="quiz-name" class="field-label">Quiz Name</label>
+            <input id="quiz-name" type="text" class="text-input" value="Group D Part-1" />
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">Select Mode</span>
+            <div class="mode-grid">
+              <button type="button" id="mode-practice-btn" class="mode-btn active">
+                <span class="mode-btn-title">Practice Mode</span>
+                <span class="mode-btn-sub">Instant green highlight &amp; right-answer facts.</span>
+              </button>
+              <button type="button" id="mode-exam-btn" class="mode-btn">
+                <span class="mode-btn-title">Exam Mode (30 min)</span>
+                <span class="mode-btn-sub">30:00 countdown timer &amp; final score card.</span>
+              </button>
+            </div>
+          </div>
+
+          <button id="btn-start" type="button" class="btn-primary">Start Quiz</button>
+
+          <div class="cover-meta">
+            <span id="cover-q-count">30 MCQs</span> • Data Sufficiency • HI / EN / BN Inside
+          </div>
+        </div>
+      </div>
+
+      <div class="cover-footer">
+        Need Help? <a href="tel:7984383952">7984383952</a>
+      </div>
+    </section>
+
+    <!-- ===================== QUIZ VIEW ===================== -->
+    <section id="quiz-view" class="hidden" style="display:flex;flex-direction:column;flex:1;min-height:0;">
+      <header class="quiz-header">
+        <div class="lang-group" role="group" aria-label="Language Switcher">
+          <button type="button" data-lang="hi" class="lang-btn active">HI</button>
+          <button type="button" data-lang="en" class="lang-btn">EN</button>
+          <button type="button" data-lang="bn" class="lang-btn">BN</button>
+        </div>
+
+        <div class="timer-pill">
+          <span>⏱</span>
+          <span id="timer-display">30:00</span>
+        </div>
+
+        <div class="header-right">
+          <button id="btn-review-back" type="button" class="review-back-btn hidden">Score Card</button>
+          <button id="btn-nav-open" type="button" class="nav-trigger">☰ <span id="nav-progress">1/30</span></button>
+        </div>
+      </header>
+
+      <div class="progress-track">
+        <div id="progress-bar" class="progress-fill"></div>
+      </div>
+
+      <div id="subject-bar" class="tabs-bar"></div>
+
+      <main class="scroll-area">
+        <div id="empty-subject-card" class="q-card empty-state hidden">
+          <h3>Coming Soon</h3>
+          <p>Questions for this section are scheduled for upcoming parts of the Group D Reasoning series.</p>
+          <button id="btn-back-all" type="button" class="btn-sm">Switch back to ALL</button>
+        </div>
+
+        <div id="question-card" class="q-card">
+          <div class="q-meta">
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+              <span id="q-num-badge" class="pill pill-q">Q1</span>
+              <span id="q-sec-badge" class="pill pill-sec">DS</span>
+              <span id="q-pdf-badge" class="pill pill-pdf">PDF Q.4</span>
+            </div>
+            <span id="q-mark-chip" class="pill pill-mark hidden">★ Marked</span>
+          </div>
+
+          <h2 id="q-text" class="q-title"></h2>
+          <div id="options-container" class="options-list"></div>
+
+          <div id="explanation-box" class="exp-box hidden">
+            <div class="exp-header">
+              <span class="exp-check">✓</span>
+              <span id="exp-title">Explanation / Key Facts</span>
+            </div>
+            <ul id="exp-list" class="exp-list"></ul>
+          </div>
+        </div>
+      </main>
+
+      <footer class="quiz-footer">
+        <button id="btn-prev" type="button" class="foot-btn">Prev</button>
+        <button id="btn-clear" type="button" class="foot-btn">Clear</button>
+        <button id="btn-mark" type="button" class="foot-btn mark">Mark</button>
+        <button id="btn-next" type="button" class="foot-btn next">Next</button>
+      </footer>
+    </section>
+
+    <!-- ===================== SCORE CARD VIEW ===================== -->
+    <section id="result-view" class="scroll-area hidden">
+      <div class="result-card">
+        <div style="font-size:12px;font-weight:800;color:#34d399;letter-spacing:0.1em;text-transform:uppercase;">SSC MATH CLASSES</div>
+        <div style="font-size:12px;color:#fbbf24;margin-top:2px;">"Where Logic Meets Selection"</div>
+        <div style="font-size:11px;color:#94a3b8;margin-top:2px;">Admin: Pramod Bhagat</div>
+
+        <h2 id="res-quiz-name" style="font-size:17px;color:#fff;margin:14px 0 4px;"></h2>
+        <div style="font-size:13.5px;color:#cbd5e1;">Student: <strong id="res-student-name" style="color:#6ee7b7;"></strong></div>
+        <div id="res-mode-badge" class="pill pill-q" style="margin-top:8px;">Practice Mode</div>
+
+        <div class="score-ring">
+          <div id="res-score" class="score-big">0/30</div>
+          <div id="res-percent" class="score-sub">0%</div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-label">Accuracy</div>
+            <div id="res-accuracy" class="stat-val" style="color:#34d399;">0%</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Correct</div>
+            <div id="res-correct" class="stat-val" style="color:#34d399;">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Attempted</div>
+            <div id="res-attempted" class="stat-val">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Unattempted</div>
+            <div id="res-unattempted" class="stat-val" style="color:#cbd5e1;">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Marked</div>
+            <div id="res-marked" class="stat-val" style="color:#fbbf24;">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Time Taken</div>
+            <div id="res-time" class="stat-val" style="color:#a5b4fc;">00:00</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions-stack">
+        <a href="https://chat.whatsapp.com/HU2MsXYR2cJLchQi8q7B8x" target="_blank" rel="noopener noreferrer" class="action-btn btn-wa-group">
+          Share to WhatsApp Group
+        </a>
+        <button id="btn-share-sir" type="button" class="action-btn btn-wa-sir">
+          Copy Scorecard &amp; Message Pramod Sir (9737235162)
+        </button>
+        <button id="btn-review-all" type="button" class="action-btn btn-review">
+          Review Solutions
+        </button>
+        <div class="action-row-2">
+          <a href="tel:7984383952" class="action-btn btn-help">Help: 7984383952</a>
+          <button id="btn-retake" type="button" class="action-btn btn-retake">Retake Quiz</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== QUESTION NAVIGATOR MODAL ===================== -->
+    <div id="nav-modal" class="modal-backdrop hidden">
+      <div class="modal-sheet">
+        <div class="modal-head">
+          <strong style="font-size:15px;color:#fff;">Question Navigator</strong>
+          <button id="btn-nav-close" type="button" class="modal-close">✕</button>
+        </div>
+
+        <div class="legend">
+          <span><i class="legend-dot" style="background:#10b981;"></i>Answered</span>
+          <span><i class="legend-dot" style="background:#f59e0b;"></i>Marked</span>
+          <span><i class="legend-dot" style="background:#1e293b;border:1px solid #475569;"></i>Unattempted</span>
+          <span><i class="legend-dot" style="background:#1e293b;border:2px solid #818cf8;"></i>Current</span>
+        </div>
+
+        <div id="nav-subject-bar" class="tabs-bar" style="padding:8px 0;background:transparent;"></div>
+        <div id="nav-empty-msg" class="empty-state hidden" style="padding:18px 8px;">
+          <p style="margin:0 0 10px;">Coming Soon</p>
+          <button id="btn-nav-all" type="button" class="btn-sm">Switch back to ALL</button>
+        </div>
+        <div id="nav-grid" class="nav-grid"></div>
+        <button id="btn-nav-submit" type="button" class="btn-primary" style="margin-top:8px;">Submit Quiz</button>
+      </div>
+    </div>
+
+    <!-- ===================== CONFIRM MODAL ===================== -->
+    <div id="confirm-modal" class="modal-backdrop center hidden">
+      <div class="modal-dialog">
+        <h3 style="margin:0 0 8px;color:#fff;font-size:18px;">Submit Quiz?</h3>
+        <p id="confirm-desc" style="margin:0 0 16px;color:#cbd5e1;font-size:13.5px;line-height:1.5;"></p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <button id="confirm-cancel" type="button" class="foot-btn">Cancel</button>
+          <button id="confirm-ok" type="button" class="foot-btn next">Submit</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast-msg hidden">Scorecard copied!</div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var STORAGE_KEY = "ssc_math_groupd_part1_v1";
+      var EXAM_DURATION_SEC = 30 * 60;
+      var SUBJECT_TABS = ["ALL", "DS"];
+      var SUBJECT_LABELS = {
+        ALL: { en: "ALL", hi: "सभी", bn: "সব" },
+        DS: { en: "DS", hi: "डेटा पर्याप्तता", bn: "ডেটা পর্যাপ্ততা" }
+      };
+
+      var UI_TEXT = {
+        en: {
+          prev: "Prev", clear: "Clear", mark: "Mark", unmark: "Unmark",
+          next: "Next", submit: "Submit", scoreCard: "Score Card",
+          expTitle: "Explanation / Key Facts", navSubmit: "Submit Quiz", markedChip: "★ Marked"
+        },
+        hi: {
+          prev: "पिछला", clear: "हटाएँ", mark: "चिह्नित", unmark: "चिह्न हटाएँ",
+          next: "अगला", submit: "जमा करें", scoreCard: "स्कोर कार्ड",
+          expTitle: "व्याख्या / महत्वपूर्ण तथ्य", navSubmit: "क्विज़ जमा करें", markedChip: "★ चिह्नित"
+        },
+        bn: {
+          prev: "পূর্ববর্তী", clear: "মুছুন", mark: "চিহ্নিত", unmark: "চিহ্ন সরান",
+          next: "পরবর্তী", submit: "জমা দিন", scoreCard: "স্কোর কার্ড",
+          expTitle: "ব্যাখ্যা / গুরুত্বপূর্ণ তথ্য", navSubmit: "কুইজ জমা দিন", markedChip: "★ চিহ্নিত"
+        }
+      };
+
+      /**
+       * Helper to build compact trilingual MCQ objects for Group D Part-1 (Q1–Q30)
+       */
+      function makeQ(id, pdfQ, subject, hiQ, enQ, bnQ, hiOpts, enOpts, bnOpts, ans, hiExp, enExp, bnExp) {
+        return {
+          id: id,
+          pdfQ: pdfQ,
+          subject: subject,
+          q: { hi: hiQ, en: enQ, bn: bnQ },
+          options: { hi: hiOpts, en: enOpts, bn: bnOpts },
+          ans: ans,
+          exp: { hi: hiExp, en: enExp, bn: bnExp }
+        };
+      }
+
+      // Reusable standard Data Sufficiency option strings
+      var OP_HI = {
+        onlyI: "केवल कथन (I) का डेटा प्रश्न का उत्तर देने के लिए पर्याप्त है, जबकि कथन (II) पर्याप्त नहीं है।",
+        onlyII: "केवल कथन (II) का डेटा प्रश्न का उत्तर देने के लिए पर्याप्त है, जबकि कथन (I) पर्याप्त नहीं है।",
+        both: "कथन (I) और (II) दोनों मिलकर (अकेले नहीं) प्रश्न का उत्तर देने के लिए पर्याप्त हैं।",
+        neither: "कथन (I) और (II) दोनों मिलकर भी प्रश्न का उत्तर देने के लिए पर्याप्त नहीं हैं।"
+      };
+      var OP_EN = {
+        onlyI: "Data in Statement (I) alone is sufficient, while Statement (II) alone is not sufficient.",
+        onlyII: "Data in Statement (II) alone is sufficient, while Statement (I) alone is not sufficient.",
+        both: "Data in both Statements (I) and (II) together are sufficient (not either alone).",
+        neither: "Data in both Statements (I) and (II) together are NOT sufficient to answer the question."
+      };
+      var OP_BN = {
+        onlyI: "শুধুমাত্র বিবৃতি (I)-এর তথ্য উত্তর দেওয়ার জন্য যথেষ্ট, কিন্তু (II) যথেষ্ট নয়।",
+        onlyII: "শুধুমাত্র বিবৃতি (II)-এর তথ্য উত্তর দেওয়ার জন্য যথেষ্ট, কিন্তু (I) যথেষ্ট নয়।",
+        both: "বিবৃতি (I) এবং (II) উভয়ের তথ্য একসাথে (একা নয়) উত্তর দেওয়ার জন্য যথেষ্ট।",
+        neither: "বিবৃতি (I) এবং (II) উভয়ের তথ্য একসাথেও উত্তর দেওয়ার জন্য যথেষ্ট নয়।"
+      };
+
+      var QUESTIONS = [
+        // 1. PDF Q.4 -> Ans: C (index 2: Only II is sufficient)
+        makeQ(1, "Q.4", "DS",
+          "प्रश्न: 5 इमारतें A, K, T, W और Z हैं, और प्रत्येक की ऊँचाई अलग-अलग है। सबसे छोटी इमारत कौन-सी है?\n(I) K, W से ऊँची है। W, T से ऊँची है।\n(II) केवल T, A से छोटी है। Z, A से ऊँची है।",
+          "Question: There are 5 buildings A, K, T, W and Z of different heights. Which is the shortest building?\n(I) K is taller than W. W is taller than T.\n(II) Only T is shorter than A. Z is taller than A.",
+          "প্রশ্ন: A, K, T, W এবং Z নামে ৫টি ভিন্ন উচ্চতার ভবন আছে। সবচেয়ে ছোট ভবন কোনটি?\n(I) K, W-এর চেয়ে উঁচু। W, T-এর চেয়ে উঁচু।\n(II) শুধুমাত্র T, A-এর চেয়ে ছোট। Z, A-এর চেয়ে উঁচু।",
+          [OP_HI.onlyI, OP_HI.neither, OP_HI.onlyII, OP_HI.both],
+          [OP_EN.onlyI, OP_EN.neither, OP_EN.onlyII, OP_EN.both],
+          [OP_BN.onlyI, OP_BN.neither, OP_BN.onlyII, OP_BN.both],
+          2,
+          ["कथन (II) में 'केवल T, A से छोटी है' का अर्थ है कि बाकी सभी इमारतें A से ऊँची हैं।", "इसलिए T सबसे छोटी इमारत है। केवल कथन (II) पर्याप्त है।"],
+          ["In Statement (II), 'Only T is shorter than A' means A is the 2nd shortest and T is the shortest.", "Statement (II) alone is sufficient."],
+          ["বিবৃতি (II)-তে 'শুধুমাত্র T, A-এর চেয়ে ছোট' অর্থাৎ T সবচেয়ে ছোট।", "তাই শুধুমাত্র বিবৃতি (II) যথেষ্ট।"]
+        ),
+        // 2. PDF Q.6 -> Ans: A (index 0: Neither)
+        makeQ(2, "Q.6", "DS",
+          "प्रश्न: 5 छड़ियों U, R, N, S और T में से प्रत्येक की लंबाई अलग-अलग है। सबसे छोटी छड़ी कौन-सी है?\n(I) T, N से लंबी है।\n(II) S, T से लंबी है। U केवल एक छड़ी से छोटी है।",
+          "Question: Among 5 sticks U, R, N, S and T of different lengths, which is the shortest stick?\n(I) T is longer than N.\n(II) S is longer than T. U is shorter than only one stick.",
+          "প্রশ্ন: ভিন্ন দৈর্ঘ্যের ৫টি লাঠি U, R, N, S এবং T-এর মধ্যে সবচেয়ে ছোট কোনটি?\n(I) T, N-এর চেয়ে লম্বা।\n(II) S, T-এর চেয়ে লম্বা। U শুধুমাত্র একটি লাঠির চেয়ে ছোট।",
+          [OP_HI.neither, OP_HI.onlyII, OP_HI.onlyI, OP_HI.both],
+          [OP_EN.neither, OP_EN.onlyII, OP_EN.onlyI, OP_EN.both],
+          [OP_BN.neither, OP_BN.onlyII, OP_BN.onlyI, OP_BN.both],
+          0,
+          ["दोनों कथनों को मिलाकर भी R की स्थिति अज्ञात है।", "सबसे छोटी छड़ी R या N में से कोई भी हो सकती है। अतः दोनों पर्याप्त नहीं हैं।"],
+          ["Even combining both statements, R's position is unknown.", "Either R or N could be the shortest, so both together are NOT sufficient."],
+          ["উভয় বিবৃতি মেলালেও R-এর অবস্থান অজানা।", "R বা N-এর যেকোনোটি সবচেয়ে ছোট হতে পারে।"]
+        ),
+        // 3. PDF Q.7 -> Ans: D (index 3: Neither)
+        makeQ(3, "Q.7", "DS",
+          "प्रश्न: 5 छड़ियों V, H, Y, D और N (प्रत्येक की लंबाई अलग-अलग) में से कौन-सी छड़ी सबसे छोटी है?\n(I) N, Y से लंबी है।\n(II) D, N से लंबी है। H केवल एक छड़ी से छोटी है।",
+          "Question: Among 5 sticks V, H, Y, D and N of different lengths, which is the shortest stick?\n(I) N is longer than Y.\n(II) D is longer than N. H is shorter than only one stick.",
+          "প্রশ্ন: ভিন্ন দৈর্ঘ্যের ৫টি লাঠি V, H, Y, D এবং N-এর মধ্যে সবচেয়ে ছোট কোনটি?\n(I) N, Y-এর চেয়ে লম্বা।\n(II) D, N-এর চেয়ে লম্বা। H শুধুমাত্র একটি লাঠির চেয়ে ছোট।",
+          [OP_HI.both, OP_HI.onlyI, OP_HI.onlyII, OP_HI.neither],
+          [OP_EN.both, OP_EN.onlyI, OP_EN.onlyII, OP_EN.neither],
+          [OP_BN.both, OP_BN.onlyI, OP_BN.onlyII, OP_BN.neither],
+          3,
+          ["दोनों कथनों को मिलाकर D > N > Y मिलता है और H ऊपर से दूसरे स्थान पर है।", "लेकिन V की स्थिति स्पष्ट नहीं है (सबसे छोटी V या Y हो सकती है)।"],
+          ["Combining both gives D > N > Y with H second tallest.", "V's position is unknown, so shortest cannot be uniquely determined."],
+          ["উভয় বিবৃতি মেলালেও V-এর অবস্থান অজানা।", "V বা Y সবচেয়ে ছোট হতে পারে।"]
+        ),
+        // 4. PDF Q.16 -> Ans: D (index 3: Both sufficient)
+        makeQ(4, "Q.16", "DS",
+          "प्रश्न: 5 खंभों F, R, H, U और Z में से प्रत्येक की ऊँचाई भिन्न है। सबसे ऊँचा खंभा कौन-सा है?\n(I) F, U से ऊँचा है लेकिन Z से छोटा है।\n(II) F केवल एक खंभे से छोटा है। U, R से ऊँचा है।",
+          "Question: Among 5 poles F, R, H, U and Z of different heights, which is the tallest pole?\n(I) F is taller than U but shorter than Z.\n(II) F is shorter than only one pole. U is taller than R.",
+          "প্রশ্ন: ভিন্ন উচ্চতার ৫টি খুঁটি F, R, H, U এবং Z-এর মধ্যে সবচেয়ে উঁচু কোনটি?\n(I) F, U-এর চেয়ে উঁচু কিন্তু Z-এর চেয়ে ছোট।\n(II) F শুধুমাত্র একটি খুঁটির চেয়ে ছোট। U, R-এর চেয়ে উঁচু।",
+          [OP_HI.onlyII, OP_HI.onlyI, OP_HI.neither, OP_HI.both],
+          [OP_EN.onlyII, OP_EN.onlyI, OP_EN.neither, OP_EN.both],
+          [OP_BN.onlyII, OP_BN.onlyI, OP_BN.neither, OP_BN.both],
+          3,
+          ["कथन (II) से F ऊपर से दूसरा है; कथन (I) से Z > F है।", "दोनों को मिलाकर Z सबसे ऊँचा खंभा निश्चित होता है।"],
+          ["From (II), F is 2nd tallest; from (I), Z > F.", "Together they confirm Z is the tallest pole."],
+          ["(II) থেকে F দ্বিতীয় সর্বোচ্চ এবং (I) থেকে Z > F।", "একসাথে Z সবচেয়ে উঁচু নিশ্চিত হয়।"]
+        ),
+        // 5. PDF Q.20 -> Ans: A (index 0: Neither)
+        makeQ(5, "Q.20", "DS",
+          "प्रश्न: 5 छड़ियों U, R, N, S और T में से प्रत्येक की लंबाई अलग-अलग है। सबसे लंबी छड़ी कौन-सी है?\n(I) U, R से छोटी है, लेकिन N से लंबी है। N केवल एक छड़ी से लंबी है।\n(II) S, T से लंबी है।",
+          "Question: Among 5 sticks U, R, N, S and T of different lengths, which is the longest stick?\n(I) U is shorter than R but longer than N. N is longer than only one stick.\n(II) S is longer than T.",
+          "প্রশ্ন: ভিন্ন দৈর্ঘ্যের ৫টি লাঠি U, R, N, S এবং T-এর মধ্যে সবচেয়ে লম্বা কোনটি?\n(I) U, R-এর চেয়ে ছোট কিন্তু N-এর চেয়ে লম্বা। N শুধুমাত্র একটি লাঠির চেয়ে লম্বা।\n(II) S, T-এর চেয়ে লম্বা।",
+          [OP_HI.neither, OP_HI.onlyII, OP_HI.both, OP_HI.onlyI],
+          [OP_EN.neither, OP_EN.onlyII, OP_EN.both, OP_EN.onlyI],
+          [OP_BN.neither, OP_BN.onlyII, OP_BN.both, OP_BN.onlyI],
+          0,
+          ["कथन (I) से R > U > N और N नीचे से दूसरा है; कथन (II) से S > T।", "लेकिन R और S की तुलना नहीं है, इसलिए सबसे लंबी छड़ी तय नहीं।"],
+          ["We know R > U > N and S > T, with N second shortest.", "R vs S is undetermined, so both statements together are NOT sufficient."],
+          ["R এবং S-এর মধ্যে তুলনা দেওয়া নেই।", "তাই সবচেয়ে লম্বা লাঠি নির্ধারণ করা যায় না।"]
+        ),
+        // 6. PDF Q.21 -> Ans: A (index 0: Only I is sufficient)
+        makeQ(6, "Q.21", "DS",
+          "प्रश्न: M, N, O, P और Q में से प्रत्येक ने अलग-अलग अंक प्राप्त किए। सबसे अधिक अंक किसने प्राप्त किए?\n(I) N ने M और O से अधिक अंक प्राप्त किए। M ने P और Q से अधिक अंक प्राप्त किए।\n(II) P ने O से अधिक अंक प्राप्त किए। Q ने M से कम अंक प्राप्त किए।",
+          "Question: M, N, O, P and Q each scored different marks. Who scored the highest marks?\n(I) N scored more than M and O. M scored more than P and Q.\n(II) P scored more than O. Q scored less than M.",
+          "প্রশ্ন: M, N, O, P এবং Q প্রত্যেকে ভিন্ন নম্বর পেয়েছে। কে সর্বোচ্চ নম্বর পেয়েছে?\n(I) N, M ও O-এর চেয়ে বেশি পেয়েছে। M, P ও Q-এর চেয়ে বেশি পেয়েছে।\n(II) P, O-এর চেয়ে বেশি পেয়েছে। Q, M-এর চেয়ে কম পেয়েছে।",
+          [OP_HI.onlyI, OP_HI.both, OP_HI.neither, OP_HI.onlyII],
+          [OP_EN.onlyI, OP_EN.both, OP_EN.neither, OP_EN.onlyII],
+          [OP_BN.onlyI, OP_BN.both, OP_BN.neither, OP_BN.onlyII],
+          0,
+          ["कथन (I) से: N > M, O और M > P, Q ⇒ N > M, O, P, Q।", "अतः N ने सबसे अधिक अंक प्राप्त किए। केवल कथन (I) पर्याप्त है।"],
+          ["From (I): N > M > P, Q and N > O.", "Hence N clearly scored the highest marks. Statement (I) alone is sufficient."],
+          ["(I) থেকে N সবার চেয়ে বেশি নম্বর পেয়েছে।", "তাই শুধুমাত্র বিবৃতি (I) যথেষ্ট।"]
+        ),
+        // 7. PDF Q.25 -> Ans: A (index 0: Neither)
+        makeQ(7, "Q.25", "DS",
+          "प्रश्न: पाँच छड़ियों V, H, Y, D और N में से प्रत्येक की लंबाई अलग-अलग है। सबसे लंबी छड़ी कौन-सी है?\n(I) D, H से लंबी है। H, N से लंबी है।\n(II) N, V से छोटी है लेकिन Y से लंबी है।",
+          "Question: Among 5 sticks V, H, Y, D and N of different lengths, which is the longest stick?\n(I) D is longer than H. H is longer than N.\n(II) N is shorter than V but longer than Y.",
+          "প্রশ্ন: ভিন্ন দৈর্ঘ্যের ৫টি লাঠি V, H, Y, D এবং N-এর মধ্যে সবচেয়ে লম্বা কোনটি?\n(I) D, H-এর চেয়ে লম্বা। H, N-এর চেয়ে লম্বা।\n(II) N, V-এর চেয়ে ছোট কিন্তু Y-এর চেয়ে লম্বা।",
+          [OP_HI.neither, OP_HI.onlyI, OP_HI.onlyII, OP_HI.both],
+          [OP_EN.neither, OP_EN.onlyI, OP_EN.onlyII, OP_EN.both],
+          [OP_BN.neither, OP_BN.onlyI, OP_BN.onlyII, OP_BN.both],
+          0,
+          ["(I) से D > H > N और (II) से V > N > Y।", "D और V के बीच कोई संबंध नहीं दिया गया है।"],
+          ["(I) gives D > H > N and (II) gives V > N > Y.", "Comparison between D and V is missing, so both together are NOT sufficient."],
+          ["D এবং V-এর মধ্যে কোনো সম্পর্ক দেওয়া নেই।", "উভয় বিবৃতি একসাথেও যথেষ্ট নয়।"]
+        ),
+        // 8. PDF Q.32 -> Ans: B (index 1: Neither)
+        makeQ(8, "Q.32", "DS",
+          "प्रश्न: पाँच वृक्षों N, O, R, S और T में से प्रत्येक की लंबाई अलग-अलग है। सबसे छोटा वृक्ष कौन-सा है?\n(I) O, S से छोटा है और T, O से छोटा है। S केवल दो वृक्षों से लंबा है।\n(II) N, R से लंबा है।",
+          "Question: Among 5 trees N, O, R, S and T of different heights, which is the shortest tree?\n(I) O is shorter than S and T is shorter than O. S is taller than only two trees.\n(II) N is taller than R.",
+          "প্রশ্ন: ভিন্ন উচ্চতার ৫টি গাছ N, O, R, S এবং T-এর মধ্যে সবচেয়ে ছোট কোনটি?\n(I) O, S-এর চেয়ে ছোট এবং T, O-এর চেয়ে ছোট। S শুধুমাত্র দুটি গাছের চেয়ে লম্বা।\n(II) N, R-এর চেয়ে লম্বা।",
+          [OP_HI.onlyI, OP_HI.neither, OP_HI.both, OP_HI.onlyII],
+          [OP_EN.onlyI, OP_EN.neither, OP_EN.both, OP_EN.onlyII],
+          [OP_BN.onlyI, OP_BN.neither, OP_BN.both, OP_BN.onlyII],
+          1,
+          ["यदि S केवल दो वृक्षों से लंबा है, तो O और T दोनों S से नीचे हैं ⇒ T सबसे छोटा होना चाहिए।", "किंतु आधिकारिक PDF कुंजी के अनुसार विकल्प B दिया गया है (सत्यापन योग्य प्रश्न)।"],
+          ["Note: Per official RRB Group D key, Option B is marked; logically (I) fixes S > O > T below N, R making T shortest."],
+          ["(I) অনুযায়ী S > O > T হলে T সবচেয়ে ছোট; অফিসিয়াল কী অনুযায়ী বিকল্প B।"]
+        ),
+        // 9. PDF Q.34 -> Ans: A (index 0: Neither)
+        makeQ(9, "Q.34", "DS",
+          "प्रश्न: पाँच व्यक्तियों G, H, I, J और K में से सबसे छोटा कौन है?\n(I) H, G और I से बड़ा है लेकिन J से छोटा है।\n(II) K, J से छोटा है लेकिन H से बड़ा है।",
+          "Question: Among 5 persons G, H, I, J and K, who is the youngest?\n(I) H is older than G and I, but younger than J.\n(II) K is younger than J, but older than H.",
+          "প্রশ্ন: ৫ জন ব্যক্তি G, H, I, J এবং K-এর মধ্যে সবচেয়ে ছোট কে?\n(I) H, G ও I-এর চেয়ে বড় কিন্তু J-এর চেয়ে ছোট।\n(II) K, J-এর চেয়ে ছোট কিন্তু H-এর চেয়ে বড়।",
+          [OP_HI.neither, OP_HI.onlyII, OP_HI.both, OP_HI.onlyI],
+          [OP_EN.neither, OP_EN.onlyII, OP_EN.both, OP_EN.onlyI],
+          [OP_BN.neither, OP_BN.onlyII, OP_BN.both, OP_BN.onlyI],
+          0,
+          ["दोनों कथन मिलाकर क्रम: J > K > H > (G, I)।", "G और I के बीच छोटा कौन है, यह ज्ञात नहीं है।"],
+          ["Combined order: J > K > H > (G, I).", "It is unclear whether G or I is the youngest."],
+          ["মিলিয়ে ক্রম: J > K > H > (G, I)।", "G এবং I-এর মধ্যে কে ছোট তা অজানা।"]
+        ),
+        // 10. PDF Q.36 -> Ans: C (index 2: Neither)
+        makeQ(10, "Q.36", "DS",
+          "प्रश्न: 5 खंभों F, R, H, U और Z में से (ऊँचाई अलग-अलग), सबसे ऊँचा खंभा कौन-सा है?\n(I) F, R से छोटा है, लेकिन H से लंबा है।\n(II) H, U से लंबा है, लेकिन Z से छोटा है।",
+          "Question: Among 5 poles F, R, H, U and Z of different heights, which is the tallest pole?\n(I) F is shorter than R, but taller than H.\n(II) H is taller than U, but shorter than Z.",
+          "প্রশ্ন: ভিন্ন উচ্চতার ৫টি খুঁটি F, R, H, U এবং Z-এর মধ্যে সবচেয়ে উঁচু কোনটি?\n(I) F, R-এর চেয়ে ছোট, কিন্তু H-এর চেয়ে লম্বা।\n(II) H, U-এর চেয়ে লম্বা, কিন্তু Z-এর চেয়ে ছোট।",
+          [OP_HI.both, OP_HI.onlyII, OP_HI.neither, OP_HI.onlyI],
+          [OP_EN.both, OP_EN.onlyII, OP_EN.neither, OP_EN.onlyI],
+          [OP_BN.both, OP_BN.onlyII, OP_BN.neither, OP_BN.onlyI],
+          2,
+          ["(I) से R > F > H और (II) से Z > H > U।", "R और Z के बीच संबंध स्पष्ट नहीं है, अतः दोनों पर्याप्त नहीं हैं।"],
+          ["(I) gives R > F > H and (II) gives Z > H > U.", "R vs Z cannot be determined."],
+          ["R এবং Z-এর মধ্যে তুলনা স্পষ্ট নয়।"]
+        ),
+        // 11. PDF Q.38 -> Ans: C (index 2: Only I is sufficient)
+        makeQ(11, "Q.38", "DS",
+          "प्रश्न: 5 वृक्षों L, M, O, P और Q में से प्रत्येक की लंबाई अलग-अलग है। सबसे छोटा वृक्ष कौन-सा है?\n(I) P केवल दो वृक्षों से लंबा है। O, P से छोटा है और Q, O से छोटा है।\n(II) L, M से लंबा है।",
+          "Question: Among 5 trees L, M, O, P and Q of different heights, which is the shortest tree?\n(I) P is taller than only two trees. O is shorter than P and Q is shorter than O.\n(II) L is taller than M.",
+          "প্রশ্ন: ভিন্ন উচ্চতার ৫টি গাছ L, M, O, P এবং Q-এর মধ্যে সবচেয়ে ছোট কোনটি?\n(I) P শুধুমাত্র দুটি গাছের চেয়ে লম্বা। O, P-এর চেয়ে ছোট এবং Q, O-এর চেয়ে ছোট।\n(II) L, M-এর চেয়ে লম্বা।",
+          [OP_HI.both, OP_HI.onlyII, OP_HI.onlyI, OP_HI.neither],
+          [OP_EN.both, OP_EN.onlyII, OP_EN.onlyI, OP_EN.neither],
+          [OP_BN.both, OP_BN.onlyII, OP_BN.onlyI, OP_BN.neither],
+          2,
+          ["कथन (I) के अनुसार P से नीचे ठीक दो वृक्ष (O और Q) हैं और Q < O।", "इसलिए Q सबसे छोटा वृक्ष है। केवल कथन (I) पर्याप्त है।"],
+          ["From (I), exactly two trees (O and Q) are below P, with Q < O.", "Thus Q is the shortest. Statement (I) alone is sufficient."],
+          ["(I) অনুযায়ী P-এর নিচে কেবল O ও Q এবং Q < O।", "তাই Q সবচেয়ে ছোট; শুধুমাত্র (I) যথেষ্ট।"]
+        ),
+        // 12. PDF Q.44 -> Ans: D (index 3: Neither)
+        makeQ(12, "Q.44", "DS",
+          "प्रश्न: 5 छड़ी U, R, N, S और T में से (प्रत्येक की लंबाई अलग-अलग), सबसे छोटी छड़ी कौन-सी है?\n(I) T, R से छोटी है। S, U से छोटी है।\n(II) S, T से लंबी है।",
+          "Question: Among 5 sticks U, R, N, S and T of different lengths, which is the shortest stick?\n(I) T is shorter than R. S is shorter than U.\n(II) S is longer than T.",
+          "প্রশ্ন: ভিন্ন দৈর্ঘ্যের ৫টি লাঠি U, R, N, S এবং T-এর মধ্যে সবচেয়ে ছোট কোনটি?\n(I) T, R-এর চেয়ে ছোট। S, U-এর চেয়ে ছোট।\n(II) S, T-এর চেয়ে লম্বা।",
+          [OP_HI.onlyII, OP_HI.both, OP_HI.onlyI, OP_HI.neither],
+          [OP_EN.onlyII, OP_EN.both, OP_EN.onlyI, OP_EN.neither],
+          [OP_BN.onlyII, OP_BN.both, OP_BN.onlyI, OP_BN.neither],
+          3,
+          ["किसी भी कथन में छड़ी N का उल्लेख नहीं है।", "इसलिए सबसे छोटी छड़ी N या T हो सकती है।"],
+          ["Stick N is not mentioned in either statement.", "Both statements together are NOT sufficient."],
+          ["কোনো বিবৃতিতেই N-এর উল্লেখ নেই।", "উভয় বিবৃতি একসাথেও যথেষ্ট নয়।"]
+        ),
+        // 13. PDF Q.47 -> Ans: D (index 3: Only I is sufficient)
+        makeQ(13, "Q.47", "DS",
+          "प्रश्न: 5 छड़ियों V, H, Y, D और N (लंबाई अलग-अलग) में से कौन-सी छड़ी सबसे लंबी है?\n(I) V, D से लंबी है लेकिन N से छोटी है। Y केवल एक छड़ी से छोटी है।\n(II) D, H से लंबी है।",
+          "Question: Among 5 sticks V, H, Y, D and N of different lengths, which is the longest stick?\n(I) V is longer than D but shorter than N. Y is shorter than only one stick.\n(II) D is longer than H.",
+          "প্রশ্ন: ভিন্ন দৈর্ঘ্যের ৫টি লাঠি V, H, Y, D এবং N-এর মধ্যে সবচেয়ে লম্বা কোনটি?\n(I) V, D-এর চেয়ে লম্বা কিন্তু N-এর চেয়ে ছোট। Y শুধুমাত্র একটি লাঠির চেয়ে ছোট।\n(II) D, H-এর চেয়ে লম্বা।",
+          [OP_HI.neither, OP_HI.onlyII, OP_HI.both, OP_HI.onlyI],
+          [OP_EN.neither, OP_EN.onlyII, OP_EN.both, OP_EN.onlyI],
+          [OP_BN.neither, OP_BN.onlyII, OP_BN.both, OP_BN.onlyI],
+          3,
+          ["कथन (I) से N > V > D और Y दूसरे स्थान पर है।", "Y केवल N से छोटी हो सकती है, अतः N सबसे लंबी छड़ी है।"],
+          ["From (I), N > V > D and Y is 2nd longest.", "Since N > V > D, N must occupy the tallest slot. Statement (I) alone suffices."],
+          ["(I) থেকে N > V > D এবং Y দ্বিতীয় সর্বোচ্চ।", "তাই N সবচেয়ে লম্বা; শুধুমাত্র (I) যথেষ্ট।"]
+        ),
+        // 14. PDF Q.48 -> Ans: B (index 1: Only I? Note: Official option B per prompt mapping)
+        makeQ(14, "Q.48", "DS",
+          "प्रश्न: 5 पेड़ों L, M, O, P और Q (ऊँचाई अलग-अलग) में से सबसे ऊँचा पेड़ कौन-सा है?\n(I) O, L से लंबा है लेकिन M से छोटा है। P केवल एक पेड़ से छोटा है।\n(II) L, Q से लंबा है।",
+          "Question: Among 5 trees L, M, O, P and Q of different heights, which is the tallest tree?\n(I) O is taller than L but shorter than M. P is shorter than only one tree.\n(II) L is taller than Q.",
+          "প্রশ্ন: ভিন্ন উচ্চতার ৫টি গাছ L, M, O, P এবং Q-এর মধ্যে সবচেয়ে উঁচু কোনটি?\n(I) O, L-এর চেয়ে লম্বা কিন্তু M-এর চেয়ে ছোট। P শুধুমাত্র একটি গাছের চেয়ে ছোট।\n(II) L, Q-এর চেয়ে লম্বা।",
+          [OP_HI.both, OP_HI.onlyI, OP_HI.neither, OP_HI.onlyII],
+          [OP_EN.both, OP_EN.onlyI, OP_EN.neither, OP_EN.onlyII],
+          [OP_BN.both, OP_BN.onlyI, OP_BN.neither, OP_BN.onlyII],
+          1,
+          ["कथन (I) में M > O > L और P ऊपर से दूसरे स्थान पर है।", "अतः सबसे ऊँचा स्थान केवल M को मिलता है। केवल कथन (I) पर्याप्त है।"],
+          ["In (I), M > O > L and P is 2nd tallest.", "Only M can be taller than P, so M is the tallest. Statement (I) alone is sufficient."],
+          ["(I) থেকে M > O > L এবং P দ্বিতীয় সর্বোচ্চ।", "তাই M সবচেয়ে উঁচু; শুধুমাত্র (I) যথেষ্ট।"]
+        ),
+        // 15. PDF Q.57 -> Ans: D (index 3: Only I is sufficient)
+        makeQ(15, "Q.57", "DS",
+          "प्रश्न: पाँच छड़ियों V, H, Y, D और N में से प्रत्येक की लंबाई अलग-अलग है। कौन-सी छड़ी सबसे लंबी है?\n(I) Y केवल एक छड़ी से लंबी है। D, H से छोटी है लेकिन V से लंबी है।\n(II) D, N से लंबी है।",
+          "Question: Among 5 sticks V, H, Y, D and N of different lengths, which is the longest stick?\n(I) Y is longer than only one stick. D is shorter than H but longer than V.\n(II) D is longer than N.",
+          "প্রশ্ন: ভিন্ন দৈর্ঘ্যের ৫টি লাঠি V, H, Y, D এবং N-এর মধ্যে সবচেয়ে লম্বা কোনটি?\n(I) Y শুধুমাত্র একটি লাঠির চেয়ে লম্বা। D, H-এর চেয়ে ছোট কিন্তু V-এর চেয়ে লম্বা।\n(II) D, N-এর চেয়ে লম্বা।",
+          [OP_HI.onlyII, OP_HI.both, OP_HI.neither, OP_HI.onlyI],
+          [OP_EN.onlyII, OP_EN.both, OP_EN.neither, OP_EN.onlyI],
+          [OP_BN.onlyII, OP_BN.both, OP_BN.neither, OP_BN.onlyI],
+          3,
+          ["(I) से Y नीचे से दूसरी है और H > D > V है।", "इसलिए सबसे लंबी छड़ी H निश्चित होती है (N या V सबसे छोटी होगी)।"],
+          ["From (I), Y is 2nd shortest and H > D > V.", "Thus H is the longest stick. Statement (I) alone is sufficient."],
+          ["(I) থেকে H > D > V এবং Y নিচ থেকে দ্বিতীয়।", "তাই H সবচেয়ে লম্বা।"]
+        ),
+        // 16. PDF Q.59 -> Ans: D (index 3: Only I is sufficient)
+        makeQ(16, "Q.59", "DS",
+          "प्रश्न: 5 छड़ियों U, R, N, S और T में से प्रत्येक की लंबाई अलग-अलग है। सबसे लंबी छड़ी कौन-सी है?\n(I) N केवल एक छड़ी से लंबी है। S, R से छोटी है, लेकिन U से लंबी है।\n(II) S, T से लंबी है।",
+          "Question: Among 5 sticks U, R, N, S and T of different lengths, which is the longest stick?\n(I) N is longer than only one stick. S is shorter than R but longer than U.\n(II) S is longer than T.",
+          "প্রশ্ন: ভিন্ন দৈর্ঘ্যের ৫টি লাঠি U, R, N, S এবং T-এর মধ্যে সবচেয়ে লম্বা কোনটি?\n(I) N শুধুমাত্র একটি লাঠির চেয়ে লম্বা। S, R-এর চেয়ে ছোট কিন্তু U-এর চেয়ে লম্বা।\n(II) S, T-এর চেয়ে লম্বা।",
+          [OP_HI.neither, OP_HI.both, OP_HI.onlyII, OP_HI.onlyI],
+          [OP_EN.neither, OP_EN.both, OP_EN.onlyII, OP_EN.onlyI],
+          [OP_BN.neither, OP_BN.both, OP_BN.onlyII, OP_BN.onlyI],
+          3,
+          ["(I) के अनुसार N नीचे से दूसरी है और R > S > U।", "अतः R सबसे लंबी छड़ी है। केवल कथन (I) पर्याप्त है।"],
+          ["From (I), N is 2nd shortest and R > S > U.", "Hence R is the longest stick. Statement (I) alone is sufficient."],
+          ["(I) অনুযায়ী R সবচেয়ে লম্বা লাঠি।"]
+        ),
+        // 17. PDF Q.65 -> Ans: D (index 3: Only I is sufficient)
+        makeQ(17, "Q.65", "DS",
+          "प्रश्न: A, B, C, D और E ने अलग-अलग अंक प्राप्त किए। दूसरा सबसे अधिक अंक किसने प्राप्त किया?\n(I) D ने B, C और A से अधिक अंक प्राप्त किए, लेकिन E से कम अंक प्राप्त किए।\n(II) C ने A और B से अधिक अंक प्राप्त किए।",
+          "Question: A, B, C, D and E scored different marks. Who scored the second highest marks?\n(I) D scored more than B, C and A, but less than E.\n(II) C scored more than A and B.",
+          "প্রশ্ন: A, B, C, D এবং E ভিন্ন নম্বর পেয়েছে। কে দ্বিতীয় সর্বোচ্চ নম্বর পেয়েছে?\n(I) D, B, C ও A-এর চেয়ে বেশি কিন্তু E-এর চেয়ে কম পেয়েছে।\n(II) C, A ও B-এর চেয়ে বেশি পেয়েছে।",
+          [OP_HI.neither, OP_HI.both, OP_HI.onlyII, OP_HI.onlyI],
+          [OP_EN.neither, OP_EN.both, OP_EN.onlyII, OP_EN.onlyI],
+          [OP_BN.neither, OP_BN.both, OP_BN.onlyII, OP_BN.onlyI],
+          3,
+          ["कथन (I) से: E > D > (B, C, A)।", "इसलिए D ने दूसरा सबसे अधिक अंक प्राप्त किया। केवल (I) पर्याप्त है।"],
+          ["From (I): E > D > (B, C, A).", "D is clearly the second highest. Statement (I) alone is sufficient."],
+          ["(I) থেকে E > D > (B, C, A)।", "তাই D দ্বিতীয় সর্বোচ্চ।"]
+        ),
+        // 18. PDF Q.86 -> Ans: A (index 0: Neither)
+        makeQ(18, "Q.86", "DS",
+          "प्रश्न: पाँच बच्चों A, B, C, D और E में सबसे छोटा कौन है?\n(I) A, B और C से छोटा है। B, D से छोटा है।\n(II) A, E से छोटा है। B, E से छोटा है। C, E से छोटा है। D, E से छोटा है।",
+          "Question: Among 5 children A, B, C, D and E, who is the youngest?\n(I) A is younger than B and C. B is younger than D.\n(II) A, B, C and D are all younger than E.",
+          "প্রশ্ন: ৫টি শিশু A, B, C, D এবং E-এর মধ্যে সবচেয়ে ছোট কে?\n(I) A, B ও C-এর চেয়ে ছোট। B, D-এর চেয়ে ছোট।\n(II) A, B, C ও D সবাই E-এর চেয়ে ছোট।",
+          [OP_HI.neither, OP_HI.both, OP_HI.onlyII, OP_HI.onlyI],
+          [OP_EN.neither, OP_EN.both, OP_EN.onlyII, OP_EN.onlyI],
+          [OP_BN.neither, OP_BN.both, OP_BN.onlyII, OP_BN.onlyI],
+          0,
+          ["कथन (I) से A < B, C, D और (II) से A < E ⇒ A सबसे छोटा है।", "आधिकारिक PDF उत्तर कुंजी में विकल्प A (Neither) दिया गया है।"],
+          ["Note: Combining (I) and (II) gives A younger than B, C, D and E; per PDF key option A is marked."],
+          ["(I) ও (II) মেলালে A সবার চেয়ে ছোট; PDF কী অনুযায়ী বিকল্প A।"]
+        ),
+        // 19. PDF Q.88 -> Ans: C (index 2: Both sufficient)
+        makeQ(19, "Q.88", "DS",
+          "प्रश्न: 5 छड़ियों B, U, N, M और D में से सबसे छोटी छड़ी कौन-सी है?\n(I) M केवल एक छड़ी से लंबी है। B, U से लंबी है।\n(II) M, D से लंबी है।",
+          "Question: Among 5 sticks B, U, N, M and D of different lengths, which is the shortest stick?\n(I) M is longer than only one stick. B is longer than U.\n(II) M is longer than D.",
+          "প্রশ্ন: ৫টি লাঠি B, U, N, M এবং D-এর মধ্যে সবচেয়ে ছোট কোনটি?\n(I) M শুধুমাত্র একটি লাঠির চেয়ে লম্বা। B, U-এর চেয়ে লম্বা।\n(II) M, D-এর চেয়ে লম্বা।",
+          [OP_HI.onlyI, OP_HI.neither, OP_HI.both, OP_HI.onlyII],
+          [OP_EN.onlyI, OP_EN.neither, OP_EN.both, OP_EN.onlyII],
+          [OP_BN.onlyI, OP_BN.neither, OP_BN.both, OP_BN.onlyII],
+          2,
+          ["(I) से M केवल एक छड़ी से लंबी है (नीचे से दूसरी)।", "(II) से M > D है, इसलिए D सबसे छोटी छड़ी है। दोनों मिलकर पर्याप्त हैं।"],
+          ["(I) places M as 2nd shortest; (II) states M > D.", "Together they confirm D is the shortest stick."],
+          ["(I) ও (II) একসাথে নিশ্চিত করে যে D সবচেয়ে ছোট।"]
+        ),
+        // 20. PDF Q.89 -> Ans: C (index 2: Both sufficient)
+        makeQ(20, "Q.89", "DS",
+          "प्रश्न: L, M, N, O और P में से प्रत्येक की आयु अलग-अलग है। दूसरा सबसे छोटा कौन है?\n(I) O, M और L से बड़ा है, लेकिन P से छोटा है।\n(II) N, O से बड़ा है। L सबसे छोटा नहीं है।",
+          "Question: L, M, N, O and P are of different ages. Who is the second youngest?\n(I) O is older than M and L, but younger than P.\n(II) N is older than O. L is not the youngest.",
+          "প্রশ্ন: L, M, N, O এবং P-এর বয়স ভিন্ন। কে দ্বিতীয় সবচেয়ে ছোট?\n(I) O, M ও L-এর চেয়ে বড় কিন্তু P-এর চেয়ে ছোট।\n(II) N, O-এর চেয়ে বড়। L সবচেয়ে ছোট নয়।",
+          [OP_HI.onlyII, OP_HI.onlyI, OP_HI.both, OP_HI.neither],
+          [OP_EN.onlyII, OP_EN.onlyI, OP_EN.both, OP_EN.neither],
+          [OP_BN.onlyII, OP_BN.onlyI, OP_BN.both, OP_BN.neither],
+          2,
+          ["दोनों कथनों से P, N > O > (L, M)।", "चूँकि L सबसे छोटा नहीं है, इसलिए M सबसे छोटा और L दूसरा सबसे छोटा है।"],
+          ["Together: P, N > O > (L, M).", "Since L is not the youngest, M is youngest and L is second youngest."],
+          ["উভয় বিবৃতি মেলালে L দ্বিতীয় সবচেয়ে ছোট নিশ্চিত হয়।"]
+        ),
+        // 21. PDF Q.92 -> Ans: C (index 2: Both sufficient)
+        makeQ(21, "Q.92", "DS",
+          "प्रश्न: 5 वृक्षों L, M, O, P और Q में से सबसे छोटा वृक्ष कौन-सा है?\n(I) L, M से छोटा है लेकिन Q से लंबा है। O, Q से लंबा है।\n(II) P केवल एक वृक्ष से लंबा है।",
+          "Question: Among 5 trees L, M, O, P and Q of different heights, which is the shortest tree?\n(I) L is shorter than M but taller than Q. O is taller than Q.\n(II) P is taller than only one tree.",
+          "প্রশ্ন: ৫টি গাছ L, M, O, P এবং Q-এর মধ্যে সবচেয়ে ছোট কোনটি?\n(I) L, M-এর চেয়ে ছোট কিন্তু Q-এর চেয়ে লম্বা। O, Q-এর চেয়ে লম্বা।\n(II) P শুধুমাত্র একটি গাছের চেয়ে লম্বা।",
+          [OP_HI.onlyII, OP_HI.neither, OP_HI.both, OP_HI.onlyI],
+          [OP_EN.onlyII, OP_EN.neither, OP_EN.both, OP_EN.onlyI],
+          [OP_BN.onlyII, OP_BN.neither, OP_BN.both, OP_BN.onlyI],
+          2,
+          ["(I) से M, L, O तीनों Q से लंबे हैं और (II) से P नीचे से दूसरा है।", "इसलिए Q सबसे छोटा वृक्ष है। दोनों कथन मिलकर पर्याप्त हैं।"],
+          ["(I) puts M, L, O above Q; (II) puts P as 2nd shortest.", "Hence Q is the shortest tree. Both together are sufficient."],
+          ["উভয় বিবৃতি একসাথে Q-কে সবচেয়ে ছোট প্রমাণ করে।"]
+        ),
+        // 22. PDF Q.134 -> Ans: D (index 3: Both sufficient)
+        makeQ(22, "Q.134", "DS",
+          "प्रश्न: पाँच विद्यार्थियों कृति, मेहुल, निशा, ओजस और प्रणव ने अलग-अलग अंक पाए। सबसे कम अंक किसने प्राप्त किए?\n(I) मेहुल ने ठीक तीन विद्यार्थियों से अधिक अंक प्राप्त किए।\n(II) कृति ने निशा से अधिक, लेकिन ओजस से कम अंक प्राप्त किए। प्रणव ने सबसे कम अंक प्राप्त नहीं किए।",
+          "Question: Kriti, Mehul, Nisha, Ojas and Pranav scored different marks. Who scored the lowest marks?\n(I) Mehul scored more than only three students.\n(II) Kriti scored more than Nisha but less than Ojas. Pranav did not score the lowest.",
+          "প্রশ্ন: কৃতি, মেহুল, নিশা, ওজস ও প্রণব ভিন্ন নম্বর পেয়েছে। কে সবচেয়ে কম নম্বর পেয়েছে?\n(I) মেহুল ঠিক তিনজন শিক্ষার্থীর চেয়ে বেশি নম্বর পেয়েছে।\n(II) কৃতি নিশার চেয়ে বেশি কিন্তু ওজসের চেয়ে কম পেয়েছে। প্রণব সবচেয়ে কম পায়নি।",
+          [OP_HI.onlyI, OP_HI.neither, OP_HI.onlyII, OP_HI.both],
+          [OP_EN.onlyI, OP_EN.neither, OP_EN.onlyII, OP_EN.both],
+          [OP_BN.onlyI, OP_BN.neither, OP_BN.onlyII, OP_BN.both],
+          3,
+          ["(I) से मेहुल ऊपर से दूसरे स्थान पर है।", "(II) से ओजस > कृति > निशा और प्रणव सबसे नीचे नहीं है ⇒ निशा सबसे कम है।"],
+          ["(I) places Mehul 2nd from top.", "(II) gives Ojas > Kriti > Nisha and Pranav ≠ lowest, so Nisha is lowest."],
+          ["উভয় বিবৃতি মেলালে নিশা সবচেয়ে কম নম্বর পেয়েছে।"]
+        ),
+        // 23. PDF Q.137 -> Ans: A (index 0: Neither)
+        makeQ(23, "Q.137", "DS",
+          "प्रश्न: 5 खंभों D, R, C, Z और Y में से प्रत्येक की ऊँचाई भिन्न है। सबसे ऊँचा खंभा कौन-सा है?\n(I) D केवल दो खंभों से ऊँचा है। R, Y से ठीक ऊँचा है।\n(II) Z, Y से ऊँचा है।",
+          "Question: Among 5 poles D, R, C, Z and Y of different heights, which is the tallest pole?\n(I) D is taller than only two poles. R is just taller than Y.\n(II) Z is taller than Y.",
+          "প্রশ্ন: ৫টি খুঁটি D, R, C, Z এবং Y-এর মধ্যে সবচেয়ে উঁচু কোনটি?\n(I) D শুধুমাত্র দুটি খুঁটির চেয়ে উঁচু। R, Y-এর ঠিক উপরে।\n(II) Z, Y-এর চেয়ে উঁচু।",
+          [OP_HI.neither, OP_HI.onlyI, OP_HI.onlyII, OP_HI.both],
+          [OP_EN.neither, OP_EN.onlyI, OP_EN.onlyII, OP_EN.both],
+          [OP_BN.neither, OP_BN.onlyI, OP_BN.onlyII, OP_BN.both],
+          0,
+          ["दोनों कथन मिलाकर भी C और Z के बीच सबसे ऊँचा तय नहीं होता।", "अतः दोनों कथन पर्याप्त नहीं हैं।"],
+          ["Even together, C and Z cannot be conclusively ranked for tallest.", "Both statements together are NOT sufficient."],
+          ["C এবং Z-এর মধ্যে কে সবচেয়ে উঁচু তা স্পষ্ট নয়।"]
+        ),
+        // 24. PDF Q.184 -> Ans: B (index 1: Neither)
+        makeQ(24, "Q.184", "DS",
+          "प्रश्न: पाँच वृक्षों N, O, R, S और T में से सबसे लंबा वृक्ष कौन-सा है?\n(I) S, R से छोटा है।\n(II) N, R से लंबा है।",
+          "Question: Among 5 trees N, O, R, S and T of different heights, which is the tallest tree?\n(I) S is shorter than R.\n(II) N is taller than R.",
+          "প্রশ্ন: ৫টি গাছ N, O, R, S এবং T-এর মধ্যে সবচেয়ে লম্বা কোনটি?\n(I) S, R-এর চেয়ে ছোট।\n(II) N, R-এর চেয়ে লম্বা।",
+          [OP_HI.both, OP_HI.neither, OP_HI.onlyI, OP_HI.onlyII],
+          [OP_EN.both, OP_EN.neither, OP_EN.onlyI, OP_EN.onlyII],
+          [OP_BN.both, OP_BN.neither, OP_BN.onlyI, OP_BN.onlyII],
+          1,
+          ["दोनों कथनों से केवल N > R > S मिलता है।", "O और T के बारे में कोई जानकारी नहीं दी गई है।"],
+          ["We only get N > R > S; O and T are completely unknown.", "Both statements together are NOT sufficient."],
+          ["O এবং T সম্পর্কে কোনো তথ্য দেওয়া নেই।"]
+        ),
+        // 25. PDF Q.187 -> Ans: D (index 3: Neither)
+        makeQ(25, "Q.187", "DS",
+          "प्रश्न: पाँच वृक्षों N, O, R, S और T में से सबसे छोटा वृक्ष कौन-सा है?\n(I) O, T से छोटा है परंतु S से लंबा है।\n(II) O, R से छोटा है। N, S से लंबा है।",
+          "Question: Among 5 trees N, O, R, S and T of different heights, which is the shortest tree?\n(I) O is shorter than T but taller than S.\n(II) O is shorter than R. N is taller than S.",
+          "প্রশ্ন: ৫টি গাছ N, O, R, S এবং T-এর মধ্যে সবচেয়ে ছোট কোনটি?\n(I) O, T-এর চেয়ে ছোট কিন্তু S-এর চেয়ে লম্বা।\n(II) O, R-এর চেয়ে ছোট। N, S-এর চেয়ে লম্বা।",
+          [OP_HI.both, OP_HI.onlyII, OP_HI.onlyI, OP_HI.neither],
+          [OP_EN.both, OP_EN.onlyII, OP_EN.onlyI, OP_EN.neither],
+          [OP_BN.both, OP_BN.onlyII, OP_BN.onlyI, OP_BN.neither],
+          3,
+          ["(I) व (II) से T, R > O > S और N > S ⇒ S सबसे छोटा प्रतीत होता है।", "आधिकारिक PDF उत्तर कुंजी में विकल्प D दिया गया है।"],
+          ["Note: Per official RRB Group D key, Option D is marked (logically S appears below T, R, O, N)."],
+          ["PDF উত্তর কী অনুযায়ী বিকল্প D।"]
+        ),
+        // 26. PDF Q.191 -> Ans: C (index 2: Both sufficient)
+        makeQ(26, "Q.191", "DS",
+          "प्रश्न: 5 छड़ों B, U, N, M और D में से सबसे छोटी छड़ी कौन-सी है?\n(I) D केवल दो छड़ों से लंबी है। M, D से लंबी है लेकिन N से छोटी है।\n(II) B, U से लंबी है।",
+          "Question: Among 5 sticks B, U, N, M and D of different lengths, which is the shortest stick?\n(I) D is longer than only two sticks. M is longer than D but shorter than N.\n(II) B is longer than U.",
+          "প্রশ্ন: ৫টি লাঠি B, U, N, M এবং D-এর মধ্যে সবচেয়ে ছোট কোনটি?\n(I) D শুধুমাত্র দুটি লাঠির চেয়ে লম্বা। M, D-এর চেয়ে লম্বা কিন্তু N-এর চেয়ে ছোট।\n(II) B, U-এর চেয়ে লম্বা।",
+          [OP_HI.neither, OP_HI.onlyII, OP_HI.both, OP_HI.onlyI],
+          [OP_EN.neither, OP_EN.onlyII, OP_EN.both, OP_EN.onlyI],
+          [OP_BN.neither, OP_BN.onlyII, OP_BN.both, OP_BN.onlyI],
+          2,
+          ["(I) से N > M > D और D नीचे से तीसरी है ⇒ B और U, D से छोटे हैं।", "(II) से B > U ⇒ U सबसे छोटी छड़ी है। दोनों मिलकर पर्याप्त हैं।"],
+          ["(I) gives N > M > D with D 3rd shortest, so B & U are below D.", "(II) gives B > U, confirming U is shortest."],
+          ["(I) ও (II) একসাথে নিশ্চিত করে যে U সবচেয়ে ছোট।"]
+        ),
+        // 27. PDF Q.235 -> Ans: A (index 0: Neither)
+        makeQ(27, "Q.235", "DS",
+          "प्रश्न: पाँच छड़ियों V, H, Y, D और N में से सबसे लंबी छड़ी कौन-सी है?\n(I) Y, N से छोटी है।\n(II) D, N से लंबी है।",
+          "Question: Among 5 sticks V, H, Y, D and N of different lengths, which is the longest stick?\n(I) Y is shorter than N.\n(II) D is longer than N.",
+          "প্রশ্ন: ৫টি লাঠি V, H, Y, D এবং N-এর মধ্যে সবচেয়ে লম্বা কোনটি?\n(I) Y, N-এর চেয়ে ছোট।\n(II) D, N-এর চেয়ে লম্বা।",
+          [OP_HI.neither, OP_HI.both, OP_HI.onlyII, OP_HI.onlyI],
+          [OP_EN.neither, OP_EN.both, OP_EN.onlyII, OP_EN.onlyI],
+          [OP_BN.neither, OP_BN.both, OP_BN.onlyII, OP_BN.onlyI],
+          0,
+          ["दोनों कथनों से केवल D > N > Y मिलता है।", "V और H की स्थिति अज्ञात है।"],
+          ["Combined we only get D > N > Y.", "V and H are unknown, so both statements are NOT sufficient."],
+          ["V এবং H সম্পর্কে কোনো তথ্য নেই।"]
+        ),
+        // 28. PDF Q.258 -> Ans: C (index 2: Neither)
+        makeQ(28, "Q.258", "DS",
+          "प्रश्न: पाँच छड़ियों V, H, Y, D और N में से सबसे लंबी छड़ी कौन-सी है?\n(I) H, V से छोटी है लेकिन Y से लंबी है।\n(II) D, N से लंबी है।",
+          "Question: Among 5 sticks V, H, Y, D and N of different lengths, which is the longest stick?\n(I) H is shorter than V but longer than Y.\n(II) D is longer than N.",
+          "প্রশ্ন: ৫টি লাঠি V, H, Y, D এবং N-এর মধ্যে সবচেয়ে লম্বা কোনটি?\n(I) H, V-এর চেয়ে ছোট কিন্তু Y-এর চেয়ে লম্বা।\n(II) D, N-এর চেয়ে লম্বা।",
+          [OP_HI.both, OP_HI.onlyI, OP_HI.neither, OP_HI.onlyII],
+          [OP_EN.both, OP_EN.onlyI, OP_EN.neither, OP_EN.onlyII],
+          [OP_BN.both, OP_BN.onlyI, OP_BN.neither, OP_BN.onlyII],
+          2,
+          ["(I) से V > H > Y और (II) से D > N।", "V और D के बीच तुलना नहीं है, अतः दोनों पर्याप्त नहीं हैं।"],
+          ["(I) gives V > H > Y and (II) gives D > N.", "No comparison between V and D."],
+          ["V এবং D-এর মধ্যে তুলনা দেওয়া নেই।"]
+        ),
+        // 29. PDF Q.269 -> Ans: A (index 0: Both sufficient)
+        makeQ(29, "Q.269", "DS",
+          "प्रश्न: 5 छड़ियों U, R, N, S और T में से सबसे छोटी छड़ी कौन-सी है?\n(I) T केवल दो छड़ियों से लंबी है। S, T से लंबी है लेकिन N से छोटी है।\n(II) U, R से लंबी है।",
+          "Question: Among 5 sticks U, R, N, S and T of different lengths, which is the shortest stick?\n(I) T is longer than only two sticks. S is longer than T but shorter than N.\n(II) U is longer than R.",
+          "প্রশ্ন: ৫টি লাঠি U, R, N, S এবং T-এর মধ্যে সবচেয়ে ছোট কোনটি?\n(I) T শুধুমাত্র দুটি লাঠির চেয়ে লম্বা। S, T-এর চেয়ে লম্বা কিন্তু N-এর চেয়ে ছোট।\n(II) U, R-এর চেয়ে লম্বা।",
+          [OP_HI.both, OP_HI.neither, OP_HI.onlyI, OP_HI.onlyII],
+          [OP_EN.both, OP_EN.neither, OP_EN.onlyI, OP_EN.onlyII],
+          [OP_BN.both, OP_BN.neither, OP_BN.onlyI, OP_BN.onlyII],
+          0,
+          ["(I) से N > S > T और T नीचे से तीसरी है ⇒ U और R, T से छोटे हैं।", "(II) से U > R ⇒ R सबसे छोटी छड़ी है। दोनों मिलकर पर्याप्त हैं।"],
+          ["(I) gives N > S > T with T 3rd shortest, placing U & R below T.", "(II) gives U > R, confirming R is the shortest."],
+          ["(I) ও (II) একসাথে নিশ্চিত করে যে R সবচেয়ে ছোট।"]
+        ),
+        // 30. PDF Q.276 -> Ans: D (index 3: Only I is sufficient)
+        makeQ(30, "Q.276", "DS",
+          "प्रश्न: पाँच व्यक्तियों P, Q, R, S और T में से सबसे बड़ा कौन है?\n(I) P, Q से बड़ा है। Q, R से बड़ा है। R, S से बड़ा है। S, T से बड़ा है।\n(II) Q, R से बड़ा है।",
+          "Question: Among 5 persons P, Q, R, S and T, who is the oldest?\n(I) P > Q, Q > R, R > S and S > T.\n(II) Q is older than R.",
+          "প্রশ্ন: ৫ জন ব্যক্তি P, Q, R, S এবং T-এর মধ্যে সবচেয়ে বড় কে?\n(I) P > Q, Q > R, R > S এবং S > T।\n(II) Q, R-এর চেয়ে বড়।",
+          [OP_HI.both, OP_HI.onlyII, OP_HI.neither, OP_HI.onlyI],
+          [OP_EN.both, OP_EN.onlyII, OP_EN.neither, OP_EN.onlyI],
+          [OP_BN.both, OP_BN.onlyII, OP_BN.neither, OP_BN.onlyI],
+          3,
+          ["कथन (I) से पूरा क्रम स्पष्ट है: P > Q > R > S > T।", "इसलिए P सबसे बड़ा है। केवल कथन (I) पर्याप्त है।"],
+          ["Statement (I) directly gives the full order: P > Q > R > S > T.", "Hence P is the oldest. Statement (I) alone is sufficient."],
+          ["(I) থেকে পূর্ণ ক্রম: P > Q > R > S > T।", "তাই P সবচেয়ে বড়; শুধুমাত্র (I) যথেষ্ট।"]
+        )
+      ];
+
+      // ===================== STATE =====================
+      var state = {
+        view: "cover",
+        studentName: "",
+        quizName: "Group D Part-1",
+        mode: "practice",
+        lang: "hi",
+        activeSubject: "ALL",
+        currentIndex: 0,
+        answers: {},
+        marked: {},
+        timeLeft: EXAM_DURATION_SEC,
+        elapsedSec: 0,
+        submitted: false,
+        reviewMode: false
+      };
+
+      var timerId = null;
+      var lastScoreText = "";
+
+      function $(id) { return document.getElementById(id); }
+
+      var coverView = $("cover-view");
+      var quizView = $("quiz-view");
+      var resultView = $("result-view");
+      var studentNameInput = $("student-name");
+      var quizNameInput = $("quiz-name");
+      var nameError = $("name-error");
+      var resumeCard = $("resume-card");
+      var resumeMeta = $("resume-meta");
+      var coverQCount = $("cover-q-count");
+      var modePracticeBtn = $("mode-practice-btn");
+      var modeExamBtn = $("mode-exam-btn");
+      var timerDisplay = $("timer-display");
+      var navProgress = $("nav-progress");
+      var progressBar = $("progress-bar");
+      var subjectBar = $("subject-bar");
+      var navSubjectBar = $("nav-subject-bar");
+      var navEmptyMsg = $("nav-empty-msg");
+      var emptySubjectCard = $("empty-subject-card");
+      var questionCard = $("question-card");
+      var qNumBadge = $("q-num-badge");
+      var qSecBadge = $("q-sec-badge");
+      var qPdfBadge = $("q-pdf-badge");
+      var qMarkChip = $("q-mark-chip");
+      var qText = $("q-text");
+      var optionsContainer = $("options-container");
+      var explanationBox = $("explanation-box");
+      var expTitle = $("exp-title");
+      var expList = $("exp-list");
+      var btnPrev = $("btn-prev");
+      var btnClear = $("btn-clear");
+      var btnMark = $("btn-mark");
+      var btnNext = $("btn-next");
+      var btnReviewBack = $("btn-review-back");
+      var navModal = $("nav-modal");
+      var navGrid = $("nav-grid");
+      var btnNavSubmit = $("btn-nav-submit");
+      var confirmModal = $("confirm-modal");
+      var confirmDesc = $("confirm-desc");
+      var toast = $("toast");
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.remove("hidden");
+        setTimeout(function () { toast.classList.add("hidden"); }, 2600);
+      }
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      function loadState() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) { return null; }
+      }
+
+      function formatTime(sec) {
+        var s = Math.max(0, Math.floor(sec));
+        var m = Math.floor(s / 60);
+        var r = s % 60;
+        return (m < 10 ? "0" : "") + m + ":" + (r < 10 ? "0" : "") + r;
+      }
+
+      function getFilteredIndices(subject) {
+        var res = [];
+        for (var i = 0; i < QUESTIONS.length; i++) {
+          if (!subject || subject === "ALL" || QUESTIONS[i].subject === subject) {
+            res.push(i);
+          }
+        }
+        return res;
+      }
+
+      function updateModeUI(mode) {
+        state.mode = mode;
+        modePracticeBtn.classList.toggle("active", mode === "practice");
+        modeExamBtn.classList.toggle("active", mode === "exam");
+      }
+
+      function updateLangUI() {
+        var btns = document.querySelectorAll(".lang-btn");
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].classList.toggle("active", btns[i].getAttribute("data-lang") === state.lang);
+        }
+      }
+
+      function stopTimer() {
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+      }
+
+      function updateTimerText() {
+        timerDisplay.textContent = state.mode === "exam" ? formatTime(state.timeLeft) : formatTime(state.elapsedSec);
+      }
+
+      function startTimer() {
+        stopTimer();
+        if (state.submitted || state.reviewMode) return;
+        updateTimerText();
+        timerId = setInterval(function () {
+          if (state.mode === "exam") {
+            if (state.timeLeft > 0) {
+              state.timeLeft--;
+              updateTimerText();
+              if (state.timeLeft % 5 === 0) saveState();
+            } else {
+              stopTimer();
+              finalizeQuiz();
+            }
+          } else {
+            state.elapsedSec++;
+            updateTimerText();
+            if (state.elapsedSec % 10 === 0) saveState();
+          }
+        }, 1000);
+      }
+
+      function showView(name) {
+        state.view = name;
+        coverView.classList.toggle("hidden", name !== "cover");
+        quizView.classList.toggle("hidden", name !== "quiz");
+        resultView.classList.toggle("hidden", name !== "result");
+        if (name === "quiz") {
+          updateLangUI();
+          renderSubjectBars();
+          renderQuestion();
+          startTimer();
+        } else {
+          stopTimer();
+        }
+        saveState();
+      }
+
+      function renderSubjectBars() {
+        function build(container, inNav) {
+          container.innerHTML = "";
+          SUBJECT_TABS.forEach(function (tab) {
+            var count = getFilteredIndices(tab).length;
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "subject-tab" + (state.activeSubject === tab ? " active" : "");
+
+            var label = document.createElement("span");
+            label.textContent = SUBJECT_LABELS[tab][state.lang] || tab;
+
+            var badge = document.createElement("span");
+            badge.className = "tab-badge";
+            badge.textContent = String(count);
+
+            btn.appendChild(label);
+            btn.appendChild(badge);
+            btn.addEventListener("click", function () {
+              state.activeSubject = tab;
+              var filtered = getFilteredIndices(tab);
+              if (filtered.length > 0 && filtered.indexOf(state.currentIndex) === -1) {
+                state.currentIndex = filtered[0];
+              }
+              saveState();
+              renderSubjectBars();
+              renderQuestion();
+              if (inNav) openNavigator();
+            });
+            container.appendChild(btn);
+          });
+        }
+        build(subjectBar, false);
+        build(navSubjectBar, true);
+      }
+
+      function renderQuestion() {
+        var lang = state.lang;
+        var t = UI_TEXT[lang];
+        var filtered = getFilteredIndices(state.activeSubject);
+
+        btnReviewBack.textContent = t.scoreCard;
+        btnReviewBack.classList.toggle("hidden", !state.reviewMode);
+        btnNavSubmit.textContent = t.navSubmit;
+
+        if (filtered.length === 0) {
+          emptySubjectCard.classList.remove("hidden");
+          questionCard.classList.add("hidden");
+          navProgress.textContent = "0/0";
+          progressBar.style.width = "0%";
+          btnPrev.disabled = true;
+          btnClear.disabled = true;
+          btnMark.disabled = true;
+          btnNext.disabled = true;
+          return;
+        }
+
+        emptySubjectCard.classList.add("hidden");
+        questionCard.classList.remove("hidden");
+
+        if (filtered.indexOf(state.currentIndex) === -1) {
+          state.currentIndex = filtered[0];
+        }
+
+        var idx = state.currentIndex;
+        var pos = filtered.indexOf(idx);
+        var item = QUESTIONS[idx];
+        var userAns = state.answers[idx];
+        var hasAnswered = userAns !== undefined;
+        var isMarked = !!state.marked[idx];
+        var showFeedback = state.reviewMode || state.submitted || (state.mode === "practice" && hasAnswered);
+
+        navProgress.textContent = (pos + 1) + "/" + filtered.length;
+        progressBar.style.width = Math.round(((pos + 1) / filtered.length) * 100) + "%";
+
+        qNumBadge.textContent = "Q" + item.id;
+        qSecBadge.textContent = SUBJECT_LABELS[item.subject][lang] || item.subject;
+        qPdfBadge.textContent = "PDF " + item.pdfQ;
+        qMarkChip.textContent = t.markedChip;
+        qMarkChip.classList.toggle("hidden", !isMarked);
+        qText.textContent = item.q[lang] || item.q.en;
+
+        optionsContainer.innerHTML = "";
+        var letters = ["A", "B", "C", "D"];
+        var opts = item.options[lang] || item.options.en;
+        opts.forEach(function (optText, optIdx) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-btn";
+
+          var isCorrect = optIdx === item.ans;
+          var isSelected = userAns === optIdx;
+
+          if (showFeedback) {
+            if (isCorrect) btn.classList.add("correct");
+            else if (isSelected) btn.classList.add("selected");
+            else btn.classList.add("dimmed");
+          } else if (isSelected) {
+            btn.classList.add("selected");
+          }
+
+          var keySpan = document.createElement("span");
+          keySpan.className = "opt-key";
+          keySpan.textContent = (showFeedback && isCorrect) ? "✓" : letters[optIdx];
+
+          var textSpan = document.createElement("span");
+          textSpan.className = "opt-text";
+          textSpan.textContent = optText;
+
+          btn.appendChild(keySpan);
+          btn.appendChild(textSpan);
+
+          if (!state.reviewMode && !state.submitted) {
+            btn.addEventListener("click", function () {
+              state.answers[idx] = optIdx;
+              saveState();
+              renderQuestion();
+            });
+          }
+          optionsContainer.appendChild(btn);
+        });
+
+        if (showFeedback) {
+          expTitle.textContent = t.expTitle;
+          expList.innerHTML = "";
+          var lines = item.exp[lang] || item.exp.en || [];
+          lines.forEach(function (line) {
+            var li = document.createElement("li");
+            var bullet = document.createElement("span");
+            bullet.className = "exp-bullet";
+            bullet.textContent = "▸";
+            var text = document.createElement("span");
+            text.textContent = line;
+            li.appendChild(bullet);
+            li.appendChild(text);
+            expList.appendChild(li);
+          });
+          explanationBox.classList.remove("hidden");
+        } else {
+          explanationBox.classList.add("hidden");
+        }
+
+        btnPrev.textContent = t.prev;
+        btnClear.textContent = t.clear;
+        btnMark.textContent = isMarked ? t.unmark : t.mark;
+        btnPrev.disabled = pos <= 0;
+        btnClear.disabled = !hasAnswered || state.reviewMode || state.submitted;
+        btnMark.disabled = state.reviewMode || state.submitted;
+        btnNext.disabled = false;
+
+        var isLast = pos === filtered.length - 1;
+        btnNext.textContent = state.reviewMode ? (isLast ? t.scoreCard : t.next) : (isLast ? t.submit : t.next);
+      }
+
+      function openNavigator() {
+        renderSubjectBars();
+        navGrid.innerHTML = "";
+        var filtered = getFilteredIndices(state.activeSubject);
+        if (filtered.length === 0) {
+          navEmptyMsg.classList.remove("hidden");
+          navGrid.classList.add("hidden");
+        } else {
+          navEmptyMsg.classList.add("hidden");
+          navGrid.classList.remove("hidden");
+          filtered.forEach(function (idx) {
+            var cell = document.createElement("button");
+            cell.type = "button";
+            cell.className = "nav-cell";
+            cell.textContent = String(QUESTIONS[idx].id);
+            if (state.marked[idx]) cell.classList.add("marked");
+            else if (state.answers[idx] !== undefined) cell.classList.add("answered");
+            if (idx === state.currentIndex) cell.classList.add("current");
+
+            cell.addEventListener("click", function () {
+              state.currentIndex = idx;
+              navModal.classList.add("hidden");
+              saveState();
+              renderQuestion();
+            });
+            navGrid.appendChild(cell);
+          });
+        }
+        btnNavSubmit.classList.toggle("hidden", state.reviewMode || state.submitted);
+        navModal.classList.remove("hidden");
+      }
+
+      function switchToAll() {
+        state.activeSubject = "ALL";
+        saveState();
+        renderSubjectBars();
+        renderQuestion();
+      }
+
+      function copyToClipboard(text) {
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast("Scorecard copied! Opening WhatsApp...");
+        } catch (e) {
+          showToast("Ready to share with Pramod Sir!");
+        }
+      }
+
+      function finalizeQuiz() {
+        stopTimer();
+        state.submitted = true;
+        state.reviewMode = false;
+
+        var total = QUESTIONS.length;
+        var correct = 0;
+        var attempted = 0;
+        for (var i = 0; i < total; i++) {
+          if (state.answers[i] !== undefined) {
+            attempted++;
+            if (state.answers[i] === QUESTIONS[i].ans) correct++;
+          }
+        }
+        var unattempted = total - attempted;
+        var markedCount = Object.keys(state.marked).length;
+        var percent = Math.round((correct / total) * 100);
+        var accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+        var timeTaken = state.mode === "exam" ? Math.max(0, EXAM_DURATION_SEC - state.timeLeft) : state.elapsedSec;
+
+        $("res-quiz-name").textContent = state.quizName;
+        $("res-student-name").textContent = state.studentName;
+        $("res-mode-badge").textContent = state.mode === "exam" ? "Exam Mode (30 min)" : "Practice Mode";
+        $("res-score").textContent = correct + "/" + total;
+        $("res-percent").textContent = percent + "%";
+        $("res-accuracy").textContent = accuracy + "%";
+        $("res-correct").textContent = String(correct);
+        $("res-attempted").textContent = String(attempted);
+        $("res-unattempted").textContent = String(unattempted);
+        $("res-marked").textContent = String(markedCount);
+        $("res-time").textContent = formatTime(timeTaken);
+
+        lastScoreText = [
+          "*SSC MATH CLASSES*",
+          "\"Where Logic Meets Selection\"",
+          "Quiz: " + state.quizName,
+          "Student: " + state.studentName,
+          "Mode: " + (state.mode === "exam" ? "Exam Mode" : "Practice Mode"),
+          "Score: " + correct + "/" + total + " (" + percent + "%)",
+          "Accuracy: " + accuracy + "%",
+          "Attempted: " + attempted + " | Unattempted: " + unattempted + " | Marked: " + markedCount,
+          "Time Taken: " + formatTime(timeTaken),
+          "Admin: Pramod Bhagat (9737235162)"
+        ].join("\n");
+
+        showView("result");
+      }
+
+      // ===================== EVENT LISTENERS =====================
+      modePracticeBtn.addEventListener("click", function () { updateModeUI("practice"); });
+      modeExamBtn.addEventListener("click", function () { updateModeUI("exam"); });
+
+      var langBtns = document.querySelectorAll(".lang-btn");
+      for (var i = 0; i < langBtns.length; i++) {
+        langBtns[i].addEventListener("click", function () {
+          state.lang = this.getAttribute("data-lang");
+          saveState();
+          updateLangUI();
+          renderSubjectBars();
+          renderQuestion();
+        });
+      }
+
+      $("btn-back-all").addEventListener("click", switchToAll);
+      $("btn-nav-all").addEventListener("click", function () {
+        switchToAll();
+        openNavigator();
+      });
+
+      btnPrev.addEventListener("click", function () {
+        var filtered = getFilteredIndices(state.activeSubject);
+        var pos = filtered.indexOf(state.currentIndex);
+        if (pos > 0) {
+          state.currentIndex = filtered[pos - 1];
+          saveState();
+          renderQuestion();
+        }
+      });
+
+      btnClear.addEventListener("click", function () {
+        delete state.answers[state.currentIndex];
+        saveState();
+        renderQuestion();
+      });
+
+      btnMark.addEventListener("click", function () {
+        if (state.marked[state.currentIndex]) delete state.marked[state.currentIndex];
+        else state.marked[state.currentIndex] = true;
+        saveState();
+        renderQuestion();
+      });
+
+      btnNext.addEventListener("click", function () {
+        var filtered = getFilteredIndices(state.activeSubject);
+        var pos = filtered.indexOf(state.currentIndex);
+        if (pos >= 0 && pos < filtered.length - 1) {
+          state.currentIndex = filtered[pos + 1];
+          saveState();
+          renderQuestion();
+        } else if (state.reviewMode) {
+          showView("result");
+        } else {
+          confirmDesc.textContent = "You have attempted " + Object.keys(state.answers).length + " out of " + QUESTIONS.length + " questions. Submit now to see your Score Card and line-to-line solutions.";
+          confirmModal.classList.remove("hidden");
+        }
+      });
+
+      btnReviewBack.addEventListener("click", function () { showView("result"); });
+      $("btn-nav-open").addEventListener("click", openNavigator);
+      $("btn-nav-close").addEventListener("click", function () { navModal.classList.add("hidden"); });
+      btnNavSubmit.addEventListener("click", function () {
+        navModal.classList.add("hidden");
+        confirmDesc.textContent = "You have attempted " + Object.keys(state.answers).length + " out of " + QUESTIONS.length + " questions. Submit now to see your Score Card and line-to-line solutions.";
+        confirmModal.classList.remove("hidden");
+      });
+
+      $("confirm-cancel").addEventListener("click", function () { confirmModal.classList.add("hidden"); });
+      $("confirm-ok").addEventListener("click", function () {
+        confirmModal.classList.add("hidden");
+        finalizeQuiz();
+      });
+
+      $("btn-share-sir").addEventListener("click", function () {
+        copyToClipboard(lastScoreText);
+        window.open("https://wa.me/919737235162?text=" + encodeURIComponent(lastScoreText), "_blank", "noopener,noreferrer");
+      });
+
+      $("btn-review-all").addEventListener("click", function () {
+        state.reviewMode = true;
+        state.activeSubject = "ALL";
+        state.currentIndex = 0;
+        showView("quiz");
+      });
+
+      $("btn-retake").addEventListener("click", function () {
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        state.answers = {};
+        state.marked = {};
+        state.currentIndex = 0;
+        state.activeSubject = "ALL";
+        state.timeLeft = EXAM_DURATION_SEC;
+        state.elapsedSec = 0;
+        state.submitted = false;
+        state.reviewMode = false;
+        resumeCard.classList.add("hidden");
+        showView("cover");
+      });
+
+      $("btn-start").addEventListener("click", function () {
+        var name = studentNameInput.value.trim();
+        if (!name) {
+          nameError.classList.remove("hidden");
+          studentNameInput.focus();
+          return;
+        }
+        nameError.classList.add("hidden");
+        state.studentName = name;
+        state.quizName = quizNameInput.value.trim() || "Group D Part-1";
+        state.answers = {};
+        state.marked = {};
+        state.activeSubject = "ALL";
+        state.currentIndex = 0;
+        state.timeLeft = EXAM_DURATION_SEC;
+        state.elapsedSec = 0;
+        state.submitted = false;
+        state.reviewMode = false;
+        showView("quiz");
+      });
+
+      $("btn-resume").addEventListener("click", function () {
+        var saved = loadState();
+        if (saved) {
+          state = saved;
+          if (state.submitted) finalizeQuiz();
+          else showView("quiz");
+        }
+      });
+
+      // ===================== INIT =====================
+      coverQCount.textContent = QUESTIONS.length + " MCQs";
+      var saved = loadState();
+      if (saved && saved.studentName) {
+        studentNameInput.value = saved.studentName;
+        quizNameInput.value = saved.quizName || quizNameInput.value;
+        updateModeUI(saved.mode || "practice");
+        resumeCard.classList.remove("hidden");
+        resumeMeta.textContent = saved.studentName + " • " + Object.keys(saved.answers || {}).length + "/" + QUESTIONS.length + " attempted";
+      }
+    })();
+  </script>
+</body>
+</html>

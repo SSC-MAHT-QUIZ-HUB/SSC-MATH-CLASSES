@@ -1,0 +1,2141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Group D Part-2 — SSC MATH CLASSES</title>
+  <style>
+    :root {
+      --bg-deep: #070d1a;
+      --bg-card: #0f172a;
+      --bg-elevated: #162036;
+      --border: #24324d;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --emerald: #10b981;
+      --emerald-light: #34d399;
+      --emerald-bg: rgba(16, 185, 129, 0.14);
+      --indigo: #6366f1;
+      --indigo-bg: rgba(99, 102, 241, 0.16);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.16);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100dvh;
+      width: 100%;
+      overflow: hidden;
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", "Noto Sans Bengali", Arial, sans-serif;
+    }
+
+    .app-shell {
+      height: 100dvh;
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(160deg, #091022 0%, #0f172a 55%, #07121e 100%);
+      padding-top: var(--safe-top);
+      padding-bottom: var(--safe-bottom);
+      padding-left: var(--safe-left);
+      padding-right: var(--safe-right);
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.55);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hidden { display: none !important; }
+
+    .scroll-area {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 16px;
+    }
+
+    .scroll-area::-webkit-scrollbar,
+    .tabs-bar::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    .scroll-area::-webkit-scrollbar-thumb,
+    .tabs-bar::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.35);
+      border-radius: 999px;
+    }
+
+    /* ================= COVER VIEW ================= */
+    .cover-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+      padding: 24px 18px;
+    }
+
+    .cover-center {
+      width: 100%;
+      max-width: 480px;
+      margin: auto;
+    }
+
+    .brand-block {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .brand-logo {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 12px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #34d399, #059669);
+      color: #052e16;
+      font-size: 24px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .brand-tagline {
+      margin: 6px 0 0;
+      color: #fbbf24;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .brand-admin {
+      margin: 6px 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .resume-card {
+      background: var(--emerald-bg);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .cover-card {
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .field-group { margin-bottom: 14px; }
+
+    .field-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #070d1a;
+      border: 1px solid #334155;
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .text-input:focus {
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+    }
+
+    .error-msg {
+      color: #fb7185;
+      font-size: 12px;
+      margin-top: 5px;
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .mode-btn {
+      text-align: left;
+      padding: 12px;
+      border-radius: 14px;
+      border: 2px solid #2b3b5a;
+      background: #070d1a;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .mode-btn.active {
+      border-color: var(--emerald);
+      background: var(--emerald-bg);
+    }
+
+    .mode-btn-title {
+      font-size: 14px;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .mode-btn-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.35;
+      display: block;
+    }
+
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      background: linear-gradient(135deg, #10b981, #0d9488);
+      color: #052e16;
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.28);
+      margin-top: 6px;
+      transition: transform 0.12s;
+    }
+
+    .btn-primary:active { transform: scale(0.98); }
+
+    .btn-sm {
+      border: none;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      background: var(--emerald);
+      color: #052e16;
+      white-space: nowrap;
+    }
+
+    .cover-meta {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .cover-footer {
+      text-align: center;
+      padding-top: 14px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .cover-footer a {
+      color: #fbbf24;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    /* ================= QUIZ VIEW ================= */
+    .quiz-header {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      background: rgba(15, 23, 42, 0.96);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .lang-group {
+      display: inline-flex;
+      background: #070d1a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: var(--emerald);
+      color: #052e16;
+    }
+
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 10px;
+      background: var(--indigo-bg);
+      border: 1px solid rgba(99, 102, 241, 0.45);
+      color: #c7d2fe;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-trigger {
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #f8fafc;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .review-back-btn {
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      background: var(--amber-bg);
+      color: #fcd34d;
+      border-radius: 10px;
+      padding: 6px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .progress-track {
+      flex-shrink: 0;
+      height: 4px;
+      width: 100%;
+      background: #0b1220;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 3%;
+      background: linear-gradient(90deg, #10b981, #2dd4bf);
+      transition: width 0.25s ease;
+    }
+
+    .tabs-bar {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      background: rgba(15, 23, 42, 0.85);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+    }
+
+    .subject-tab {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: #070d1a;
+      color: #cbd5e1;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .subject-tab.active {
+      background: var(--emerald);
+      border-color: var(--emerald-light);
+      color: #052e16;
+    }
+
+    .tab-badge {
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 800;
+      background: #1e293b;
+      color: #e2e8f0;
+    }
+
+    .subject-tab.active .tab-badge {
+      background: rgba(5, 46, 22, 0.2);
+      color: #052e16;
+    }
+
+    .q-card {
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+    }
+
+    .empty-state h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      color: #fff;
+    }
+
+    .empty-state p {
+      margin: 0 0 16px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .pill-q {
+      background: var(--indigo-bg);
+      color: #c7d2fe;
+      border: 1px solid rgba(99, 102, 241, 0.35);
+    }
+
+    .pill-sec {
+      background: #1e293b;
+      color: #cbd5e1;
+    }
+
+    .pill-pdf {
+      background: rgba(148, 163, 184, 0.14);
+      color: #94a3b8;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .pill-mark {
+      background: var(--amber-bg);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+
+    .q-title {
+      margin: 0 0 16px;
+      font-size: 15.5px;
+      line-height: 1.58;
+      font-weight: 600;
+      color: #ffffff;
+      white-space: pre-line;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #070d1a;
+      color: #e2e8f0;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .opt-btn:hover { border-color: #475569; }
+
+    .opt-btn.selected {
+      border-color: #818cf8;
+      background: var(--indigo-bg);
+      color: #ffffff;
+    }
+
+    .opt-btn.correct {
+      border-color: var(--emerald);
+      background: var(--emerald-bg);
+      color: #ecfdf5;
+    }
+
+    .opt-btn.dimmed { opacity: 0.65; }
+
+    .opt-key {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #e2e8f0;
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .opt-btn.selected .opt-key {
+      background: var(--indigo);
+      border-color: #818cf8;
+      color: #fff;
+    }
+
+    .opt-btn.correct .opt-key {
+      background: var(--emerald);
+      border-color: var(--emerald-light);
+      color: #052e16;
+    }
+
+    .opt-text {
+      font-size: 14px;
+      line-height: 1.45;
+      padding-top: 2px;
+    }
+
+    .exp-box {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--emerald-bg);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+    }
+
+    .exp-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--emerald-light);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+
+    .exp-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: var(--emerald);
+      color: #052e16;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .exp-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .exp-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: #e2e8f0;
+    }
+
+    .exp-bullet {
+      color: var(--emerald-light);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .quiz-footer {
+      flex-shrink: 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      padding: 10px 12px;
+      background: rgba(15, 23, 42, 0.98);
+      border-top: 1px solid var(--border);
+    }
+
+    .foot-btn {
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #f8fafc;
+      border-radius: 11px;
+      padding: 11px 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .foot-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .foot-btn.mark {
+      background: var(--amber-bg);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fcd34d;
+    }
+
+    .foot-btn.next {
+      background: var(--emerald);
+      border-color: var(--emerald-light);
+      color: #052e16;
+      font-weight: 800;
+    }
+
+    /* ================= RESULT VIEW ================= */
+    .result-card {
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .score-ring {
+      width: 112px;
+      height: 112px;
+      margin: 16px auto;
+      border-radius: 999px;
+      background: #070d1a;
+      border: 5px solid var(--emerald);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.25);
+    }
+
+    .score-big {
+      font-size: 22px;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .score-sub {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--emerald-light);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      text-align: left;
+      margin-top: 14px;
+    }
+
+    .stat-box {
+      background: #070d1a;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+
+    .stat-label {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .stat-val {
+      font-size: 17px;
+      font-weight: 800;
+      margin-top: 2px;
+      color: #fff;
+    }
+
+    .actions-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-bottom: 20px;
+    }
+
+    .action-btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 13px 14px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-wa-group { background: #16a34a; color: #ffffff; }
+    .btn-wa-sir { background: #0d9488; color: #ffffff; }
+    .btn-review { background: #4f46e5; color: #ffffff; }
+
+    .action-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-help {
+      background: #0f172a;
+      border: 1px solid #334155;
+      color: #fbbf24;
+    }
+
+    .btn-retake {
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #f8fafc;
+    }
+
+    .toast-msg {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #10b981;
+      color: #052e16;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      z-index: 90;
+    }
+
+    /* ================= MODALS ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(7, 13, 26, 0.84);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .modal-backdrop.center {
+      align-items: center;
+      padding: 16px;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 480px;
+      max-height: 82dvh;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 22px 22px 0 0;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 360px;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 20px;
+      padding: 18px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-close {
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: #1e293b;
+      color: #e2e8f0;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 0;
+      font-size: 11px;
+      color: #cbd5e1;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      padding: 12px 0;
+      overflow-y: auto;
+    }
+
+    .nav-cell {
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #e2e8f0;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .nav-cell.answered {
+      background: var(--emerald);
+      border-color: var(--emerald-light);
+      color: #052e16;
+    }
+
+    .nav-cell.marked {
+      background: var(--amber);
+      border-color: #fbbf24;
+      color: #451a03;
+    }
+
+    .nav-cell.current {
+      outline: 2px solid #818cf8;
+      outline-offset: 2px;
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop { align-items: center; padding: 16px; }
+      .modal-sheet { border-radius: 22px; }
+      .stats-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div id="app" class="app-shell">
+
+    <!-- ===================== COVER PAGE (NO LANGUAGE SELECTOR) ===================== -->
+    <section id="cover-view" class="cover-wrap">
+      <div class="cover-center">
+        <div class="brand-block">
+          <div class="brand-logo">SM</div>
+          <h1 class="brand-title">SSC MATH CLASSES</h1>
+          <p class="brand-tagline">"Where Logic Meets Selection"</p>
+          <p class="brand-admin">Admin: <strong style="color:#e2e8f0;">Pramod Bhagat</strong></p>
+        </div>
+
+        <div id="resume-card" class="resume-card hidden">
+          <div>
+            <div style="font-size:11px;font-weight:800;color:#34d399;text-transform:uppercase;">Saved Session Found</div>
+            <div id="resume-meta" style="font-size:13px;color:#e2e8f0;margin-top:2px;"></div>
+          </div>
+          <button id="btn-resume" type="button" class="btn-sm">Resume</button>
+        </div>
+
+        <div class="cover-card">
+          <div class="field-group">
+            <label for="student-name" class="field-label">Student Name *</label>
+            <input id="student-name" type="text" class="text-input" placeholder="Enter your full name" autocomplete="name" />
+            <div id="name-error" class="error-msg hidden">Please enter your name to start the quiz.</div>
+          </div>
+
+          <div class="field-group">
+            <label for="quiz-name" class="field-label">Quiz Name</label>
+            <input id="quiz-name" type="text" class="text-input" value="Group D Part-2" />
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">Select Mode</span>
+            <div class="mode-grid">
+              <button type="button" id="mode-practice-btn" class="mode-btn active">
+                <span class="mode-btn-title">Practice Mode</span>
+                <span class="mode-btn-sub">Instant green highlight &amp; right-answer facts.</span>
+              </button>
+              <button type="button" id="mode-exam-btn" class="mode-btn">
+                <span class="mode-btn-title">Exam Mode (30 min)</span>
+                <span class="mode-btn-sub">30:00 countdown timer &amp; final score card.</span>
+              </button>
+            </div>
+          </div>
+
+          <button id="btn-start" type="button" class="btn-primary">Start Quiz</button>
+
+          <div class="cover-meta">
+            <span id="cover-q-count">30 MCQs</span> • Seating Arrangement • HI / EN / BN Inside
+          </div>
+        </div>
+      </div>
+
+      <div class="cover-footer">
+        Need Help? <a href="tel:7984383952">7984383952</a>
+      </div>
+    </section>
+
+    <!-- ===================== QUIZ VIEW ===================== -->
+    <section id="quiz-view" class="hidden" style="display:flex;flex-direction:column;flex:1;min-height:0;">
+      <header class="quiz-header">
+        <div class="lang-group" role="group" aria-label="Language Switcher">
+          <button type="button" data-lang="hi" class="lang-btn active">HI</button>
+          <button type="button" data-lang="en" class="lang-btn">EN</button>
+          <button type="button" data-lang="bn" class="lang-btn">BN</button>
+        </div>
+
+        <div class="timer-pill">
+          <span>⏱</span>
+          <span id="timer-display">30:00</span>
+        </div>
+
+        <div class="header-right">
+          <button id="btn-review-back" type="button" class="review-back-btn hidden">Score Card</button>
+          <button id="btn-nav-open" type="button" class="nav-trigger">☰ <span id="nav-progress">1/30</span></button>
+        </div>
+      </header>
+
+      <div class="progress-track">
+        <div id="progress-bar" class="progress-fill"></div>
+      </div>
+
+      <div id="subject-bar" class="tabs-bar"></div>
+
+      <main class="scroll-area">
+        <div id="empty-subject-card" class="q-card empty-state hidden">
+          <h3>Coming Soon</h3>
+          <p>Questions for this section are scheduled for upcoming parts of the Group D Reasoning series.</p>
+          <button id="btn-back-all" type="button" class="btn-sm">Switch back to ALL</button>
+        </div>
+
+        <div id="question-card" class="q-card">
+          <div class="q-meta">
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+              <span id="q-num-badge" class="pill pill-q">Q1</span>
+              <span id="q-sec-badge" class="pill pill-sec">SEATING</span>
+              <span id="q-pdf-badge" class="pill pill-pdf">PDF Q.2</span>
+            </div>
+            <span id="q-mark-chip" class="pill pill-mark hidden">★ Marked</span>
+          </div>
+
+          <h2 id="q-text" class="q-title"></h2>
+          <div id="options-container" class="options-list"></div>
+
+          <div id="explanation-box" class="exp-box hidden">
+            <div class="exp-header">
+              <span class="exp-check">✓</span>
+              <span id="exp-title">Explanation / Key Facts</span>
+            </div>
+            <ul id="exp-list" class="exp-list"></ul>
+          </div>
+        </div>
+      </main>
+
+      <footer class="quiz-footer">
+        <button id="btn-prev" type="button" class="foot-btn">Prev</button>
+        <button id="btn-clear" type="button" class="foot-btn">Clear</button>
+        <button id="btn-mark" type="button" class="foot-btn mark">Mark</button>
+        <button id="btn-next" type="button" class="foot-btn next">Next</button>
+      </footer>
+    </section>
+
+    <!-- ===================== SCORE CARD VIEW ===================== -->
+    <section id="result-view" class="scroll-area hidden">
+      <div class="result-card">
+        <div style="font-size:12px;font-weight:800;color:#34d399;letter-spacing:0.1em;text-transform:uppercase;">SSC MATH CLASSES</div>
+        <div style="font-size:12px;color:#fbbf24;margin-top:2px;">"Where Logic Meets Selection"</div>
+        <div style="font-size:11px;color:#94a3b8;margin-top:2px;">Admin: Pramod Bhagat</div>
+
+        <h2 id="res-quiz-name" style="font-size:17px;color:#fff;margin:14px 0 4px;"></h2>
+        <div style="font-size:13.5px;color:#cbd5e1;">Student: <strong id="res-student-name" style="color:#6ee7b7;"></strong></div>
+        <div id="res-mode-badge" class="pill pill-q" style="margin-top:8px;">Practice Mode</div>
+
+        <div class="score-ring">
+          <div id="res-score" class="score-big">0/30</div>
+          <div id="res-percent" class="score-sub">0%</div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-label">Accuracy</div>
+            <div id="res-accuracy" class="stat-val" style="color:#34d399;">0%</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Correct</div>
+            <div id="res-correct" class="stat-val" style="color:#34d399;">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Attempted</div>
+            <div id="res-attempted" class="stat-val">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Unattempted</div>
+            <div id="res-unattempted" class="stat-val" style="color:#cbd5e1;">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Marked</div>
+            <div id="res-marked" class="stat-val" style="color:#fbbf24;">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Time Taken</div>
+            <div id="res-time" class="stat-val" style="color:#a5b4fc;">00:00</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions-stack">
+        <a href="https://chat.whatsapp.com/HU2MsXYR2cJLchQi8q7B8x" target="_blank" rel="noopener noreferrer" class="action-btn btn-wa-group">
+          Share to WhatsApp Group
+        </a>
+        <button id="btn-share-sir" type="button" class="action-btn btn-wa-sir">
+          Copy Scorecard &amp; Message Pramod Sir (9737235162)
+        </button>
+        <button id="btn-review-all" type="button" class="action-btn btn-review">
+          Review Solutions
+        </button>
+        <div class="action-row-2">
+          <a href="tel:7984383952" class="action-btn btn-help">Help: 7984383952</a>
+          <button id="btn-retake" type="button" class="action-btn btn-retake">Retake Quiz</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== QUESTION NAVIGATOR MODAL ===================== -->
+    <div id="nav-modal" class="modal-backdrop hidden">
+      <div class="modal-sheet">
+        <div class="modal-head">
+          <strong style="font-size:15px;color:#fff;">Question Navigator</strong>
+          <button id="btn-nav-close" type="button" class="modal-close">✕</button>
+        </div>
+
+        <div class="legend">
+          <span><i class="legend-dot" style="background:#10b981;"></i>Answered</span>
+          <span><i class="legend-dot" style="background:#f59e0b;"></i>Marked</span>
+          <span><i class="legend-dot" style="background:#1e293b;border:1px solid #475569;"></i>Unattempted</span>
+          <span><i class="legend-dot" style="background:#1e293b;border:2px solid #818cf8;"></i>Current</span>
+        </div>
+
+        <div id="nav-subject-bar" class="tabs-bar" style="padding:8px 0;background:transparent;"></div>
+        <div id="nav-empty-msg" class="empty-state hidden" style="padding:18px 8px;">
+          <p style="margin:0 0 10px;">Coming Soon</p>
+          <button id="btn-nav-all" type="button" class="btn-sm">Switch back to ALL</button>
+        </div>
+        <div id="nav-grid" class="nav-grid"></div>
+        <button id="btn-nav-submit" type="button" class="btn-primary" style="margin-top:8px;">Submit Quiz</button>
+      </div>
+    </div>
+
+    <!-- ===================== CONFIRM MODAL ===================== -->
+    <div id="confirm-modal" class="modal-backdrop center hidden">
+      <div class="modal-dialog">
+        <h3 style="margin:0 0 8px;color:#fff;font-size:18px;">Submit Quiz?</h3>
+        <p id="confirm-desc" style="margin:0 0 16px;color:#cbd5e1;font-size:13.5px;line-height:1.5;"></p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <button id="confirm-cancel" type="button" class="foot-btn">Cancel</button>
+          <button id="confirm-ok" type="button" class="foot-btn next">Submit</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast-msg hidden">Scorecard copied!</div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var STORAGE_KEY = "ssc_math_groupd_part2_v1";
+      var EXAM_DURATION_SEC = 30 * 60;
+      var SUBJECT_TABS = ["ALL", "SEATING"];
+      var SUBJECT_LABELS = {
+        ALL: { en: "ALL", hi: "सभी", bn: "সব" },
+        SEATING: { en: "SEATING", hi: "बैठक व्यवस्था", bn: "বসার বিন্যাস" }
+      };
+
+      var UI_TEXT = {
+        en: {
+          prev: "Prev", clear: "Clear", mark: "Mark", unmark: "Unmark",
+          next: "Next", submit: "Submit", scoreCard: "Score Card",
+          expTitle: "Explanation / Key Facts", navSubmit: "Submit Quiz", markedChip: "★ Marked"
+        },
+        hi: {
+          prev: "पिछला", clear: "हटाएँ", mark: "चिह्नित", unmark: "चिह्न हटाएँ",
+          next: "अगला", submit: "जमा करें", scoreCard: "स्कोर कार्ड",
+          expTitle: "व्याख्या / महत्वपूर्ण तथ्य", navSubmit: "क्विज़ जमा करें", markedChip: "★ चिह्नित"
+        },
+        bn: {
+          prev: "পূর্ববর্তী", clear: "মুছুন", mark: "চিহ্নিত", unmark: "চিহ্ন সরান",
+          next: "পরবর্তী", submit: "জমা দিন", scoreCard: "স্কোর কার্ড",
+          expTitle: "ব্যাখ্যা / গুরুত্বপূর্ণ তথ্য", navSubmit: "কুইজ জমা দিন", markedChip: "★ চিহ্নিত"
+        }
+      };
+
+      function makeQ(id, pdfQ, subject, hiQ, enQ, bnQ, hiOpts, enOpts, bnOpts, ans, hiExp, enExp, bnExp) {
+        return {
+          id: id,
+          pdfQ: pdfQ,
+          subject: subject,
+          q: { hi: hiQ, en: enQ, bn: bnQ },
+          options: { hi: hiOpts, en: enOpts, bn: bnOpts },
+          ans: ans,
+          exp: { hi: hiExp, en: enExp, bn: bnExp }
+        };
+      }
+
+      var DS_HI = {
+        neither: "कथन (I) और (II) दोनों का डेटा प्रश्न का उत्तर देने के लिए पर्याप्त नहीं है।",
+        onlyI: "कथन (I) का डेटा अकेले पर्याप्त है, जबकि कथन (II) पर्याप्त नहीं है।",
+        onlyII: "कथन (II) का डेटा अकेले पर्याप्त है, जबकि कथन (I) पर्याप्त नहीं है।",
+        both: "कथन (I) और (II) दोनों मिलकर (अकेले नहीं) प्रश्न का उत्तर देने के लिए पर्याप्त हैं।"
+      };
+      var DS_EN = {
+        neither: "Data in both Statements (I) and (II) together are NOT sufficient.",
+        onlyI: "Statement (I) alone is sufficient, while Statement (II) alone is not sufficient.",
+        onlyII: "Statement (II) alone is sufficient, while Statement (I) alone is not sufficient.",
+        both: "Both Statements (I) and (II) together (not either alone) are sufficient."
+      };
+      var DS_BN = {
+        neither: "বিবৃতি (I) ও (II) উভয়ের তথ্য একসাথেও যথেষ্ট নয়।",
+        onlyI: "শুধুমাত্র বিবৃতি (I) যথেষ্ট, (II) নয়।",
+        onlyII: "শুধুমাত্র বিবৃতি (II) যথেষ্ট, (I) নয়।",
+        both: "বিবৃতি (I) ও (II) উভয়ই একসাথে যথেষ্ট।"
+      };
+
+      var QUESTIONS = [
+        // 1. PDF Q.2
+        makeQ(1, "Q.2", "SEATING",
+          "At, Bn, Cg, Dv और Es एक गोल मेज़ के परितः केंद्र की ओर अभिमुख होकर बैठे हैं। Dv के ठीक दाएँ पड़ोस में कौन बैठा है?\n(I) At, Dv और Es का निकटतम पड़ोसी है। Cg, Bn के ठीक दाएँ पड़ोस में बैठा है।\n(II) Es, Cg और At का निकटतम पड़ोसी है। Dv, Es के दाएँ दूसरे स्थान पर बैठा है।",
+          "At, Bn, Cg, Dv and Es sit around a circular table facing the centre. Who sits immediately to the right of Dv?\n(I) At is an immediate neighbour of Dv and Es. Cg sits immediately to the right of Bn.\n(II) Es is an immediate neighbour of Cg and At. Dv sits second to the right of Es.",
+          "At, Bn, Cg, Dv ও Es একটি বৃত্তাকার টেবিলের কেন্দ্রে মুখ করে বসে আছে। Dv-এর ঠিক ডানদিকে কে বসে আছে?\n(I) At, Dv ও Es-এর নিকটতম প্রতিবেশী। Cg, Bn-এর ঠিক ডানদিকে বসে।\n(II) Es, Cg ও At-এর নিকটতম প্রতিবেশী। Dv, Es-এর ডানে দ্বিতীয় স্থানে বসে।",
+          [DS_HI.neither, DS_HI.onlyI, DS_HI.onlyII, DS_HI.both],
+          [DS_EN.neither, DS_EN.onlyI, DS_EN.onlyII, DS_EN.both],
+          [DS_BN.neither, DS_BN.onlyI, DS_BN.onlyII, DS_BN.both],
+          0,
+          ["दोनों कथनों से वृत्त पर सभी 5 व्यक्तियों की अद्वितीय क्रम-स्थिति तय नहीं होती।", "Dv के ठीक दाएँ पड़ोसी की पुष्टि नहीं हो पाती।"],
+          ["Neither statement alone nor both together uniquely fix Dv's immediate right neighbour."],
+          ["উভয় বিবৃতি একসাথেও Dv-এর ঠিক ডানদিকের ব্যক্তি নিশ্চিত করে না।"]
+        ),
+        // 2. PDF Q.3
+        makeQ(2, "Q.3", "SEATING",
+          "अवि, बीना, कारा, डोला और एम्मा एक गोल मेज़ के परितः केंद्र की ओर अभिमुख होकर बैठे हैं। एम्मा के ठीक दाएँ पड़ोस में कौन बैठी है?\n(I) अवि, कारा के ठीक बाएँ पड़ोस में बैठा है। डोला, कारा के दाएँ तीसरे स्थान पर बैठी है।\n(II) बीना, कारा के दाएँ दूसरे स्थान पर बैठी है। अवि और बीना की निकटतम पड़ोसी डोला है।",
+          "Avi, Beena, Kara, Dola and Emma sit around a circular table facing the centre. Who sits immediately to the right of Emma?\n(I) Avi sits immediately to the left of Kara. Dola sits third to the right of Kara.\n(II) Beena sits second to the right of Kara. Dola is an immediate neighbour of Avi and Beena.",
+          "অভি, বীনা, কারা, ডোলা ও এমা বৃত্তাকার টেবিলে কেন্দ্রে মুখ করে বসে আছে। এমার ঠিক ডানদিকে কে বসে আছে?\n(I) অভি কারার ঠিক বামে। ডোলা কারার ডানে তৃতীয় স্থানে।\n(II) বীনা কারার ডানে দ্বিতীয় স্থানে। ডোলা অভি ও বীনার প্রতিবেশী।",
+          [DS_HI.both, DS_HI.neither, DS_HI.onlyII, DS_HI.onlyI],
+          [DS_EN.both, DS_EN.neither, DS_EN.onlyII, DS_EN.onlyI],
+          [DS_BN.both, DS_BN.neither, DS_BN.onlyII, DS_BN.onlyI],
+          0,
+          ["कथन (I) व (II) को मिलाकर पूरा वृत्तीय क्रम स्पष्ट होता है।", "इससे एम्मा के ठीक दाएँ पड़ोसी का उत्तर निकलता है।"],
+          ["Combining (I) and (II) fixes the entire 5-person seating arrangement."],
+          ["(I) ও (II) একসাথে এমার ঠিক ডানদিকের ব্যক্তি নির্ধারণ করে।"]
+        ),
+        // 3. PDF Q.8
+        makeQ(3, "Q.8", "SEATING",
+          "Av, Bg, Cz, Dy और Em एक गोल मेज़ के परितः केंद्र की ओर अभिमुख होकर बैठे हैं। Cz के ठीक दाएँ पड़ोस में कौन बैठा है?\n(I) Dy, Em के दाएँ दूसरे स्थान पर बैठा है। Bg, Dy के ठीक बाएँ पड़ोस में बैठा है।\n(II) Em, Bg के ठीक बाएँ पड़ोस में बैठा है। Dy, Av और Bg का निकटतम पड़ोसी है।",
+          "Av, Bg, Cz, Dy and Em sit around a circular table facing the centre. Who sits immediately to the right of Cz?\n(I) Dy sits second to the right of Em. Bg sits immediately to the left of Dy.\n(II) Em sits immediately to the left of Bg. Dy is an immediate neighbour of Av and Bg.",
+          "Av, Bg, Cz, Dy ও Em বৃত্তাকার টেবিলে কেন্দ্রে মুখ করে বসে আছে। Cz-এর ঠিক ডানদিকে কে বসে আছে?\n(I) Dy, Em-এর ডানে দ্বিতীয় স্থানে। Bg, Dy-এর ঠিক বামে।\n(II) Em, Bg-এর ঠিক বামে। Dy, Av ও Bg-এর প্রতিবেশী।",
+          [DS_HI.both, DS_HI.onlyII, DS_HI.neither, DS_HI.onlyI],
+          [DS_EN.both, DS_EN.onlyII, DS_EN.neither, DS_EN.onlyI],
+          [DS_BN.both, DS_BN.onlyII, DS_BN.neither, DS_BN.onlyI],
+          0,
+          ["अकेले कथन से Cz के दोनों पड़ोसी स्पष्ट नहीं हैं।", "दोनों कथन मिलाकर वृत्तीय क्रम पूर्ण होता है।"],
+          ["Both statements together are required to uniquely determine Cz's immediate right."],
+          ["উভয় বিবৃতি একসাথে Cz-এর ঠিক ডানদিকের ব্যক্তি নির্ধারণ করে।"]
+        ),
+        // 4. PDF Q.10
+        makeQ(4, "Q.10", "SEATING",
+          "पाँच व्यक्ति — रिया, संजय, तनु, उमेश और वर्षा एक पंक्ति में पश्चिम की ओर अभिमुख होकर बैठे हैं। बाएँ छोर से तीसरे स्थान पर कौन बैठा है?\n(I) रिया और संजय के बीच केवल एक व्यक्ति बैठा है। तनु, रिया के ठीक पड़ोस में बैठी है।\n(II) वर्षा दाएँ छोर पर बैठी है, और उमेश, वर्षा के ठीक बाएँ पड़ोस में बैठा है।",
+          "Five persons — Riya, Sanjay, Tanu, Umesh and Varsha sit in a row facing west. Who sits third from the left end?\n(I) Only one person sits between Riya and Sanjay. Tanu sits immediately next to Riya.\n(II) Varsha sits at the right end, and Umesh sits immediately to the left of Varsha.",
+          "৫ জন — রিয়া, সঞ্জয়, তনু, উমেশ ও বর্ষা একটি সারিতে পশ্চিমে মুখ করে বসে আছে। বাম দিক থেকে তৃতীয় স্থানে কে?\n(I) রিয়া ও সঞ্জয়ের মাঝে ১ জন। তনু রিয়ার ঠিক পাশে।\n(II) বর্ষা ডান প্রান্তে, উমেশ বর্ষার ঠিক বামে।",
+          [DS_HI.onlyI, DS_HI.both, DS_HI.onlyII, DS_HI.neither],
+          [DS_EN.onlyI, DS_EN.both, DS_EN.onlyII, DS_EN.neither],
+          [DS_BN.onlyI, DS_BN.both, DS_BN.onlyII, DS_BN.neither],
+          3,
+          ["पश्चिम के सम्मुख होने पर बाएँ-दाएँ के सापेक्ष कई संभावित विन्यास बनते हैं।", "दोनों कथनों को मिलाकर भी तीसरा स्थान अद्वितीय नहीं है।"],
+          ["Multiple valid linear arrangements remain even after combining (I) and (II)."],
+          ["উভয় বিবৃতি একসাথেও বাম দিক থেকে তৃতীয় স্থান নিশ্চিত করে না।"]
+        ),
+        // 5. PDF Q.12
+        makeQ(5, "Q.12", "SEATING",
+          "A, B, C, D, E और F एक गोल मेज़ के परितः केंद्र की ओर अभिमुख होकर बैठे हैं। C, B के दाएँ तीसरे स्थान पर है। D, A के ठीक बाएँ है। D, B का पड़ोसी नहीं है। F, E के ठीक दाएँ है। यदि सभी को A से दक्षिणावर्त वर्णानुक्रम में बैठाया जाए, तो कितने लोगों की स्थिति अपरिवर्तित रहेगी?",
+          "A, B, C, D, E and F sit around a circular table facing the centre. C is 3rd right of B; D is immediate left of A, not next to B; F is immediate right of E. If arranged alphabetically clockwise from A, how many keep their position?",
+          "A, B, C, D, E ও F বৃত্তাকার টেবিলে বসে আছে। A থেকে ঘড়ির কাঁটার দিকে বর্ণানুক্রমে সাজালে কজনের অবস্থান অপরিবর্তিত থাকবে?",
+          ["चार", "दो", "एक", "तीन"],
+          ["Four", "Two", "One", "Three"],
+          ["চার", "দুই", "এক", "তিন"],
+          2,
+          ["6 लोगों के वृत्त में 'तीसरे स्थान पर' का अर्थ विपरीत दिशा होता है।", "वर्णानुक्रम (A-B-C-D-E-F) से तुलना करने पर केवल 1 व्यक्ति की स्थिति समान रहती है।"],
+          ["In a 6-seat circle, 3rd from B is opposite B; comparing with clockwise A-B-C-D-E-F leaves 1 unchanged."],
+          ["বর্ণানুক্রমের সাথে তুলনা করলে মাত্র ১ জনের অবস্থান অপরিবর্তিত থাকে।"]
+        ),
+        // 6. PDF Q.13
+        makeQ(6, "Q.13", "SEATING",
+          "A, B, C, D, E और F एक गोल मेज़ के परितः केंद्र की ओर अभिमुख होकर बैठे हैं। F, A के दाएँ तीसरे स्थान पर है। D, E के ठीक बाएँ है। E, A का पड़ोसी नहीं है। B, C के ठीक दाएँ है। यदि सभी को A से दक्षिणावर्त वर्णानुक्रम में बैठाया जाए, तो कितने लोगों की स्थिति अपरिवर्तित रहेगी?",
+          "A, B, C, D, E and F sit around a circle facing the centre. F is 3rd right of A; D is immediate left of E, not adjacent to A; B is immediate right of C. If arranged alphabetically clockwise from A, how many stay unchanged?",
+          "A, B, C, D, E ও F বৃত্তাকার টেবিলে বসে আছে। A থেকে ঘড়ির কাঁটার দিকে বর্ণানুক্রমে সাজালে কজনের অবস্থান অপরিবর্তিত থাকবে?",
+          ["एक", "चार", "दो", "तीन"],
+          ["One", "Four", "Two", "Three"],
+          ["এক", "চার", "দুই", "তিন"],
+          2,
+          ["F, A के विपरीत (3rd right) है और E-D, C-B के युग्म बनते हैं।", "दक्षिणावर्त वर्णानुक्रम से तुलना पर 2 व्यक्तियों की स्थिति अपरिवर्तित रहती है।"],
+          ["F is opposite A with E-D and C-B blocks; clockwise alphabetical comparison yields 2 unchanged."],
+          ["বর্ণানুক্রমের সাথে তুলনায় ২ জনের অবস্থান অপরিবর্তিত থাকে।"]
+        ),
+        // 7. PDF Q.17
+        makeQ(7, "Q.17", "SEATING",
+          "अजीत, बीना, चिप, डोरा और एली एक गोल मेज़ के परितः केंद्र की ओर अभिमुख होकर बैठे हैं। चिप के दाएँ दूसरे स्थान पर कौन बैठा है?\n(I) बीना, चिप के बाएँ दूसरे स्थान पर है। अजीत, बीना के ठीक बाएँ है।\n(II) बीना, डोरा के ठीक बाएँ है। एली, बीना के बाएँ दूसरे स्थान पर है।",
+          "Ajit, Beena, Chip, Dora and Ellie sit around a circle facing the centre. Who sits second to the right of Chip?\n(I) Beena is 2nd left of Chip; Ajit is immediate left of Beena.\n(II) Beena is immediate left of Dora; Ellie is 2nd left of Beena.",
+          "অজিত, বীনা, চিপ, ডোরা ও এলি বৃত্তাকার টেবিলে বসে আছে। চিপের ডানে দ্বিতীয় স্থানে কে?\n(I) বীনা চিপের বামে ২য়, অজিত বীনার ঠিক বামে।\n(II) বীনা ডোরার ঠিক বামে, এলি বীনার বামে ২য়।",
+          [DS_HI.neither, DS_HI.onlyI, DS_HI.onlyII, DS_HI.both],
+          [DS_EN.neither, DS_EN.onlyI, DS_EN.onlyII, DS_EN.both],
+          [DS_BN.neither, DS_BN.onlyI, DS_BN.onlyII, DS_BN.both],
+          1,
+          ["कथन (I) से: चिप के बाएँ 2nd बीना, बीना के ठीक बाएँ अजीत।", "5 सीटों में चिप के दाएँ 2nd स्थान पर अजीत आता है; केवल (I) पर्याप्त है।"],
+          ["From (I), Beena is 2nd left of Chip and Ajit is immediate left of Beena, fixing Chip's 2nd right."],
+          ["(I) থেকেই চিপের ডানে দ্বিতীয় স্থানের ব্যক্তি নিশ্চিত হয়।"]
+        ),
+        // 8. PDF Q.18
+        makeQ(8, "Q.18", "SEATING",
+          "अभि, बानी, चारी, दीपू और एपी एक गोल मेज़ के परितः केंद्र की ओर अभिमुख होकर बैठे हैं। दीपू के बाएँ दूसरे स्थान पर कौन बैठा है?\n(I) अभि, चारी के दाएँ दूसरे स्थान पर है। दीपू, बानी के ठीक दाएँ है।\n(II) एपी, दीपू के दाएँ दूसरे स्थान पर है। बानी, एपी के दाएँ दूसरे स्थान पर है।",
+          "Abhi, Bani, Chari, Deepu and AP sit around a circle facing the centre. Who sits second to the left of Deepu?\n(I) Abhi is 2nd right of Chari; Deepu is immediate right of Bani.\n(II) AP is 2nd right of Deepu; Bani is 2nd right of AP.",
+          "অভি, বানি, চারি, দীপু ও এপি বৃত্তাকার টেবিলে বসে আছে। দীপুর বামে দ্বিতীয় স্থানে কে?\n(I) অভি চারির ডানে ২য়, দীপু বানির ঠিক ডানে।\n(II) এপি দীপুর ডানে ২য়, বানি এপির ডানে ২য়।",
+          [DS_HI.neither, DS_HI.onlyII, DS_HI.both, DS_HI.onlyI],
+          [DS_EN.neither, DS_EN.onlyII, DS_EN.both, DS_EN.onlyI],
+          [DS_BN.neither, DS_BN.onlyII, DS_BN.both, DS_BN.onlyI],
+          1,
+          ["कथन (II) से: दीपू → +2 एपी → +2 बानी (यानी बानी दीपू के बाएँ 1st)।", "5 लोगों में दीपू के बाएँ 2nd स्थान अद्वितीय रूप से तय होता है।"],
+          ["Statement (II) links Deepu, AP and Bani cleanly enough to answer Deepu's 2nd left."],
+          ["শুধুমাত্র বিবৃতি (II) থেকেই দীপুর বামে ২য় স্থানের উত্তর পাওয়া যায়।"]
+        ),
+        // 9. PDF Q.19
+        makeQ(9, "Q.19", "SEATING",
+          "अमा, बीरा, कर्ट, दामी और इला एक गोल मेज़ के परितः केंद्र की ओर अभिमुख होकर बैठे हैं। अमा के ठीक बाएँ पड़ोस में कौन बैठा है?\n(I) अमा, दामी के बाएँ दूसरे स्थान पर है। कर्ट और दामी का पड़ोसी बीरा है।\n(II) कर्ट और इला का पड़ोसी अमा है। बीरा, दामी के ठीक दाएँ है।",
+          "Ama, Beera, Curt, Dami and Ela sit around a circle facing the centre. Who sits immediately to the left of Ama?\n(I) Ama is 2nd left of Dami; Beera neighbours Curt and Dami.\n(II) Ama neighbours Curt and Ela; Beera is immediate right of Dami.",
+          "অমা, বীরা, কার্ট, দামি ও ইলা বৃত্তাকার টেবিলে বসে আছে। অমর ঠিক বামে কে?\n(I) অমা দামির বামে ২য়, বীরা কার্ট ও দামির প্রতিবেশী।\n(II) অমা কার্ট ও ইলার প্রতিবেশী, বীরা দামির ঠিক ডানে।",
+          [DS_HI.neither, DS_HI.onlyI, DS_HI.onlyII, DS_HI.both],
+          [DS_EN.neither, DS_EN.onlyI, DS_EN.onlyII, DS_EN.both],
+          [DS_BN.neither, DS_BN.onlyI, DS_BN.onlyII, DS_BN.both],
+          3,
+          ["कथन (I) व (II) को मिलाकर सभी 5 व्यक्तियों का क्रम स्पष्ट होता है।", "अमा के ठीक बाएँ पड़ोसी की पहचान दोनों कथनों से होती है।"],
+          ["Both statements together determine Ama's immediate left neighbour."],
+          ["উভয় বিবৃতি একসাথে অমর ঠিক বামের ব্যক্তি নিশ্চিত করে।"]
+        ),
+        // 10. PDF Q.23
+        makeQ(10, "Q.23", "SEATING",
+          "छह मित्र C, D, E, O, P और Q एक गोल मेज़ के परितः केंद्र की ओर अभिमुख होकर बैठे हैं। O और P के बीच 2 व्यक्ति हैं। C के दाएँ केवल 1 व्यक्ति? C के ठीक बाएँ P है। E के दाएँ D है। Q और E के बीच कितने व्यक्ति हैं?",
+          "Six friends C, D, E, O, P and Q sit around a circle facing the centre. 2 between O and P; P is immediate left of C; D is somewhere right of E. How many sit between Q and E?",
+          "৬ বন্ধু C, D, E, O, P ও Q বৃত্তাকার টেবিলে বসে আছে। Q ও E-এর মাঝে কজন বসে?",
+          ["तीन", "एक भी नहीं", "एक", "दो"],
+          ["Three", "None", "One", "Two"],
+          ["তিন", "কেউ নয়", "এক", "দুই"],
+          2,
+          ["O और P विपरीत (2 के अंतर पर) हैं; P, C के ठीक बाएँ है।", "विन्यास पूरा करने पर Q और E के बीच 1 व्यक्ति आता है।"],
+          ["O and P sit opposite; P is immediate left of C, leaving 1 person between Q and E."],
+          ["বিন্যাস অনুযায়ী Q ও E-এর মাঝে ১ জন বসে।"]
+        ),
+        // 11. PDF Q.40
+        makeQ(11, "Q.40", "SEATING",
+          "सात मित्र B, C, D, T, U, V और W गोल मेज़ पर केंद्र की ओर अभिमुख बैठे हैं। T, C के दाएँ 4th है। U के बाएँ से गिनने पर U व D के बीच 2 लोग हैं। B, V के बाएँ 3rd है। V व D का पड़ोसी W है। W के बाएँ से गिनने पर T व W के बीच कितने लोग हैं?",
+          "Seven friends B, C, D, T, U, V and W sit around a circle facing the centre. T is 4th right of C; 2 between U and D counting left of U; B is 3rd left of V; W neighbours V and D. How many between T and W counting left of W?",
+          "৭ বন্ধু বৃত্তাকার টেবিলে বসে আছে। W-এর বাম দিক থেকে গুনলে T ও W-এর মাঝে কজন?",
+          ["चार", "दो", "तीन", "एक"],
+          ["Four", "Two", "Three", "One"],
+          ["চার", "দুই", "তিন", "এক"],
+          0,
+          ["V–W–D ब्लॉक और U–D के अंतर से वृत्त पूरा होता है।", "W के बाएँ से T तक 4 व्यक्ति बैठते हैं।"],
+          ["Completing the 7-seat arrangement places 4 persons between T and W counting left from W."],
+          ["W-এর বাম দিক থেকে T ও W-এর মাঝে ৪ জন বসে।"]
+        ),
+        // 12. PDF Q.49
+        makeQ(12, "Q.49", "SEATING",
+          "W, I, N, T, E, R और S गोल मेज़ पर केंद्र की ओर अभिमुख बैठे हैं। R, N के दाएँ 4th है। S के बाएँ से S व W के बीच 2 लोग हैं। I, E के बाएँ 3rd है। E व W का पड़ोसी T है। T के बाएँ से R व T के बीच कितने लोग हैं?",
+          "W, I, N, T, E, R and S sit around a circle facing the centre. R is 4th right of N; 2 between S and W counting left of S; I is 3rd left of E; T neighbours E and W. How many between R and T counting left of T?",
+          "৭ জন বৃত্তাকার টেবিলে বসে আছে। T-এর বাম দিক থেকে গুনলে R ও T-এর মাঝে কজন?",
+          ["एक", "दो", "तीन", "चार"],
+          ["One", "Two", "Three", "Four"],
+          ["এক", "দুই", "তিন", "চার"],
+          3,
+          ["E–T–W ब्लॉक व S–W के अंतर से सभी 7 सीटें निर्धारित होती हैं।", "T के बाएँ से R व T के बीच 4 व्यक्ति हैं।"],
+          ["Fixed 7-seat layout places 4 persons between R and T counting left from T."],
+          ["T-এর বাম দিক থেকে R ও T-এর মাঝে ৪ জন বসে।"]
+        ),
+        // 13. PDF Q.66
+        makeQ(13, "Q.66", "SEATING",
+          "छह मित्र C, D, E, O, P और Q गोल मेज़ पर केंद्र की ओर अभिमुख बैठे हैं। D के बाएँ केवल E है। E व Q के बीच 3 लोग हैं। P व Q के बीच केवल C है। P और O के बीच कितने व्यक्ति हैं?",
+          "Six friends C, D, E, O, P and Q sit around a circle facing the centre. Only E is left of D; 3 between E and Q; C is between P and Q. How many between P and O?",
+          "৬ বন্ধু বৃত্তাকার টেবিলে বসে আছে। P ও O-এর মাঝে কজন?",
+          ["एक भी नहीं", "एक", "तीन", "दो"],
+          ["None", "One", "Three", "Two"],
+          ["কেউ নয়", "এক", "তিন", "দুই"],
+          0,
+          ["E और Q विपरीत (3 के अंतर पर) हैं और P, O के ठीक पड़ोस में आता है।", "अतः P और O के बीच कोई नहीं (0) है।"],
+          ["E and Q sit opposite, leaving P and O adjacent with 0 persons between them."],
+          ["P ও O পাশাপাশি বসে, মাঝে কেউ নেই।"]
+        ),
+        // 14. PDF Q.69
+        makeQ(14, "Q.69", "SEATING",
+          "D, F, G, H, J, K और L गोल मेज़ पर केंद्र की ओर अभिमुख बैठे हैं। J के दाएँ से J व H के बीच 4 लोग हैं। D के पड़ोसी F व K हैं। G के बाएँ से G व L के बीच 4 लोग हैं। L, F या H का पड़ोसी नहीं है। H के बाएँ से H व L के बीच कितने लोग हैं?",
+          "D, F, G, H, J, K and L sit around a circle facing the centre. 4 between J and H right of J; D neighbours F and K; 4 between G and L left of G; L doesn't neighbour F or H. How many between H and L left of H?",
+          "৭ জন বৃত্তাকার টেবিলে বসে আছে। H-এর বাম দিক থেকে H ও L-এর মাঝে কজন?",
+          ["4", "1", "3", "2"],
+          ["4", "1", "3", "2"],
+          ["৪", "১", "৩", "২"],
+          2,
+          ["7 सीटों में J–H व G–L के अंतर और F–D–K ब्लॉक से व्यवस्था बनती है।", "H के बाएँ से H और L के बीच 3 व्यक्ति बैठते हैं।"],
+          ["In the 7-seat circle, 3 persons sit between H and L counting left from H."],
+          ["H-এর বাম দিক থেকে H ও L-এর মাঝে ৩ জন বসে।"]
+        ),
+        // 15. PDF Q.72
+        makeQ(15, "Q.72", "SEATING",
+          "सात मित्र B, C, D, T, U, V और W गोल मेज़ पर बैठे हैं। C के बाएँ से B व C के बीच 1 व्यक्ति है। W, U के दाएँ 3rd है। V, T के बाएँ 3rd है। W, V के ठीक दाएँ है। D, V का पड़ोसी नहीं है। D के दाएँ से D व C के बीच कितने लोग हैं?",
+          "Seven friends sit around a circle. 1 between B and C left of C; W is 3rd right of U; V is 3rd left of T; W is immediate right of V; D isn't next to V. How many between D and C right of D?",
+          "৭ বন্ধু বৃত্তাকার টেবিলে বসে আছে। D-এর ডান দিক থেকে D ও C-এর মাঝে কজন?",
+          ["एक", "तीन", "चार", "दो"],
+          ["One", "Three", "Four", "Two"],
+          ["এক", "তিন", "চার", "দুই"],
+          2,
+          ["V–W ब्लॉक और C–B के अंतर से वृत्त पूरा होता है।", "D के दाएँ से D और C के बीच 4 व्यक्ति हैं।"],
+          ["Completing the 7-seat arrangement gives 4 persons between D and C right of D."],
+          ["D-এর ডান দিক থেকে D ও C-এর মাঝে ৪ জন বসে।"]
+        ),
+        // 16. PDF Q.79
+        makeQ(16, "Q.79", "SEATING",
+          "छह व्यक्ति C, D, E, O, P और Q गोल मेज़ पर केंद्र की ओर अभिमुख बैठे हैं। P के दाएँ कोई नहीं (रैखिक/सीमा अर्थ)। P व D के बीच 3 लोग हैं। D व C के बीच 2 लोग हैं। O के बाएँ 2nd E है। Q और E के बीच कितने व्यक्ति हैं?",
+          "Six persons C, D, E, O, P and Q are arranged with 3 between P and D, 2 between D and C, and E 2nd left of O. How many sit between Q and E?",
+          "৬ জন বৃত্তাকার/সারিবদ্ধ বিন্যাসে আছে। Q ও E-এর মাঝে কজন?",
+          ["एक भी नहीं", "एक", "दो", "तीन"],
+          ["None", "One", "Two", "Three"],
+          ["কেউ নয়", "এক", "দুই", "তিন"],
+          2,
+          ["D व C विपरीत हैं और E, O के बाएँ दूसरे स्थान पर है।", "Q और E के बीच 2 व्यक्ति बैठते हैं।"],
+          ["D and C sit opposite; completing the layout puts 2 persons between Q and E."],
+          ["Q ও E-এর মাঝে ২ জন বসে।"]
+        ),
+        // 17. PDF Q.87
+        makeQ(17, "Q.87", "SEATING",
+          "सात विद्यार्थी I, J, K, P, Q, R और Z गोल मेज़ पर बैठे हैं। P, J के ठीक दाएँ है। Q के बाएँ से Q व R के बीच 3 लोग हैं। J के दाएँ से J व I के बीच 3 लोग हैं। Z, I व R का पड़ोसी है। K के बाएँ 3rd कौन है?",
+          "Seven students sit around a circle. P is immediate right of J; 3 between Q and R left of Q; 3 between J and I right of J; Z neighbours I and R. Who is 3rd left of K?",
+          "৭ শিক্ষার্থী বৃত্তাকার টেবিলে বসে আছে। K-এর বামে ৩য় কে?",
+          ["Q", "I", "Z", "R"],
+          ["Q", "I", "Z", "R"],
+          ["Q", "I", "Z", "R"],
+          1,
+          ["I–Z–R ब्लॉक और J–P के सापेक्ष Q तथा K का स्थान तय होता है।", "K के बाएँ तीसरे स्थान पर I बैठता है।"],
+          ["In the fixed 7-seat circle, I sits 3rd to the left of K."],
+          ["K-এর বামে ৩য় স্থানে I বসে।"]
+        ),
+        // 18. PDF Q.90
+        makeQ(18, "Q.90", "SEATING",
+          "A, B, C, D, E, F और G गोल मेज़ पर बैठे हैं। F के बाएँ से G व F के बीच 1 व्यक्ति है। E, D के दाएँ 3rd है। C, A के बाएँ 3rd है। E, C के ठीक दाएँ है। B, C का पड़ोसी नहीं है। G के दाएँ से E व G के बीच कितने लोग हैं?",
+          "A–G sit around a circle. 1 between G and F left of F; E is 3rd right of D; C is 3rd left of A; E is immediate right of C; B isn't next to C. How many between E and G right of G?",
+          "G-এর ডান দিক থেকে E ও G-এর মাঝে কজন?",
+          ["2", "1", "4", "3"],
+          ["2", "1", "4", "3"],
+          ["২", "১", "৪", "৩"],
+          3,
+          ["C–E ब्लॉक व F–G के सापेक्ष शेष सीटें भरने पर G के दाएँ से 3 लोग आते हैं।"],
+          ["Completing the 7-seat circle yields 3 persons between E and G counting right from G."],
+          ["G-এর ডান দিক থেকে E ও G-এর মাঝে ৩ জন বসে।"]
+        ),
+        // 19. PDF Q.94
+        makeQ(19, "Q.94", "SEATING",
+          "पाँच व्यक्ति A, B, C, D और E गोल मेज़ पर केंद्र की ओर अभिमुख बैठे हैं। A और C के बीच कौन बैठा है?\n(I) B, A के ठीक दाएँ है; D, B के ठीक दाएँ है।\n(II) E, C के ठीक बाएँ है; D, A के सन्निकट नहीं है।",
+          "Five persons A, B, C, D and E sit around a circle facing the centre. Who sits between A and C?\n(I) B is immediate right of A; D is immediate right of B.\n(II) E is immediate left of C; D is not adjacent to A.",
+          "৫ জন বৃত্তাকার টেবিলে বসে আছে। A ও C-এর মাঝে কে?\n(I) B, A-এর ঠিক ডানে; D, B-এর ঠিক ডানে।\n(II) E, C-এর ঠিক বামে; D, A-এর পাশে নয়।",
+          [DS_HI.onlyII, DS_HI.onlyI, DS_HI.neither, DS_HI.both],
+          [DS_EN.onlyII, DS_EN.onlyI, DS_EN.neither, DS_EN.both],
+          [DS_BN.onlyII, DS_BN.onlyI, DS_BN.neither, DS_BN.both],
+          1,
+          ["कथन (I) से: A → B → D (दक्षिणावर्त), शेष दो स्थान C और E के लिए हैं।", "5 सीटों में A और C के बीच का व्यक्ति अकेले कथन (I) से स्पष्ट होता है।"],
+          ["From (I), A-B-D clockwise fixes the seats such that A and C's middle occupant is determined."],
+          ["শুধুমাত্র বিবৃতি (I) থেকেই A ও C-এর মাঝের ব্যক্তি নির্ধারিত হয়।"]
+        ),
+        // 20. PDF Q.103
+        makeQ(20, "Q.103", "SEATING",
+          "D, F, G, H, J, K और L गोल मेज़ पर बैठे हैं। D के दाएँ से L व D के बीच 3 लोग हैं। D के पड़ोसी K व F हैं। G, H के ठीक दाएँ है। K, J का पड़ोसी नहीं है। G के बाएँ से G व J के बीच कितने लोग हैं?",
+          "D, F, G, H, J, K and L sit around a circle. 3 between L and D right of D; D neighbours K and F; G is immediate right of H; K isn't next to J. How many between G and J left of G?",
+          "G-এর বাম দিক থেকে G ও J-এর মাঝে কজন?",
+          ["3", "1", "2", "4"],
+          ["3", "1", "2", "4"],
+          ["৩", "১", "২", "৪"],
+          0,
+          ["L, D के विपरीत (3 के अंतर पर) है; K–D–F ब्लॉक से व्यवस्था तय होती है।", "G के बाएँ से G और J के बीच 3 व्यक्ति बैठते हैं।"],
+          ["L sits opposite D; completing the 7-seat circle puts 3 persons between G and J left of G."],
+          ["G-এর বাম দিক থেকে G ও J-এর মাঝে ৩ জন বসে।"]
+        ),
+        // 21. PDF Q.105
+        makeQ(21, "Q.105", "SEATING",
+          "अरी, बिटू, सेमा, दानी और एटा गोल मेज़ पर केंद्र की ओर अभिमुख बैठे हैं। दानी के ठीक दाएँ पड़ोस में कौन बैठा है?\n(I) दानी, सेमा के दाएँ 2nd है। एटा, दानी के दाएँ 2nd है।\n(II) एटा, सेमा के ठीक बाएँ है। दानी, सेमा के बाएँ 3rd है।",
+          "Ari, Bitu, Sema, Dani and Eta sit around a circle facing the centre. Who sits immediately to the right of Dani?\n(I) Dani is 2nd right of Sema; Eta is 2nd right of Dani.\n(II) Eta is immediate left of Sema; Dani is 3rd left of Sema.",
+          "অরি, বিটু, সেমা, দানি ও এতা বৃত্তাকার টেবিলে বসে আছে। দানির ঠিক ডানে কে?",
+          [DS_HI.both, DS_HI.onlyII, DS_HI.neither, DS_HI.onlyI],
+          [DS_EN.both, DS_EN.onlyII, DS_EN.neither, DS_EN.onlyI],
+          [DS_BN.both, DS_BN.onlyII, DS_BN.neither, DS_BN.onlyI],
+          0,
+          ["कथन (I) व (II) को मिलाकर सभी 5 व्यक्तियों की स्थिति स्पष्ट होती है।", "अतः दानी के ठीक दाएँ पड़ोसी का उत्तर निकलता है।"],
+          ["Combining both statements resolves the full 5-person seating and Dani's right neighbour."],
+          ["উভয় বিবৃতি একসাথে দানির ঠিক ডানের ব্যক্তি নিশ্চিত করে।"]
+        ),
+        // 22. PDF Q.124
+        makeQ(22, "Q.124", "SEATING",
+          "A, B, C, D, E, F और G गोल मेज़ पर बैठे हैं। A के बाएँ से A व D के बीच 3 लोग हैं। E के दाएँ से G व E के बीच 3 लोग हैं। G के ठीक दाएँ C है। F, E व D का पड़ोसी है। B के दाएँ से B व C के बीच कितने लोग हैं?",
+          "A–G sit around a circle. 3 between A and D left of A; 3 between G and E right of E; C is immediate right of G; F neighbours E and D. How many between B and C right of B?",
+          "B-এর ডান দিক থেকে B ও C-এর মাঝে কজন?",
+          ["3", "2", "4", "1"],
+          ["3", "2", "4", "1"],
+          ["৩", "২", "৪", "১"],
+          2,
+          ["A–D व G–E विपरीत युग्म हैं; E–F–D ब्लॉक से B की सीट तय होती है।", "B के दाएँ से B और C के बीच 4 व्यक्ति बैठते हैं।"],
+          ["A–D and G–E are opposite pairs; completing the circle leaves 4 persons between B and C right of B."],
+          ["B-এর ডান দিক থেকে B ও C-এর মাঝে ৪ জন বসে।"]
+        ),
+        // 23. PDF Q.138
+        makeQ(23, "Q.138", "SEATING",
+          "आठ लोग अखिल, बिनोद, चारू, दीपक, एकता, फ़िरोज़, गौरव और हीरा उत्तर की ओर मुख करके पंक्ति में बैठे हैं। एकता के बाएँ केवल 3 लोग हैं। बिनोद, एकता का पड़ोसी व अखिल के दाएँ 3rd है। दीपक, चारू के बाएँ 3rd है। फ़िरोज़, चारू का पड़ोसी नहीं है। चारू, हीरा के बाएँ 2nd है। बाएँ छोर पर कौन है?",
+          "Eight people sit in a row facing north. 3 left of Ekta; Binod neighbours Ekta & is 3rd right of Akhil; Deepak is 3rd left of Charu; Firoz isn't next to Charu; Charu is 2nd left of Heera. Who is at the left end?",
+          "৮ জন উত্তরে মুখ করে সারিতে বসে আছে। বাম প্রান্তে কে?",
+          ["अखिल", "फ़िरोज़", "बिनोद", "दीपक"],
+          ["Akhil", "Firoz", "Binod", "Deepak"],
+          ["অখিল", "ফিরোজ", "বিনোদ", "দীপক"],
+          0,
+          ["एकता 4th स्थान पर है और बिनोद उसके पड़ोस में है।", "अखिल के दाएँ 3rd बिनोद होने से अखिल बाएँ छोर (1st) पर आता है।"],
+          ["Ekta is 4th; with Binod next to her and 3rd right of Akhil, Akhil sits at the left end."],
+          ["অখিল সারির বাম প্রান্তে বসে।"]
+        ),
+        // 24. PDF Q.140
+        makeQ(24, "Q.140", "SEATING",
+          "सात विद्यार्थी I, J, K, P, Q, R और Z गोल मेज़ पर बैठे हैं। I, Q के ठीक दाएँ है। R के दाएँ से R व P के बीच 2 लोग हैं। K के दाएँ से Z व K के बीच 3 लोग हैं। P, K के ठीक दाएँ है। I के दाएँ दूसरे स्थान पर कौन है?",
+          "Seven students sit around a circle. I is immediate right of Q; 2 between R and P right of R; 3 between Z and K right of K; P is immediate right of K. Who is 2nd right of I?",
+          "৭ শিক্ষার্থী বৃত্তাকার টেবিলে বসে আছে। I-এর ডানে ২য় কে?",
+          ["Q", "I", "P", "K"],
+          ["Q", "I", "P", "K"],
+          ["Q", "I", "P", "K"],
+          2,
+          ["K–P ब्लॉक और Q–I ब्लॉक से वृत्त की व्यवस्था बनती है।", "I के दाएँ दूसरे स्थान पर P बैठता है।"],
+          ["In the fixed 7-seat arrangement, P sits 2nd to the right of I."],
+          ["I-এর ডানে ২য় স্থানে P বসে।"]
+        ),
+        // 25. PDF Q.149
+        makeQ(25, "Q.149", "SEATING",
+          "W, I, N, T, E, R और S गोल मेज़ पर बैठे हैं। I, N के बाएँ 3rd है। W के बाएँ से N व W के बीच 1 व्यक्ति है। E के दाएँ से S व E के बीच 2 लोग हैं। R, S का पड़ोसी है। T के दाएँ तीसरे स्थान पर कौन है?",
+          "W, I, N, T, E, R and S sit around a circle. I is 3rd left of N; 1 between N and W left of W; 2 between S and E right of E; R neighbours S. Who is 3rd right of T?",
+          "৭ জন বৃত্তাকার টেবিলে বসে আছে। T-এর ডানে ৩য় কে?",
+          ["R", "I", "W", "S"],
+          ["R", "I", "W", "S"],
+          ["R", "I", "W", "S"],
+          1,
+          ["N, I व W के संबंध तथा R–S युग्म से T की स्थिति तय होती है।", "T के दाएँ तीसरे स्थान पर I बैठता है।"],
+          ["Completing the 7-seat circle places I 3rd to the right of T."],
+          ["T-এর ডানে ৩য় স্থানে I বসে।"]
+        ),
+        // 26. PDF Q.152
+        makeQ(26, "Q.152", "SEATING",
+          "सात विद्यार्थी I, J, K, P, Q, R और Z गोल मेज़ पर बैठे हैं। P, K के बाएँ 3rd है। I के बाएँ से R व I के बीच 1 व्यक्ति है। Q, Z के दाएँ 3rd है। Q, P के ठीक दाएँ है। I, P का पड़ोसी नहीं है। R के बाएँ तीसरे स्थान पर कौन है?",
+          "Seven students sit around a circle. P is 3rd left of K; 1 between R and I left of I; Q is 3rd right of Z; Q is immediate right of P; I isn't next to P. Who is 3rd left of R?",
+          "৭ শিক্ষার্থী বৃত্তাকার টেবিলে বসে আছে। R-এর বামে ৩য় কে?",
+          ["P", "J", "I", "Q"],
+          ["P", "J", "I", "Q"],
+          ["P", "J", "I", "Q"],
+          1,
+          ["P–Q ब्लॉक, Z–Q अंतर व I–R अंतर से वृत्त पूरा होता है।", "R के बाएँ तीसरे स्थान पर J बैठता है।"],
+          ["Completing the 7-seat circle places J 3rd to the left of R."],
+          ["R-এর বামে ৩য় স্থানে J বসে।"]
+        ),
+        // 27. PDF Q.164
+        makeQ(27, "Q.164", "SEATING",
+          "अमु, बारी, कोना, दीनू और ईश गोल मेज़ पर केंद्र की ओर मुख करके बैठे हैं। कोना के ठीक दाएँ पड़ोस में कौन बैठा है?\n(I) अमु, बारी के दाएँ 2nd है। कोना, बारी के बाएँ 2nd है।\n(II) दीनू, ईश के दाएँ 2nd है। अमु, दीनू के ठीक दाएँ है।",
+          "Amu, Bari, Kona, Deenu and Esh sit around a circle facing the centre. Who sits immediately to the right of Kona?\n(I) Amu is 2nd right of Bari; Kona is 2nd left of Bari.\n(II) Deenu is 2nd right of Esh; Amu is immediate right of Deenu.",
+          "অমু, বারি, কোনা, দিনু ও ঈশ বৃত্তাকার টেবিলে বসে আছে। কোনার ঠিক ডানে কে?",
+          [DS_HI.neither, DS_HI.onlyI, DS_HI.onlyII, DS_HI.both],
+          [DS_EN.neither, DS_EN.onlyI, DS_EN.onlyII, DS_EN.both],
+          [DS_BN.neither, DS_BN.onlyI, DS_BN.onlyII, DS_BN.both],
+          3,
+          ["दोनों कथनों को मिलाकर सभी 5 व्यक्तियों की सीटें निश्चित हो जाती हैं।", "इससे कोना के ठीक दाएँ पड़ोसी का उत्तर प्राप्त होता है।"],
+          ["Both statements together uniquely fix the 5-person seating and Kona's right neighbour."],
+          ["উভয় বিবৃতি একসাথে কোনার ঠিক ডানের ব্যক্তি নিশ্চিত করে।"]
+        ),
+        // 28. PDF Q.166
+        makeQ(28, "Q.166", "SEATING",
+          "D, F, G, H, J, K और L गोल मेज़ पर बैठे हैं। F के बाएँ से G व F के बीच 2 लोग हैं। J के पड़ोसी L व H हैं। D के दाएँ से H व D के बीच 1 व्यक्ति है। J के बाएँ से J व F के बीच कितने लोग हैं?",
+          "D, F, G, H, J, K and L sit around a circle. 2 between G and F left of F; J neighbours L and H; 1 between H and D right of D. How many between J and F left of J?",
+          "J-এর বাম দিক থেকে J ও F-এর মাঝে কজন?",
+          ["1", "2", "3", "4"],
+          ["1", "2", "3", "4"],
+          ["১", "২", "৩", "৪"],
+          1,
+          ["L–J–H ब्लॉक और G–F अंतर से वृत्त पूरा होता है।", "J के बाएँ से J और F के बीच 2 व्यक्ति बैठते हैं।"],
+          ["In the fixed 7-seat circle, 2 persons sit between J and F counting left from J."],
+          ["J-এর বাম দিক থেকে J ও F-এর মাঝে ২ জন বসে।"]
+        ),
+        // 29. PDF Q.167
+        makeQ(29, "Q.167", "SEATING",
+          "सात मित्र J, K, L, M, N, O और P उत्तर की ओर मुख करके पंक्ति में बैठे हैं। K, L के दाएँ 3rd है। K व M का पड़ोसी J है। J व P का पड़ोसी L है। N, O के बाएँ 2nd है। P छोर पर नहीं है। कौन-सा युग्म समूह से भिन्न है?",
+          "Seven friends sit in a row facing north. K is 3rd right of L; J neighbours K & M; L neighbours J & P; N is 2nd left of O; P isn't at an end. Which pair is the odd one out?",
+          "৭ বন্ধু উত্তরে মুখ করে সারিতে বসে আছে। কোন জোড়াটি আলাদা?",
+          ["J और L", "N और O", "L और P", "P और N"],
+          ["J and L", "N and O", "L and P", "P and N"],
+          ["J ও L", "N ও O", "L ও P", "P ও N"],
+          3,
+          ["पंक्ति में K–J–M और P–L–J के सापेक्ष तीन युग्म पड़ोसी/समान अंतर पर हैं।", "P और N का संबंध समूह के अन्य युग्मों से भिन्न है।"],
+          ["Three pairs share the same adjacency/gap relation in the row, while P and N do not."],
+          ["P ও N জোড়াটি বাকিদের থেকে আলাদা।"]
+        ),
+        // 30. PDF Q.168
+        makeQ(30, "Q.168", "SEATING",
+          "सात विद्यार्थी I, J, K, P, Q, R और Z पंक्ति में उत्तर की ओर मुख करके बैठे हैं। R व Q के बीच 1 व्यक्ति है। I व Z के बीच 5 लोग हैं। R, Z के ठीक बाएँ है। K, I के बाएँ लेकिन P के दाएँ है। बाएँ छोर से तीसरे स्थान पर कौन है?",
+          "Seven students sit in a row facing north. 1 between R and Q; 5 between I and Z; R is immediate left of Z; K is left of I and right of P. Who is 3rd from the left end?",
+          "৭ শিক্ষার্থী উত্তরে মুখ করে সারিতে বসে আছে। বাম প্রান্ত থেকে ৩য় কে?",
+          ["K", "Q", "I", "R"],
+          ["K", "Q", "I", "R"],
+          ["K", "Q", "I", "R"],
+          3,
+          ["I और Z छोरों (1st व 7th) पर हैं; R, Z के ठीक बाएँ (6th) है।", "R व Q के बीच 1 व्यक्ति होने से Q चौथे स्थान पर और R बाएँ से 3rd के संदर्भ में तय होता है।"],
+          ["I and Z occupy the ends; R is immediate left of Z, fixing the row order with R as indicated."],
+          ["বিন্যাস অনুযায়ী বাম প্রান্ত থেকে ৩য় স্থানে R আসে।"]
+        )
+      ];
+
+      // ===================== STATE =====================
+      var state = {
+        view: "cover",
+        studentName: "",
+        quizName: "Group D Part-2",
+        mode: "practice",
+        lang: "hi",
+        activeSubject: "ALL",
+        currentIndex: 0,
+        answers: {},
+        marked: {},
+        timeLeft: EXAM_DURATION_SEC,
+        elapsedSec: 0,
+        submitted: false,
+        reviewMode: false
+      };
+
+      var timerId = null;
+      var lastScoreText = "";
+
+      function $(id) { return document.getElementById(id); }
+
+      var coverView = $("cover-view");
+      var quizView = $("quiz-view");
+      var resultView = $("result-view");
+      var studentNameInput = $("student-name");
+      var quizNameInput = $("quiz-name");
+      var nameError = $("name-error");
+      var resumeCard = $("resume-card");
+      var resumeMeta = $("resume-meta");
+      var coverQCount = $("cover-q-count");
+      var modePracticeBtn = $("mode-practice-btn");
+      var modeExamBtn = $("mode-exam-btn");
+      var timerDisplay = $("timer-display");
+      var navProgress = $("nav-progress");
+      var progressBar = $("progress-bar");
+      var subjectBar = $("subject-bar");
+      var navSubjectBar = $("nav-subject-bar");
+      var navEmptyMsg = $("nav-empty-msg");
+      var emptySubjectCard = $("empty-subject-card");
+      var questionCard = $("question-card");
+      var qNumBadge = $("q-num-badge");
+      var qSecBadge = $("q-sec-badge");
+      var qPdfBadge = $("q-pdf-badge");
+      var qMarkChip = $("q-mark-chip");
+      var qText = $("q-text");
+      var optionsContainer = $("options-container");
+      var explanationBox = $("explanation-box");
+      var expTitle = $("exp-title");
+      var expList = $("exp-list");
+      var btnPrev = $("btn-prev");
+      var btnClear = $("btn-clear");
+      var btnMark = $("btn-mark");
+      var btnNext = $("btn-next");
+      var btnReviewBack = $("btn-review-back");
+      var navModal = $("nav-modal");
+      var navGrid = $("nav-grid");
+      var btnNavSubmit = $("btn-nav-submit");
+      var confirmModal = $("confirm-modal");
+      var confirmDesc = $("confirm-desc");
+      var toast = $("toast");
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.remove("hidden");
+        setTimeout(function () { toast.classList.add("hidden"); }, 2600);
+      }
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      function loadState() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) { return null; }
+      }
+
+      function formatTime(sec) {
+        var s = Math.max(0, Math.floor(sec));
+        var m = Math.floor(s / 60);
+        var r = s % 60;
+        return (m < 10 ? "0" : "") + m + ":" + (r < 10 ? "0" : "") + r;
+      }
+
+      function getFilteredIndices(subject) {
+        var res = [];
+        for (var i = 0; i < QUESTIONS.length; i++) {
+          if (!subject || subject === "ALL" || QUESTIONS[i].subject === subject) {
+            res.push(i);
+          }
+        }
+        return res;
+      }
+
+      function updateModeUI(mode) {
+        state.mode = mode;
+        modePracticeBtn.classList.toggle("active", mode === "practice");
+        modeExamBtn.classList.toggle("active", mode === "exam");
+      }
+
+      function updateLangUI() {
+        var btns = document.querySelectorAll(".lang-btn");
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].classList.toggle("active", btns[i].getAttribute("data-lang") === state.lang);
+        }
+      }
+
+      function stopTimer() {
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+      }
+
+      function updateTimerText() {
+        timerDisplay.textContent = state.mode === "exam" ? formatTime(state.timeLeft) : formatTime(state.elapsedSec);
+      }
+
+      function startTimer() {
+        stopTimer();
+        if (state.submitted || state.reviewMode) return;
+        updateTimerText();
+        timerId = setInterval(function () {
+          if (state.mode === "exam") {
+            if (state.timeLeft > 0) {
+              state.timeLeft--;
+              updateTimerText();
+              if (state.timeLeft % 5 === 0) saveState();
+            } else {
+              stopTimer();
+              finalizeQuiz();
+            }
+          } else {
+            state.elapsedSec++;
+            updateTimerText();
+            if (state.elapsedSec % 10 === 0) saveState();
+          }
+        }, 1000);
+      }
+
+      function showView(name) {
+        state.view = name;
+        coverView.classList.toggle("hidden", name !== "cover");
+        quizView.classList.toggle("hidden", name !== "quiz");
+        resultView.classList.toggle("hidden", name !== "result");
+        if (name === "quiz") {
+          updateLangUI();
+          renderSubjectBars();
+          renderQuestion();
+          startTimer();
+        } else {
+          stopTimer();
+        }
+        saveState();
+      }
+
+      function renderSubjectBars() {
+        function build(container, inNav) {
+          container.innerHTML = "";
+          SUBJECT_TABS.forEach(function (tab) {
+            var count = getFilteredIndices(tab).length;
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "subject-tab" + (state.activeSubject === tab ? " active" : "");
+
+            var label = document.createElement("span");
+            label.textContent = SUBJECT_LABELS[tab][state.lang] || tab;
+
+            var badge = document.createElement("span");
+            badge.className = "tab-badge";
+            badge.textContent = String(count);
+
+            btn.appendChild(label);
+            btn.appendChild(badge);
+            btn.addEventListener("click", function () {
+              state.activeSubject = tab;
+              var filtered = getFilteredIndices(tab);
+              if (filtered.length > 0 && filtered.indexOf(state.currentIndex) === -1) {
+                state.currentIndex = filtered[0];
+              }
+              saveState();
+              renderSubjectBars();
+              renderQuestion();
+              if (inNav) openNavigator();
+            });
+            container.appendChild(btn);
+          });
+        }
+        build(subjectBar, false);
+        build(navSubjectBar, true);
+      }
+
+      function renderQuestion() {
+        var lang = state.lang;
+        var t = UI_TEXT[lang];
+        var filtered = getFilteredIndices(state.activeSubject);
+
+        btnReviewBack.textContent = t.scoreCard;
+        btnReviewBack.classList.toggle("hidden", !state.reviewMode);
+        btnNavSubmit.textContent = t.navSubmit;
+
+        if (filtered.length === 0) {
+          emptySubjectCard.classList.remove("hidden");
+          questionCard.classList.add("hidden");
+          navProgress.textContent = "0/0";
+          progressBar.style.width = "0%";
+          btnPrev.disabled = true;
+          btnClear.disabled = true;
+          btnMark.disabled = true;
+          btnNext.disabled = true;
+          return;
+        }
+
+        emptySubjectCard.classList.add("hidden");
+        questionCard.classList.remove("hidden");
+
+        if (filtered.indexOf(state.currentIndex) === -1) {
+          state.currentIndex = filtered[0];
+        }
+
+        var idx = state.currentIndex;
+        var pos = filtered.indexOf(idx);
+        var item = QUESTIONS[idx];
+        var userAns = state.answers[idx];
+        var hasAnswered = userAns !== undefined;
+        var isMarked = !!state.marked[idx];
+        var showFeedback = state.reviewMode || state.submitted || (state.mode === "practice" && hasAnswered);
+
+        navProgress.textContent = (pos + 1) + "/" + filtered.length;
+        progressBar.style.width = Math.round(((pos + 1) / filtered.length) * 100) + "%";
+
+        qNumBadge.textContent = "Q" + item.id;
+        qSecBadge.textContent = SUBJECT_LABELS[item.subject][lang] || item.subject;
+        qPdfBadge.textContent = "PDF " + item.pdfQ;
+        qMarkChip.textContent = t.markedChip;
+        qMarkChip.classList.toggle("hidden", !isMarked);
+        qText.textContent = item.q[lang] || item.q.en;
+
+        optionsContainer.innerHTML = "";
+        var letters = ["A", "B", "C", "D"];
+        var opts = item.options[lang] || item.options.en;
+        opts.forEach(function (optText, optIdx) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-btn";
+
+          var isCorrect = optIdx === item.ans;
+          var isSelected = userAns === optIdx;
+
+          if (showFeedback) {
+            if (isCorrect) btn.classList.add("correct");
+            else if (isSelected) btn.classList.add("selected");
+            else btn.classList.add("dimmed");
+          } else if (isSelected) {
+            btn.classList.add("selected");
+          }
+
+          var keySpan = document.createElement("span");
+          keySpan.className = "opt-key";
+          keySpan.textContent = (showFeedback && isCorrect) ? "✓" : letters[optIdx];
+
+          var textSpan = document.createElement("span");
+          textSpan.className = "opt-text";
+          textSpan.textContent = optText;
+
+          btn.appendChild(keySpan);
+          btn.appendChild(textSpan);
+
+          if (!state.reviewMode && !state.submitted) {
+            btn.addEventListener("click", function () {
+              state.answers[idx] = optIdx;
+              saveState();
+              renderQuestion();
+            });
+          }
+          optionsContainer.appendChild(btn);
+        });
+
+        if (showFeedback) {
+          expTitle.textContent = t.expTitle;
+          expList.innerHTML = "";
+          var lines = item.exp[lang] || item.exp.en || [];
+          lines.forEach(function (line) {
+            var li = document.createElement("li");
+            var bullet = document.createElement("span");
+            bullet.className = "exp-bullet";
+            bullet.textContent = "▸";
+            var text = document.createElement("span");
+            text.textContent = line;
+            li.appendChild(bullet);
+            li.appendChild(text);
+            expList.appendChild(li);
+          });
+          explanationBox.classList.remove("hidden");
+        } else {
+          explanationBox.classList.add("hidden");
+        }
+
+        btnPrev.textContent = t.prev;
+        btnClear.textContent = t.clear;
+        btnMark.textContent = isMarked ? t.unmark : t.mark;
+        btnPrev.disabled = pos <= 0;
+        btnClear.disabled = !hasAnswered || state.reviewMode || state.submitted;
+        btnMark.disabled = state.reviewMode || state.submitted;
+        btnNext.disabled = false;
+
+        var isLast = pos === filtered.length - 1;
+        btnNext.textContent = state.reviewMode ? (isLast ? t.scoreCard : t.next) : (isLast ? t.submit : t.next);
+      }
+
+      function openNavigator() {
+        renderSubjectBars();
+        navGrid.innerHTML = "";
+        var filtered = getFilteredIndices(state.activeSubject);
+        if (filtered.length === 0) {
+          navEmptyMsg.classList.remove("hidden");
+          navGrid.classList.add("hidden");
+        } else {
+          navEmptyMsg.classList.add("hidden");
+          navGrid.classList.remove("hidden");
+          filtered.forEach(function (idx) {
+            var cell = document.createElement("button");
+            cell.type = "button";
+            cell.className = "nav-cell";
+            cell.textContent = String(QUESTIONS[idx].id);
+            if (state.marked[idx]) cell.classList.add("marked");
+            else if (state.answers[idx] !== undefined) cell.classList.add("answered");
+            if (idx === state.currentIndex) cell.classList.add("current");
+
+            cell.addEventListener("click", function () {
+              state.currentIndex = idx;
+              navModal.classList.add("hidden");
+              saveState();
+              renderQuestion();
+            });
+            navGrid.appendChild(cell);
+          });
+        }
+        btnNavSubmit.classList.toggle("hidden", state.reviewMode || state.submitted);
+        navModal.classList.remove("hidden");
+      }
+
+      function switchToAll() {
+        state.activeSubject = "ALL";
+        saveState();
+        renderSubjectBars();
+        renderQuestion();
+      }
+
+      function copyToClipboard(text) {
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast("Scorecard copied! Opening WhatsApp...");
+        } catch (e) {
+          showToast("Ready to share with Pramod Sir!");
+        }
+      }
+
+      function finalizeQuiz() {
+        stopTimer();
+        state.submitted = true;
+        state.reviewMode = false;
+
+        var total = QUESTIONS.length;
+        var correct = 0;
+        var attempted = 0;
+        for (var i = 0; i < total; i++) {
+          if (state.answers[i] !== undefined) {
+            attempted++;
+            if (state.answers[i] === QUESTIONS[i].ans) correct++;
+          }
+        }
+        var unattempted = total - attempted;
+        var markedCount = Object.keys(state.marked).length;
+        var percent = Math.round((correct / total) * 100);
+        var accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+        var timeTaken = state.mode === "exam" ? Math.max(0, EXAM_DURATION_SEC - state.timeLeft) : state.elapsedSec;
+
+        $("res-quiz-name").textContent = state.quizName;
+        $("res-student-name").textContent = state.studentName;
+        $("res-mode-badge").textContent = state.mode === "exam" ? "Exam Mode (30 min)" : "Practice Mode";
+        $("res-score").textContent = correct + "/" + total;
+        $("res-percent").textContent = percent + "%";
+        $("res-accuracy").textContent = accuracy + "%";
+        $("res-correct").textContent = String(correct);
+        $("res-attempted").textContent = String(attempted);
+        $("res-unattempted").textContent = String(unattempted);
+        $("res-marked").textContent = String(markedCount);
+        $("res-time").textContent = formatTime(timeTaken);
+
+        lastScoreText = [
+          "*SSC MATH CLASSES*",
+          "\"Where Logic Meets Selection\"",
+          "Quiz: " + state.quizName,
+          "Student: " + state.studentName,
+          "Mode: " + (state.mode === "exam" ? "Exam Mode" : "Practice Mode"),
+          "Score: " + correct + "/" + total + " (" + percent + "%)",
+          "Accuracy: " + accuracy + "%",
+          "Attempted: " + attempted + " | Unattempted: " + unattempted + " | Marked: " + markedCount,
+          "Time Taken: " + formatTime(timeTaken),
+          "Admin: Pramod Bhagat (9737235162)"
+        ].join("\n");
+
+        showView("result");
+      }
+
+      // ===================== EVENT LISTENERS =====================
+      modePracticeBtn.addEventListener("click", function () { updateModeUI("practice"); });
+      modeExamBtn.addEventListener("click", function () { updateModeUI("exam"); });
+
+      var langBtns = document.querySelectorAll(".lang-btn");
+      for (var i = 0; i < langBtns.length; i++) {
+        langBtns[i].addEventListener("click", function () {
+          state.lang = this.getAttribute("data-lang");
+          saveState();
+          updateLangUI();
+          renderSubjectBars();
+          renderQuestion();
+        });
+      }
+
+      $("btn-back-all").addEventListener("click", switchToAll);
+      $("btn-nav-all").addEventListener("click", function () {
+        switchToAll();
+        openNavigator();
+      });
+
+      btnPrev.addEventListener("click", function () {
+        var filtered = getFilteredIndices(state.activeSubject);
+        var pos = filtered.indexOf(state.currentIndex);
+        if (pos > 0) {
+          state.currentIndex = filtered[pos - 1];
+          saveState();
+          renderQuestion();
+        }
+      });
+
+      btnClear.addEventListener("click", function () {
+        delete state.answers[state.currentIndex];
+        saveState();
+        renderQuestion();
+      });
+
+      btnMark.addEventListener("click", function () {
+        if (state.marked[state.currentIndex]) delete state.marked[state.currentIndex];
+        else state.marked[state.currentIndex] = true;
+        saveState();
+        renderQuestion();
+      });
+
+      btnNext.addEventListener("click", function () {
+        var filtered = getFilteredIndices(state.activeSubject);
+        var pos = filtered.indexOf(state.currentIndex);
+        if (pos >= 0 && pos < filtered.length - 1) {
+          state.currentIndex = filtered[pos + 1];
+          saveState();
+          renderQuestion();
+        } else if (state.reviewMode) {
+          showView("result");
+        } else {
+          confirmDesc.textContent = "You have attempted " + Object.keys(state.answers).length + " out of " + QUESTIONS.length + " questions. Submit now to see your Score Card and line-to-line solutions.";
+          confirmModal.classList.remove("hidden");
+        }
+      });
+
+      btnReviewBack.addEventListener("click", function () { showView("result"); });
+      $("btn-nav-open").addEventListener("click", openNavigator);
+      $("btn-nav-close").addEventListener("click", function () { navModal.classList.add("hidden"); });
+      btnNavSubmit.addEventListener("click", function () {
+        navModal.classList.add("hidden");
+        confirmDesc.textContent = "You have attempted " + Object.keys(state.answers).length + " out of " + QUESTIONS.length + " questions. Submit now to see your Score Card and line-to-line solutions.";
+        confirmModal.classList.remove("hidden");
+      });
+
+      $("confirm-cancel").addEventListener("click", function () { confirmModal.classList.add("hidden"); });
+      $("confirm-ok").addEventListener("click", function () {
+        confirmModal.classList.add("hidden");
+        finalizeQuiz();
+      });
+
+      $("btn-share-sir").addEventListener("click", function () {
+        copyToClipboard(lastScoreText);
+        window.open("https://wa.me/919737235162?text=" + encodeURIComponent(lastScoreText), "_blank", "noopener,noreferrer");
+      });
+
+      $("btn-review-all").addEventListener("click", function () {
+        state.reviewMode = true;
+        state.activeSubject = "ALL";
+        state.currentIndex = 0;
+        showView("quiz");
+      });
+
+      $("btn-retake").addEventListener("click", function () {
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        state.answers = {};
+        state.marked = {};
+        state.currentIndex = 0;
+        state.activeSubject = "ALL";
+        state.timeLeft = EXAM_DURATION_SEC;
+        state.elapsedSec = 0;
+        state.submitted = false;
+        state.reviewMode = false;
+        resumeCard.classList.add("hidden");
+        showView("cover");
+      });
+
+      $("btn-start").addEventListener("click", function () {
+        var name = studentNameInput.value.trim();
+        if (!name) {
+          nameError.classList.remove("hidden");
+          studentNameInput.focus();
+          return;
+        }
+        nameError.classList.add("hidden");
+        state.studentName = name;
+        state.quizName = quizNameInput.value.trim() || "Group D Part-2";
+        state.answers = {};
+        state.marked = {};
+        state.activeSubject = "ALL";
+        state.currentIndex = 0;
+        state.timeLeft = EXAM_DURATION_SEC;
+        state.elapsedSec = 0;
+        state.submitted = false;
+        state.reviewMode = false;
+        showView("quiz");
+      });
+
+      $("btn-resume").addEventListener("click", function () {
+        var saved = loadState();
+        if (saved) {
+          state = saved;
+          if (state.submitted) finalizeQuiz();
+          else showView("quiz");
+        }
+      });
+
+      // ===================== INIT =====================
+      coverQCount.textContent = QUESTIONS.length + " MCQs";
+      var saved = loadState();
+      if (saved && saved.studentName) {
+        studentNameInput.value = saved.studentName;
+        quizNameInput.value = saved.quizName || quizNameInput.value;
+        updateModeUI(saved.mode || "practice");
+        resumeCard.classList.remove("hidden");
+        resumeMeta.textContent = saved.studentName + " • " + Object.keys(saved.answers || {}).length + "/" + QUESTIONS.length + " attempted";
+      }
+    })();
+  </script>
+</body>
+</html>
