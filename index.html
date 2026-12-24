@@ -27,7 +27,7 @@
       flex-direction: column;
     }
 
-    /* Extra Large 3D Embossed Header (No Teacher / Address Pills) */
+    /* Extra Large 3D Embossed Header */
     .hero {
       background:
         radial-gradient(circle at 20% 20%, rgba(99, 102, 241, 0.35), transparent 45%),
@@ -183,7 +183,7 @@
       color: #fff;
     }
 
-    /* Symmetric 2x2 Grid */
+    /* Symmetric 2-Column Grid */
     .grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -380,116 +380,3 @@
       </div>
       <div class="logo-badge"><span class="l1">SSC</span><span class="l2">MATH</span></div>
     </div>
-  </header>
-
-  <main class="container">
-    <div class="toolbar">
-      <div class="search-box">
-        <span class="search-icon">🔍</span>
-        <input id="searchInput" type="text" placeholder="टेस्ट खोजें..." />
-      </div>
-      <div class="filters">
-        <button class="filter-btn active" data-cat="all">All</button>
-        <button class="filter-btn" data-cat="ntpc">RRB NTPC</button>
-        <button class="filter-btn" data-cat="gk">Static GK</button>
-      </div>
-    </div>
-
-    <section class="grid" id="quizGrid">
-      <article class="card" data-cat="gk" data-title="Top 25 Sports & Awards MCQs">
-        <div class="num">01</div>
-        <div class="info">
-          <h2 class="title">Top 25 Sports &amp; Awards MCQs</h2>
-          <p class="meta">25 Questions • Static GK</p>
-        </div>
-        <a class="start-btn" href="./ntpc-analysis-25.html">Start →</a>
-      </article>
-
-      <article class="card" data-cat="ntpc" data-title="NTPC Top Analysis Part-1">
-        <div class="num">02</div>
-        <div class="info">
-          <h2 class="title">NTPC Top Analysis Part-1</h2>
-          <p class="meta">RRB NTPC • PYQ Series</p>
-        </div>
-        <a class="start-btn" href="./ntpc-analysis-1.html">Start →</a>
-      </article>
-
-      <article class="card" data-cat="ntpc" data-title="NTPC Top Analysis Part-2">
-        <div class="num">03</div>
-        <div class="info">
-          <h2 class="title">NTPC Top Analysis Part-2</h2>
-          <p class="meta">RRB NTPC • PYQ Series</p>
-        </div>
-        <a class="start-btn" href="./ntpc-analysis-2.html">Start →</a>
-      </article>
-
-      <article class="card" data-cat="ntpc" data-title="NTPC Top Analysis Part-3">
-        <div class="num">04</div>
-        <div class="info">
-          <h2 class="title">NTPC Top Analysis Part-3</h2>
-          <p class="meta">RRB NTPC • PYQ Series</p>
-        </div>
-        <a class="start-btn" href="./ntpc-analysis-3.html">Start →</a>
-      </article>
-    </section>
-
-    <div class="actions">
-      <a class="btn-wa" href="https://api.whatsapp.com/send?text=SSC%20MATH%20CLASSES%20Quiz%20Hub%20%F0%9F%8E%AF%0Ahttps%3A%2F%2Fssc-maht-quiz-hub.github.io%2FSSC-MATH-CLASSES%2F" target="_blank" rel="noopener noreferrer">
-        WhatsApp शेयर
-      </a>
-      <button class="btn-copy" id="copyBtn" type="button">लिंक कॉपी</button>
-    </div>
-  </main>
-
-  <footer>
-    <div class="foot-top">
-      <span class="foot-brand">🎓 SSC MATH CLASSES</span>
-      <span class="foot-addr">| DURGAPUR MARKET, NEAR T.N. SCHOOL</span>
-      <a class="foot-call" href="tel:7984383952">📞 7984383952</a>
-    </div>
-    <div class="foot-box">
-      <div class="foot-teachers">GS BY PRAMOD SIR || MATH &amp; SCIENCE BY AJIT SIR</div>
-      <div class="foot-subjects">SUBJECTS: MATH | REASONING | SCIENCE (NCERT) | GK, GS | ENGLISH</div>
-    </div>
-    <div class="foot-badges">
-      <span class="exam-chip">RAIL | SSC | BANK | DEFENCE</span>
-      <span class="batch-chip">SPECIAL: WBP, KP, SSC GD, ANM, GNM, GRAM PANCHAYAT</span>
-    </div>
-  </footer>
-
-  <script>
-    const searchInput = document.getElementById('searchInput');
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const cards = document.querySelectorAll('.card');
-    let activeCat = 'all';
-
-    function filterCards() {
-      const q = searchInput.value.trim().toLowerCase();
-      cards.forEach(card => {
-        const matchCat = activeCat === 'all' || card.dataset.cat === activeCat;
-        const matchText = card.dataset.title.toLowerCase().includes(q);
-        card.style.display = (matchCat && matchText) ? 'flex' : 'none';
-      });
-    }
-
-    searchInput.addEventListener('input', filterCards);
-    filterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        activeCat = btn.dataset.cat;
-        filterCards();
-      });
-    });
-
-    document.getElementById('copyBtn').addEventListener('click', () => {
-      const url = 'https://ssc-maht-quiz-hub.github.io/SSC-MATH-CLASSES/';
-      navigator.clipboard?.writeText(url).then(() => {
-        const btn = document.getElementById('copyBtn');
-        btn.textContent = 'कॉपी हो गया ✓';
-        setTimeout(() => btn.textContent = 'लिंक कॉपी', 1800);
-      });
-    });
-  </script>
-</body>
-</html>
