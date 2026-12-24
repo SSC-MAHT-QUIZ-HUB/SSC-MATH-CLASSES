@@ -1,4 +1,5 @@
 (function() {
+  try { localStorage.clear(); sessionStorage.clear(); } catch(e) {}
   // Google Translate पॉपअप बंद करने के लिए
   const meta = document.createElement('meta');
   meta.name = 'google';
