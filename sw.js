@@ -1,5 +1,5 @@
 
-const CACHE_NAME = 'ssc-math-quiz-v83';
+const CACHE_NAME = 'ssc-math-quiz-v39';
 
 self.addEventListener('install', (e) => { self.skipWaiting(); });
 
