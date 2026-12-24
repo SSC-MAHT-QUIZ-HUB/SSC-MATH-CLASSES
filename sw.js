@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ssc-math-quiz-v28';
+const CACHE_NAME = 'ssc-math-quiz-v29';
 
 self.addEventListener('install', (e) => { self.skipWaiting(); });
 
@@ -14,11 +14,28 @@ self.addEventListener('activate', (e) => {
 const AUTO_UI_FIX = `
 <style>
   #auto-home-btn {
-    display: inline-flex !important; align-items: center; gap: 3px;
+    display: inline-flex !important; align-items: center; justify-content: center;
     background: #facc15; color: #0f172a; padding: 4px 8px;
-    border-radius: 6px; font-weight: 800; font-size: 11.5px;
+    border-radius: 6px; font-weight: 800; font-size: 12px;
     text-decoration: none; white-space: nowrap; flex-shrink: 0;
     box-shadow: 0 1px 4px rgba(0,0,0,0.4);
+  }
+  @media (max-width: 899px) {
+    #auto-home-btn { padding: 4px 7px; font-size: 13px; }
+    #auto-home-btn span { display: none; }
+    body { padding-bottom: 68px !important; }
+    .mob-bottom-bar {
+      position: fixed !important; bottom: 0 !important; left: 0 !important; right: 0 !important;
+      width: 100% !important; z-index: 9995 !important; background: #0f172a !important;
+      padding: 6px !important; display: grid !important;
+      grid-template-columns: repeat(4, 1fr) !important; gap: 4px !important;
+      border-top: 1px solid #334155 !important;
+    }
+    .mob-bottom-bar button {
+      width: 100% !important; min-width: 0 !important; padding: 9px 2px !important;
+      font-size: 11px !important; white-space: nowrap !important;
+      overflow: hidden !important; text-overflow: ellipsis !important;
+    }
   }
   @media (min-width: 900px) {
     body { padding-right: 330px !important; }
@@ -42,40 +59,28 @@ const AUTO_UI_FIX = `
     }
     .desk-nav-card button:first-of-type { display: none !important; }
   }
-  @media (max-width: 899px) {
-    body { padding-bottom: 68px !important; }
-    .mob-bottom-bar {
-      position: fixed !important; bottom: 0 !important; left: 0 !important; right: 0 !important;
-      width: 100% !important; z-index: 9995 !important; background: #0f172a !important;
-      padding: 6px !important; display: grid !important;
-      grid-template-columns: repeat(4, 1fr) !important; gap: 4px !important;
-      border-top: 1px solid #334155 !important;
-    }
-    .mob-bottom-bar button {
-      width: 100% !important; min-width: 0 !important; padding: 9px 2px !important;
-      font-size: 11px !important; white-space: nowrap !important;
-      overflow: hidden !important; text-overflow: ellipsis !important;
-    }
-  }
 </style>
 <script>
   var navAutoOpened = false;
   function applyQuizFixes() {
     document.querySelectorAll('.home-back-btn').forEach(function(e) { e.remove(); });
-    var hiBtn = Array.from(document.querySelectorAll('button, span, div')).find(function(el) {
-      return el.children.length === 0 && el.textContent.trim() === 'HI';
+    var existingHome = Array.from(document.querySelectorAll('a, button')).find(function(el) {
+      return el.id !== 'auto-home-btn' && el.textContent.indexOf('Home') !== -1;
     });
-    if (hiBtn && !document.getElementById('auto-home-btn')) {
-      var homeLink = document.createElement('a');
-      homeLink.id = 'auto-home-btn';
-      homeLink.href = './index.html';
-      homeLink.textContent = '🏠 Home';
-      var langBox = hiBtn.parentElement;
-      if (langBox) {
+    if (!existingHome && !document.getElementById('auto-home-btn')) {
+      var hiBtn = Array.from(document.querySelectorAll('button, span, div')).find(function(el) {
+        return el.children.length === 0 && el.textContent.trim() === 'HI';
+      });
+      if (hiBtn && hiBtn.parentElement) {
+        var homeLink = document.createElement('a');
+        homeLink.id = 'auto-home-btn';
+        homeLink.href = './index.html';
+        homeLink.innerHTML = '🏠<span>&nbsp;Home</span>';
+        var langBox = hiBtn.parentElement;
         langBox.style.display = 'inline-flex';
         langBox.style.alignItems = 'center';
         langBox.style.gap = '4px';
-        langBox.insertBefore(homeLink, langBox.firstChild);
+        langBox.insertBefore(homeLink, hiBtn);
       }
     }
     var nextBtn = Array.from(document.querySelectorAll('button')).find(function(b) {
@@ -91,8 +96,7 @@ const AUTO_UI_FIX = `
     if (navTitle) {
       var card = navTitle.parentElement;
       while (card && card.parentElement && card.parentElement !== document.body) {
-        var st = window.getComputedStyle(card.parentElement);
-        if (st.position === 'fixed') {
+        if (window.getComputedStyle(card.parentElement).position === 'fixed') {
           card.classList.add('desk-nav-card');
           card.parentElement.classList.add('desk-nav-overlay');
           break;
@@ -101,7 +105,7 @@ const AUTO_UI_FIX = `
       }
     } else if (window.innerWidth >= 900 && !navAutoOpened) {
       var toggleBtn = Array.from(document.querySelectorAll('button, div, span')).find(function(el) {
-        return el.children.length === 0 && /1\\s*\\/\\s*\\d+/.test(el.textContent.trim());
+        return el.children.length === 0 && /\\d+\\s*\\/\\s*\\d+/.test(el.textContent.trim());
       });
       if (toggleBtn) {
         navAutoOpened = true;
