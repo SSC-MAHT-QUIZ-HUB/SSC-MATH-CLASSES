@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ssc-math-quiz-v29';
+const CACHE_NAME = 'ssc-math-quiz-v30';
 
 self.addEventListener('install', (e) => { self.skipWaiting(); });
 
@@ -38,7 +38,7 @@ const AUTO_UI_FIX = `
     }
   }
   @media (min-width: 900px) {
-    body { padding-right: 330px !important; }
+    body.quiz-running { padding-right: 330px !important; }
     main, .container, [class*="container"], [class*="wrapper"] {
       max-width: 100% !important; width: 100% !important;
     }
@@ -55,15 +55,28 @@ const AUTO_UI_FIX = `
       width: 325px !important; max-width: 325px !important;
       height: 100vh !important; max-height: 100vh !important;
       border-radius: 0 !important; border-left: 2px solid #334155 !important;
-      overflow-y: auto !important;
+      overflow-y: auto !important; display: flex !important; flex-direction: column !important;
     }
-    .desk-nav-card button:first-of-type { display: none !important; }
+    .desk-nav-card > div:first-child button { display: none !important; }
+    body.quiz-submitted .desk-nav-overlay { display: none !important; }
   }
 </style>
 <script>
   var navAutoOpened = false;
   function applyQuizFixes() {
     document.querySelectorAll('.home-back-btn').forEach(function(e) { e.remove(); });
+    
+    // चेक करें कि क्विज़ जमा (Submit) हो चुका है या नहीं
+    var isResultPage = document.body.innerText.indexOf('ACCURACY') !== -1 || 
+                       document.body.innerText.indexOf('Retake Quiz') !== -1;
+    if (isResultPage) {
+      document.body.classList.add('quiz-submitted');
+      document.body.classList.remove('quiz-running');
+    } else {
+      document.body.classList.remove('quiz-submitted');
+      document.body.classList.add('quiz-running');
+    }
+
     var existingHome = Array.from(document.querySelectorAll('a, button')).find(function(el) {
       return el.id !== 'auto-home-btn' && el.textContent.indexOf('Home') !== -1;
     });
@@ -103,7 +116,7 @@ const AUTO_UI_FIX = `
         }
         card = card.parentElement;
       }
-    } else if (window.innerWidth >= 900 && !navAutoOpened) {
+    } else if (window.innerWidth >= 900 && !navAutoOpened && !isResultPage) {
       var toggleBtn = Array.from(document.querySelectorAll('button, div, span')).find(function(el) {
         return el.children.length === 0 && /\\d+\\s*\\/\\s*\\d+/.test(el.textContent.trim());
       });
