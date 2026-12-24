@@ -1,0 +1,91 @@
+/* SSC MATH CLASSES - Master Testbook Style (Right-Side Navigator) */
+:root {
+  --tb-bg: #0f172a;
+  --tb-panel: #111827;
+  --tb-card: #1e293b;
+  --tb-border: #334155;
+  --tb-text: #f8fafc;
+  --tb-muted: #94a3b8;
+  --tb-ans: #10b981;     /* Answered - Green */
+  --tb-mark: #f59e0b;    /* Marked - Orange */
+  --tb-cur: #6366f1;     /* Current - Indigo */
+}
+
+/* Desktop: Right-Side Fixed Drawer */
+@media (min-width: 900px) {
+  .tb-open-mode #navModal,
+  .tb-open-mode .nav-modal,
+  .tb-open-mode [id*="navModal"],
+  .tb-open-mode [id*="navigator"] {
+    position: fixed !important;
+    top: 0 !important;
+    right: 0 !important;
+    left: auto !important;
+    bottom: 0 !important;
+    width: 320px !important;
+    max-width: 320px !important;
+    height: 100dvh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: var(--tb-panel) !important;
+    border-left: 2px solid #facc15 !important;
+    box-shadow: -8px 0 28px rgba(0, 0, 0, 0.55) !important;
+    transform: none !important;
+    border-radius: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    z-index: 9999 !important;
+  }
+
+  /* Overlay dark na ho desktop par */
+  .tb-open-mode .modal-backdrop,
+  .tb-open-mode [id*="navBackdrop"] {
+    background: transparent !important;
+    pointer-events: none !important;
+  }
+
+  /* Question area ko right side 320px jagah chhod kar set karein */
+  body.tb-open-mode {
+    padding-right: 320px !important;
+  }
+}
+
+/* Mobile: Right Side Slide-in Sheet */
+@media (max-width: 899px) {
+  .tb-drawer {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 86vw;
+    max-width: 340px;
+    height: 100dvh;
+    background: var(--tb-panel);
+    border-left: 2px solid #facc15;
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.65);
+    z-index: 10000;
+    transition: right 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    color: var(--tb-text);
+  }
+  .tb-drawer.open {
+    right: 0;
+  }
+}
+
+/* Quick Floating Button (agar koi test button miss ho) */
+#tbFloatToggle {
+  position: fixed;
+  right: 14px;
+  bottom: 78px;
+  z-index: 9998;
+  background: linear-gradient(135deg, #4f46e5, #312e81);
+  color: #fff;
+  border: 2px solid #facc15;
+  border-radius: 999px;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+}
