@@ -1,5 +1,4 @@
-
-const CACHE_NAME = 'ssc-math-quiz-v39';
+const CACHE_NAME = 'ssc-math-quiz-v40';
 
 self.addEventListener('install', (e) => { self.skipWaiting(); });
 
@@ -98,8 +97,9 @@ const AUTO_UI_FIX = `
     }
   }
   @media (min-width: 900px) {
-    body.quiz-running { padding-right: 335px !important; }
-    main, .container, [class*="container"], [class*="wrapper"] { max-width: 100% !important; width: 100% !important; }
+    body.quiz-running.tb-nav-docked { padding-right: 335px !important; }
+    body.quiz-running main,
+    body.quiz-running .container { max-width: 100% !important; width: 100% !important; }
     .desk-nav-overlay {
       position: fixed !important; top: 0 !important; right: 0 !important; left: auto !important;
       bottom: 0 !important; width: 330px !important; background: transparent !important;
@@ -107,13 +107,15 @@ const AUTO_UI_FIX = `
     }
     .desk-nav-card {
       pointer-events: auto !important; position: fixed !important; top: 0 !important; right: 0 !important;
-      left: auto !important; transform: none !important; margin: 0 !important;
+      left: auto !important; bottom: 0 !important; transform: none !important; margin: 0 !important;
       width: 330px !important; max-width: 330px !important; height: 100vh !important; max-height: 100vh !important;
-      border-radius: 0 !important; border-left: 2px solid #334155 !important;
+      border-radius: 0 !important; border-left: 2px solid #facc15 !important;
       overflow-y: auto !important; display: flex !important; flex-direction: column !important;
+      background: #0f172a !important;
     }
     .desk-nav-card > div:first-child button { display: none !important; }
-    body.quiz-submitted .desk-nav-overlay { display: none !important; }
+    body.quiz-submitted .desk-nav-overlay,
+    body.quiz-submitted .desk-nav-card { display: none !important; }
   }
 </style>
 <div id="tb-inst-screen">
@@ -143,8 +145,7 @@ const AUTO_UI_FIX = `
       <input type="checkbox" id="tb-agree-chk" onchange="document.getElementById('tb-start-btn').classList.toggle('ready', this.checked)" />
       मैंने सभी निर्देश पढ़ लिए हैं और परीक्षा शुरू करने के लिए तैयार हूँ।
     </label>
-    <button id="tb-start-btn" onclick="document.getElementById('tb-inst-screen').style.display='none'; window.testStarted=true; window.qSec=0;">I am ready to begin →</button>
-
+    <button id="tb-start-btn" onclick="startCBTTest()">I am ready to begin →</button>
   </div>
 </div>
 <div id="tb-calc-box">
@@ -183,16 +184,18 @@ const AUTO_UI_FIX = `
     try { d.value = Function('"use strict";return (' + d.value + ')')(); } catch(e) { d.value = 'Error'; }
   }
   function applyTestbookUI() {
+    var inst = document.getElementById('tb-inst-screen');
+    var instVisible = inst && window.getComputedStyle(inst).display !== 'none';
     var isResultPage = document.body.innerText.indexOf('ACCURACY') !== -1 || document.body.innerText.indexOf('Retake Quiz') !== -1;
     if (isResultPage) {
       document.body.classList.add('quiz-submitted');
-      document.body.classList.remove('quiz-running');
-      var inst = document.getElementById('tb-inst-screen');
+      document.body.classList.remove('quiz-running', 'tb-nav-docked');
       if (inst) inst.style.display = 'none';
       return;
     }
     document.body.classList.remove('quiz-submitted');
-    document.body.classList.add('quiz-running');
+    document.body.classList.toggle('quiz-running', !instVisible);
+
     var hiBtn = Array.from(document.querySelectorAll('button, span, div')).find(function(el) {
       return el.children.length === 0 && el.textContent.trim() === 'HI';
     });
@@ -224,6 +227,7 @@ const AUTO_UI_FIX = `
       langBox.appendChild(calcBtn);
       langBox.appendChild(fsBtn);
     }
+
     var qBadge = Array.from(document.querySelectorAll('span, div')).find(function(el) {
       return el.children.length === 0 && /^Q\d+$/.test(el.textContent.trim());
     });
@@ -243,20 +247,24 @@ const AUTO_UI_FIX = `
         qtEl.textContent = String(Math.floor(qSec / 60)).padStart(2, '0') + ':' + String(qSec % 60).padStart(2, '0');
       }
     }
+
     var nextBtn = Array.from(document.querySelectorAll('button')).find(function(b) {
       var t = b.textContent.trim();
       return t === 'अगला' || t.indexOf('Next') !== -1 || t.indexOf('Save') !== -1;
     });
     if (nextBtn && nextBtn.parentElement) { nextBtn.parentElement.classList.add('mob-bottom-bar'); }
+
     var navTitle = Array.from(document.querySelectorAll('*')).find(function(el) {
       return el.children.length === 0 && el.textContent.trim() === 'Question Navigator';
     });
     if (navTitle) {
       var card = navTitle.parentElement;
+      var docked = false;
       while (card && card.parentElement && card.parentElement !== document.body) {
         if (window.getComputedStyle(card.parentElement).position === 'fixed') {
           card.classList.add('desk-nav-card');
           card.parentElement.classList.add('desk-nav-overlay');
+          docked = true;
           if (!document.getElementById('tb-nav-summary')) {
             var sum = document.createElement('div');
             sum.id = 'tb-nav-summary';
@@ -271,11 +279,15 @@ const AUTO_UI_FIX = `
         }
         card = card.parentElement;
       }
-    } else if (window.innerWidth >= 900 && !navAutoOpened) {
-      var toggleBtn = Array.from(document.querySelectorAll('button, div, span')).find(function(el) {
-        return el.children.length === 0 && /\d+\s*\/\s*\d+/.test(el.textContent.trim());
-      });
-      if (toggleBtn) { navAutoOpened = true; toggleBtn.click(); }
+      document.body.classList.toggle('tb-nav-docked', window.innerWidth >= 900 && docked && !instVisible);
+    } else {
+      document.body.classList.remove('tb-nav-docked');
+      if (window.innerWidth >= 900 && !instVisible && !navAutoOpened) {
+        var toggleBtn = Array.from(document.querySelectorAll('button, div, span')).find(function(el) {
+          return el.children.length === 0 && /\d+\s*\/\s*\d+/.test(el.textContent.trim());
+        });
+        if (toggleBtn) { navAutoOpened = true; toggleBtn.click(); }
+      }
     }
   }
   window.addEventListener('DOMContentLoaded', applyTestbookUI);
